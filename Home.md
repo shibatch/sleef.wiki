@@ -8,7 +8,8 @@
 * Make more functions exposed with the vector ABI
 * Doxygen-based documentation
 * New benchmarking tool with gnuplot
-* New testing tool with googletest framework
+* New testing tool with googletest framework and windows support
+* * Compiling libmpfr on Windows
 * Add DFT benchmark results
 
 # Schedule
