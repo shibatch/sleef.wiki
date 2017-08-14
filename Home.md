@@ -10,3 +10,8 @@
 * New benchmarking tool with gnuplot
 * New testing tool with googletest framework
 * Add DFT benchmark results
+
+# Schedule
+
+* Jan 2018 : Release 3.2
+* Jan 2018 : Application of GSoC 2018
