@@ -7,7 +7,7 @@
 * * Adding dispatcher to scalar functions
 * Expose more functions with the vector ABI
 * Optimize slow functions
-** exp2, exp10, expm1, log10, etc.
+* * exp2, exp10, expm1, log10, etc.
 * Doxygen-based documentation
 * New benchmarking tool with gnuplot
 * New testing tool with googletest framework and windows support
