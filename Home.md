@@ -5,7 +5,9 @@
 * * Documentation of how to integrate the source code tree to another tree of independent project
 * Scalar functions based on SIMD code
 * * Adding dispatcher to scalar functions
-* Make more functions exposed with the vector ABI
+* Expose more functions with the vector ABI
+* Optimize slow functions
+** exp2, exp10, expm1, log10, etc.
 * Doxygen-based documentation
 * New benchmarking tool with gnuplot
 * New testing tool with googletest framework and windows support
