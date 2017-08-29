@@ -1,11 +1,11 @@
 # Development Plan
 
 * Migrating build system to cmake
-* * LLVM integration
-* * Documentation of how to integrate the source code tree to another tree of independent project
+* * Documentation of how to integrate the source code tree to another tree of independent project(like LLVM)
 * Scalar functions based on SIMD code
 * * Adding dispatcher to scalar functions
 * Expose more functions with the vector ABI
+* Adding API for finite math functions
 * Optimize slow functions
 * * exp2, exp10, expm1, log10, etc.
 * Doxygen-based documentation
