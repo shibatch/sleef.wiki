@@ -14,7 +14,7 @@
 *** Adding dispatcher to scalar functions
 <br>
 * Introducing new frameworks for testing and benchmarking
-** New benchmarking tool with gnuplot
+** New benchmarking tool with gnuplot and google benchmarking framework
 ** New testing tool with googletest framework and windows support
 *** Compiling libmpfr on Windows
 <br>
