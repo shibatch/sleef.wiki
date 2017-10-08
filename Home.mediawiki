@@ -5,6 +5,7 @@
 <br>
 * Vector ABI
 ** Expose more functions with the vector ABI
+*** NEON, AdvSIMD and AVX512F functions should be also exposed with APIs without extension names
 ** Adding API for finite math functions
 ** Make sleef usable as a substitute of libm
 *** Remove libm dependency
