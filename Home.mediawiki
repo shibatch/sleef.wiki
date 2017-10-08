@@ -25,6 +25,7 @@
 <br>
 * Optimization
 ** exp2 and log2.
+** fmod
 
 = Schedule =
 
