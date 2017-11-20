@@ -26,6 +26,10 @@
 * Optimization
 ** exp2 and log2.
 ** fmod
+<br>
+* Add scripts
+** Change the version number
+** Copy CHANGELOG to the HTML document
 
 = Schedule =
 
