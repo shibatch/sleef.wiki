@@ -30,6 +30,8 @@
 * Add scripts
 ** Change the version number
 ** Copy CHANGELOG to the HTML document
+<br>
+* Document coding policy
 
 = Schedule =
 
