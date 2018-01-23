@@ -1,14 +1,8 @@
 = Development Plan =
 
-* Migrating build system to cmake
-** Documentation of how to integrate the source code tree to another tree of independent project(like LLVM)
-<br>
 * Vector ABI
 ** Expose more functions with the vector ABI
-*** NEON, AdvSIMD and AVX512F functions should be also exposed with APIs without extension names
-** Adding API for finite math functions
-** Make sleef usable as a substitute of libm
-*** Remove libm dependency
+*** NEON, AdvSIMD and AVX512F functions will be also exposed with APIs without extension names
 <br>
 * Making the scalar functions return the exactly same values as the corresponding vectorized functions
 ** Scalar functions based on SIMD code
@@ -17,23 +11,15 @@
 * Introducing new frameworks for testing and benchmarking
 ** New benchmarking tool with gnuplot and google benchmarking framework
 ** New testing tool with googletest framework and windows support
-*** Compiling libmpfr on Windows
 <br>
 * Better documentation
 ** Doxygen-based documentation
 ** Add DFT benchmark results
+** Documentation of how to integrate the source code tree to another tree of independent project(like LLVM)
+** Document coding policy
 <br>
-* Optimization
-** exp2 and log2.
-** fmod
-<br>
-* Add scripts
-** Change the version number
-** Copy CHANGELOG to the HTML document
-<br>
-* Document coding policy
 
 = Schedule =
 
 * Jan 2018 : Release 3.2
-* Jan 2018 : Application of GSoC 2018
+* Aug 2018 : Release 3.3
