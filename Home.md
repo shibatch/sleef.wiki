@@ -1,4 +1,4 @@
-= Development Plan =
+## Development Plan
 * Masked functions
   * Implementation of masked functions using native masked intrinsic functions(https://github.com/shibatch/sleef/issues/142)
 * Vector ABI
@@ -19,7 +19,7 @@
   * Documentation of how to integrate the source code tree to another tree of independent project(like LLVM)
   * Document coding policy
 
-= Schedule =
+## Schedule
 
 * Jan 2018 : Release 3.2
 * Aug 2018 : Release 3.3
