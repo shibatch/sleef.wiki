@@ -23,4 +23,4 @@
 ## Schedule
 
 * Jan 2018 : Release 3.2
-* Aug 2018 : Release 3.3
+* Jul 2018 : Release 3.3
