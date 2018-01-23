@@ -1,13 +1,14 @@
 ## Development Plan
 * Masked functions
   * Implementation of masked functions using native masked intrinsic functions(https://github.com/shibatch/sleef/issues/142)
-* Vector ABI
-  * Expose more functions with the vector ABI
-    * NEON, AdvSIMD and AVX512F functions will be also exposed with APIs without extension names(https://github.com/shibatch/sleef/issues/137)
 
 * Making the scalar functions return the exactly same values as the corresponding vectorized functions(https://github.com/shibatch/sleef/issues/47)
   * Scalar functions based on SIMD code
     * Adding dispatcher to scalar functions
+
+* Vector ABI
+  * Expose more functions with the vector ABI
+    * NEON, AdvSIMD and AVX512F functions will be also exposed with APIs without extension names(https://github.com/shibatch/sleef/issues/137)
 
 * Introducing new frameworks for testing and benchmarking
   * New benchmarking tool with gnuplot and google benchmarking framework(https://github.com/shibatch/sleef/pull/98)
