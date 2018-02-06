@@ -30,7 +30,7 @@ void srgb2linear(void) {
 #include <math.h>
 
 #define N 256
-__attribute__ ((__aligned__(64))) float in[4][N], out[3][N];
+__attribute__ ((__aligned__(64))) double in[4][N], out[3][N];
 
 typedef struct { double x, y, z; } double3;
 
@@ -66,3 +66,32 @@ void cardanoN(void) {
   }
 }
 ```
+
+### Generating Dini's surface
+```
+#include <math.h>
+
+typedef struct { double x, y, z; } double3;
+
+#define N 256
+__attribute__ ((__aligned__(64))) double3 out[N][N];
+
+static double3 dini(double a, double b, double u, double v) {
+  double3 ret;
+  ret.x = a * cos(u) * sin(v);
+  ret.y = a * sin(u) * sin(v);
+  ret.z = a * (cos(v) + log(tan(v * 0.5))) + b * u;
+  return ret;
+}
+
+void diniSurface(double a, double b) {
+  for (int i = 0; i < N; i++) {
+    for (int j = 0; j < N; j++) {
+      double u = 4.0 * M_PI * i / N;
+      double v = 2.0 * j / N;
+      out[i][j] = dini(a, b, u, v);
+    }
+  }
+}
+```
+
