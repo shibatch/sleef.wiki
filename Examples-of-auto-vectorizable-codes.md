@@ -1,4 +1,5 @@
-## Here are some examples of auto-vectorizable codes
+All source codes in this page are in public domain.
+These codes are provided for checking how compiler vecotorizes codes with various compiler options.
 
 * Automatically vectorized by clang or gcc
 * Generates calls to a vectorized math library
