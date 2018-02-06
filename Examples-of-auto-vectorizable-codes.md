@@ -1,6 +1,6 @@
 All source codes in this page are in public domain.
 These codes are provided for checking how compiler vecotorizes codes with various compiler options.
-Try compiling them at "Compiler Explorer":https://godbolt.org/
+Try compiling them at [Compiler Explorer](https://godbolt.org/)
 
 * Automatically vectorized by clang or gcc
 * Generates calls to a vectorized math library
