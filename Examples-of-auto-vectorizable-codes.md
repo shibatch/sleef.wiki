@@ -8,6 +8,7 @@ Try compiling them at [Compiler Explorer](https://godbolt.org/).
 Do not forget to specify -fno-math-errno and -fno-trapping-math options.
 
 ### SRGB to linear image conversion
+Just a simple example.
 ```
 #include <math.h>
 
@@ -29,6 +30,8 @@ void srgb2linear(void) {
 ```
 
 ### Finding roots of cubic equations
+More complicated than the previous one.
+Conditional selection from two values.
 ```
 #include <math.h>
 
@@ -71,6 +74,7 @@ void cardanoN(void) {
 ```
 
 ### Generating Dini's surface
+The compiled code may call sincos.
 ```
 #include <math.h>
 
@@ -99,6 +103,7 @@ void diniSurface(double a, double b) {
 ```
 
 ### Factorial approximation formula by Peter Luschny
+Calls to pow may be removed.
 ```
 #include <math.h>
 
