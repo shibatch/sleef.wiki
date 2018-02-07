@@ -113,7 +113,8 @@ __attribute__ ((__aligned__(64))) double in[N], out[N];
 
 static double lus(double x) {
   x += 0.5;
-  double p = (pow(x, 5)+(c3+c2+c1)*pow(x, 3)+c1*c3*x)/(pow(x,4)+(c3+c2+c1+c0)*pow(x,2)+(c1+c0)*c3+c0*c2);
+  double p = (pow(x, 5)+(c3+c2+c1)*pow(x, 3)+c1*c3*x) /
+    (pow(x,4)+(c3+c2+c1+c0)*pow(x,2)+(c1+c0)*c3+c0*c2);
   return 0.5*log(2*M_PI) + x * (log(p)-1);
 }
 
