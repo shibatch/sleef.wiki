@@ -5,7 +5,7 @@ Try compiling them at [Compiler Explorer](https://godbolt.org/).
 * Automatically vectorized by clang or gcc
 * Generates calls to a vectorized math library
 
-Do not forget to specify -fno-math-errno -fno-trapping-math options.
+Do not forget to specify -fno-math-errno and -fno-trapping-math options.
 
 ### SRGB to linear image conversion
 ```
