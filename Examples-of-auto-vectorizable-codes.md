@@ -98,3 +98,28 @@ void diniSurface(double a, double b) {
 }
 ```
 
+### Factorial approximation formula by Peter Luschny
+```
+#include <math.h>
+
+#define N 256
+__attribute__ ((__aligned__(64))) double in[N], out[N];
+
+// Factorial approximation formula by Peter Luschny
+#define c0 (1.0 / 24.0)
+#define c1 (3.0 / 80.0)
+#define c2 (18029.0 / 45360.0)
+#define c3 (6272051.0 / 14869008.0)
+
+static double lus(double x) {
+  x += 0.5;
+  double p = (pow(x, 5)+(c3+c2+c1)*pow(x, 3)+c1*c3*x)/(pow(x,4)+(c3+c2+c1+c0)*pow(x,2)+(c1+c0)*c3+c0*c2);
+  return 0.5*log(2*M_PI) + x * (log(p)-1);
+}
+
+void factorialN() {
+  for (int i = 0; i < N; i++) {
+    out[i] = lus(in[i]);
+  }
+}
+```
