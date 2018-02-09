@@ -158,8 +158,8 @@ int main(int argc, char **argv) {
 }
 ```
 
-### Evaluate si(x) with Runge-Kutta method
-I couldn't make gcc or clang vectorize this source code. Intel Compiler does, however.
+### Evaluate Si(x) with Runge-Kutta method
+I couldn't make gcc or clang vectorize this source code, while Intel Compiler does it.
 ```
 // The original code is taken from Haruhiko Okumura's book.
 // https://oku.edu.mie-u.ac.jp/~okumura/algo/
