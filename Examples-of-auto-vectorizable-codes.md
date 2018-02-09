@@ -4,6 +4,12 @@ On gcc, try -fno-math-errno and -fno-trapping-math options.
 For clang, try -fno-honor-nans -fno-math-errno -fno-trapping-math options.
 All source codes in this page are in public domain unless otherwise stated.
 
+Suggested compiler options :
+```
+gcc: -mavx2 -O3 -ffast-math -mveclibabi=svml 
+icc: -xCORE-AVX2 -ffast-math -O3
+```
+
 ### SRGB to linear image conversion
 Just a simple example.
 ```
