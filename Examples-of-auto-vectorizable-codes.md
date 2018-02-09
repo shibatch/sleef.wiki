@@ -200,3 +200,47 @@ void runge4N() {
     out[i] = runge4(1, 0.9460830703671830149413, in[i]);
 }
 ```
+
+### Evaluate tanh(x) with Runge-Kutta method
+It seems still hard without a mathlib call.
+```
+// The original code is taken from Haruhiko Okumura's book.
+// https://oku.edu.mie-u.ac.jp/~okumura/algo/
+// The code is distributed under the Creative Commons Attribution 4.0 International License.
+
+#include <stdio.h>
+#include <stdlib.h>
+#include <math.h>
+
+#define N 256
+#define M 1024
+
+static double F(double x, double y) { return 1 - y*y; }
+
+static double runge4(double x0, double y0, double xn) {
+    double x, y, h, h2, f1, f2, f3, f4;
+    x = x0;  y = y0;  h = (xn - x0) / M;  h2 = h / 2;
+    for (int i = 0; i < M; i++) {
+        f1 = h * F(x, y);
+        f2 = h * F(x + h2, y + f1 / 2);
+        f3 = h * F(x + h2, y + f2 / 2);
+        f4 = h * F(x + h, y + f3);
+        x = x0 + i * h;
+        y += (f1 + 2 * f2 + 2 * f3 + f4) / 6;
+    }
+    return y;
+}
+
+__attribute__ ((__aligned__(64))) double in[N], out[N];
+
+void runge4N() {
+  for (int i = 0; i < N; i++) out[i] = runge4(0, 0, in[i]);
+}
+
+int main(int argc, char **argv)
+{
+  for(int i=0;i<N;i++) in[i] = (rand() / (double)RAND_MAX) * 10;
+  runge4N();
+  for(int i = 0; i < N; i++) printf("%.20g %.20g\n", tanh(in[i]), out[i]);
+}
+```
