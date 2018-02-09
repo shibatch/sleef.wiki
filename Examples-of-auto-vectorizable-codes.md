@@ -1,11 +1,8 @@
-All source codes in this page are in public domain.
-These codes are provided for checking how compiler vecotorizes codes with various compiler options.
+These codes are provided for checking how compilers vecotorize codes with various compiler options.
 Try compiling them at [Compiler Explorer](https://godbolt.org/).
-
-* Automatically vectorized by clang or gcc
-* Generates calls to a vectorized math library
-
-Do not forget to specify -fno-math-errno and -fno-trapping-math options.
+On gcc, try -fno-math-errno and -fno-trapping-math options.
+For clang, try -fno-honor-nans -fno-math-errno -fno-trapping-math options.
+All source codes in this page are in public domain.
 
 ### SRGB to linear image conversion
 Just a simple example.
@@ -33,6 +30,8 @@ void srgb2linear(void) {
 More complicated than the previous one.
 Conditional selection from two values.
 ```
+#include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
 
 #define N 256
@@ -65,11 +64,28 @@ static double3 execute(double a, double b, double c, double d) {
 
 void cardanoN(void) {
   for (int i = 0; i < N; i++) {
-    double3 r = execute(in[0][i], in[1][i], in[2][i], in[3][i]);
-    out[0][i] = r.x;
-    out[1][i] = r.y;
-    out[2][i] = r.z;
+    double3 r = execute(in[3][i], in[2][i], in[1][i], in[0][i]);
+    out[0][i] = r.x; out[1][i] = r.y; out[2][i] = r.z;
   }
+}
+
+int main(int argc, char **argv) {
+  double r[N][3];
+
+  for(int i=0;i<N;i++) {
+    for(int j=0;j<3;j++)
+      r[i][j] = (2.0 * rand() / RAND_MAX - 1) * 10;
+
+    in[3][i] = 1;
+    in[2][i] = - r[i][0] - r[i][1] - r[i][2];
+    in[1][i] = + r[i][0] * r[i][1] + r[i][1] * r[i][2] + r[i][0] * r[i][2];
+    in[0][i] = - r[i][0] * r[i][1] * r[i][2];
+  }
+
+  cardanoN();
+
+  for(int i=0;i<N;i++)
+    printf("%g, %g, %g : %g, %g, %g\n", out[0][i], out[1][i], out[2][i], r[i][0], r[i][1], r[i][2]);
 }
 ```
 
@@ -105,6 +121,8 @@ void diniSurface(double a, double b) {
 ### Factorial approximation formula by Peter Luschny
 Calls to pow may be removed.
 ```
+#include <stdio.h>
+#include <stdlib.h>
 #include <math.h>
 
 #define N 256
@@ -127,5 +145,15 @@ void factorialN() {
   for (int i = 0; i < N; i++) {
     out[i] = lus(in[i]);
   }
+}
+
+int main(int argc, char **argv) {
+  for(int i=0;i<N;i++)
+    in[i] = (rand() / (double)RAND_MAX) * 10;
+
+  factorialN();
+
+  for(int i=0;i<N;i++)
+    printf("%.20g, %.20g\n", out[i], gamma(in[i]+1));
 }
 ```
