@@ -164,11 +164,9 @@ I couldn't make gcc or clang vectorize this source code, while Intel Compiler do
 // The original code is taken from Haruhiko Okumura's book.
 // https://oku.edu.mie-u.ac.jp/~okumura/algo/
 // The code is distributed under the Creative Commons Attribution 4.0 International License.
-// https://creativecommons.org/licenses/by/4.0/
 
 #include <math.h>
 
-/* $F(x, y)$ */
 static double F(double x, double y) { return sin(x)/x; }
 
 #define M 1024
