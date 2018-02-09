@@ -2,7 +2,7 @@ These codes are provided for checking how compilers vecotorize codes with variou
 Try compiling them at [Compiler Explorer](https://godbolt.org/).
 On gcc, try -fno-math-errno and -fno-trapping-math options.
 For clang, try -fno-honor-nans -fno-math-errno -fno-trapping-math options.
-All source codes in this page are in public domain.
+All source codes in this page are in public domain unless otherwise stated.
 
 ### SRGB to linear image conversion
 Just a simple example.
@@ -155,5 +155,44 @@ int main(int argc, char **argv) {
 
   for(int i=0;i<N;i++)
     printf("%.20g, %.20g\n", out[i], gamma(in[i]+1));
+}
+```
+
+### Evaluate si(x) with Runge-Kutta method
+I couldn't make gcc or clang vectorize this source code. Intel Compiler does, however.
+```
+// The original code is taken from Haruhiko Okumura's book.
+// https://oku.edu.mie-u.ac.jp/~okumura/algo/
+// The code is distributed under the Creative Commons Attribution 4.0 International License.
+// https://creativecommons.org/licenses/by/4.0/
+
+#include <math.h>
+
+/* $F(x, y)$ */
+static double F(double x, double y) { return sin(x)/x; }
+
+#define M 1024
+
+/* Runge-Kutta method */
+static double runge4(double x0, double y0, double xn) {
+    double x, y, h, h2, f1, f2, f3, f4;
+    x = x0;  y = y0;  h = (xn - x0) / M;  h2 = h / 2;
+    for (int i = 0; i < M; i++) {
+        f1 = h * F(x, y);
+        f2 = h * F(x + h2, y + f1 / 2);
+        f3 = h * F(x + h2, y + f2 / 2);
+        f4 = h * F(x + h, y + f3);
+        x = x0 + i * h;
+        y += (f1 + 2 * f2 + 2 * f3 + f4) / 6;
+    }
+    return y;
+}
+
+#define N 256
+__attribute__ ((__aligned__(64))) double in[N], out[N];
+
+void runge4N() {
+  for (int i = 0; i < N; i++)
+    out[i] = runge4(1, 0.9460830703671830149413, in[i]);
 }
 ```
