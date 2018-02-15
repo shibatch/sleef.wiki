@@ -1,4 +1,5 @@
 These codes are provided for checking how compilers vecotorize codes with various compiler options.
+These are just for testing, and not meant for practical use.
 Try compiling them at [Compiler Explorer](https://godbolt.org/).
 On gcc, try -fno-math-errno and -fno-trapping-math options.
 For clang, try -fno-honor-nans -fno-math-errno -fno-trapping-math options.
