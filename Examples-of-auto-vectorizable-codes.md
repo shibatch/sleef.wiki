@@ -6,7 +6,7 @@ All source codes in this page are in public domain unless otherwise stated.
 Suggested compiler options :
 ```
 gcc: -mavx2 -O3 -ffast-math -mveclibabi=svml 
-gcc: -mavx2 -O3 -fno-math-errno -fno-trapping-math -mveclibabi=svml
+gcc: -mavx2 -O3 -fno-math-errno -fno-trapping-math
 clang: -mavx2 -O3 -fno-honor-nans -fno-math-errno -fno-trapping-math
 icc: -xCORE-AVX2 -ffast-math -O3
 ```
