@@ -128,41 +128,45 @@ xilogb:                                 // @xilogb
 .LCPI2_6:
 	.xword	-4858919839960114169    // double -6.123233995736766E-17
 .LCPI2_7:
-	.xword	4491319390000236675     // double 1.8972747694479864E-8
-.LCPI2_8:
-	.xword	4715268809856909312     // double 16777216
-.LCPI2_9:
-	.xword	4599405781057128579     // double 0.31830988618379069
-.LCPI2_10:
-	.xword	-4609115380374306816    // double -3.1415926218032837
-.LCPI2_11:
-	.xword	-4728479766871539712    // double -3.1786509424591713E-8
-.LCPI2_12:
-	.xword	-4854416240384409600    // double -1.2246467864107189E-16
-.LCPI2_13:
-	.xword	-4974046704551119798    // double -1.27366343270219E-24
-.LCPI2_14:
-	.xword	4389126886643033490     // double 2.810099727108632E-15
-.LCPI2_15:
-	.xword	-4872223909453945154    // double -7.9725595500903787E-18
-.LCPI2_16:
-	.xword	-4797767459407702081    // double -7.6471221911815883E-13
-.LCPI2_17:
-	.xword	4460272572843571558     // double 1.605904306056645E-10
-.LCPI2_18:
-	.xword	-4730215272830773370    // double -2.5052108376350205E-8
-.LCPI2_19:
-	.xword	4523617214285646416     // double 2.7557319223919875E-6
-.LCPI2_20:
-	.xword	-4671919876300759097    // double -1.9841269841269616E-4
-.LCPI2_21:
-	.xword	4575957461383581967     // double 0.0083333333333333297
-.LCPI2_22:
-	.xword	-4628199217061079723    // double -0.16666666666666666
-.LCPI2_23:
 	.xword	9218868437227405312     // double +Inf
+.LCPI2_8:
+	.xword	9080133147627747248     // double 1.0000000000000001E+299
+.LCPI2_9:
+	.xword	4491319390000236675     // double 1.8972747694479864E-8
+.LCPI2_10:
+	.xword	4715268809856909312     // double 16777216
+.LCPI2_11:
+	.xword	4599405781057128579     // double 0.31830988618379069
+.LCPI2_12:
+	.xword	-4609115380374306816    // double -3.1415926218032837
+.LCPI2_13:
+	.xword	-4728479766871539712    // double -3.1786509424591713E-8
+.LCPI2_14:
+	.xword	-4854416240384409600    // double -1.2246467864107189E-16
+.LCPI2_15:
+	.xword	-4974046704551119798    // double -1.27366343270219E-24
+.LCPI2_16:
+	.xword	-4609115380302729960    // double -3.1415926535897931
+.LCPI2_17:
+	.xword	-4854416240332743673    // double -1.2246467991473532E-16
+.LCPI2_18:
+	.xword	4389126886643033490     // double 2.810099727108632E-15
+.LCPI2_19:
+	.xword	-4872223909453945154    // double -7.9725595500903787E-18
+.LCPI2_20:
+	.xword	-4797767459407702081    // double -7.6471221911815883E-13
+.LCPI2_21:
+	.xword	4460272572843571558     // double 1.605904306056645E-10
+.LCPI2_22:
+	.xword	-4730215272830773370    // double -2.5052108376350205E-8
+.LCPI2_23:
+	.xword	4523617214285646416     // double 2.7557319223919875E-6
 .LCPI2_24:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
+	.xword	-4671919876300759097    // double -1.9841269841269616E-4
+.LCPI2_25:
+	.xword	4575957461383581967     // double 0.0083333333333333297
+.LCPI2_26:
+	.xword	-4628199217061079723    // double -0.16666666666666666
 	.text
 	.globl	xsin
 	.p2align	2
@@ -197,271 +201,81 @@ xsin:                                   // @xsin
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 .Lcfi10:                                // cfi(Z15) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6f, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
-	adrp	x8, .LCPI2_0
-	ldr	d2, [x8, :lo12:.LCPI2_0]
 	ptrue	p0.b
+	fmov	z2.d, #15.00000000
 	fabs	z1.d, p0/m, z0.d
 	ptrue	p1.d
-	mov	z2.d, d2
 	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x8, p1, p2.d
-	cntd	x9
-	cmp	x8, x9
-	b.ne	.LBB2_2
+	cntp	x9, p1, p2.d
+	cntd	x8
+	cmp	x9, x8
+	b.ne	.LBB2_3
 // BB#1:
-	adrp	x8, .LCPI2_7
-	ldr	d2, [x8, :lo12:.LCPI2_7]
-	adrp	x8, .LCPI2_8
-	ldr	d3, [x8, :lo12:.LCPI2_8]
-	adrp	x8, .LCPI2_9
-	ldr	d4, [x8, :lo12:.LCPI2_9]
-	mov	z2.d, d2
-	adrp	x8, .LCPI2_10
-	mov	z7.d, z0.d
-	ldr	d5, [x8, :lo12:.LCPI2_10]
-	fmul	z7.d, p0/m, z7.d, z2.d
-	mov	z3.d, d3
 	adrp	x8, .LCPI2_11
-	frintz	z2.d, p0/m, z7.d
-	mov	z4.d, d4
-	ldr	d6, [x8, :lo12:.LCPI2_11]
-	mov	z8.d, z0.d
-	fmul	z2.d, p0/m, z2.d, z3.d
-	fnmsb	z8.d, p0/m, z4.d, z2.d
-	mov	z5.d, d5
-	mov	z3.d, z2.d
-	frinta	z4.d, p0/m, z8.d
-	adrp	x8, .LCPI2_12
-	fmad	z3.d, p0/m, z5.d, z0.d
-	mov	z7.d, z4.d
-	mov	z6.d, d6
-	ldr	d9, [x8, :lo12:.LCPI2_12]
-	fmad	z7.d, p0/m, z5.d, z3.d
-	mov	z3.d, z2.d
-	adrp	x8, .LCPI2_13
-	fmad	z3.d, p0/m, z6.d, z7.d
-	mov	z7.d, z4.d
-	fmad	z7.d, p0/m, z6.d, z3.d
-	ldr	d6, [x8, :lo12:.LCPI2_13]
-	mov	z5.d, d9
-	mov	z8.d, z2.d
-	fmad	z8.d, p0/m, z5.d, z7.d
-	frinta	z3.d, p0/m, z4.d
-	fadd	z2.d, p0/m, z2.d, z4.d
-	fmad	z4.d, p0/m, z5.d, z8.d
-	mov	z5.d, d6
-	fcvtzs	z3.s, p0/m, z3.d
-	fmad	z2.d, p0/m, z5.d, z4.d
-	b	.LBB2_3
-.LBB2_2:
-	mov	z3.d, z0.d
-	orr	w8, wzr, #0x7ff
-	lsr	z3.d, p0/m, z3.d, #32
-	orr	w9, wzr, #0x3ff
-	mov	z8.s, w8
-	lsr	z3.s, p0/m, z3.s, #20
-	mov	z11.s, w9
-	and	z3.s, p0/m, z3.s, z8.s
-	mov	z7.s, #55               // =0x37
-	sub	z3.s, p0/m, z3.s, z11.s
-	sub	z3.s, p0/m, z3.s, z7.s
-	mov	z7.d, z3.d
-	asr	z7.s, p0/m, z7.s, #31
-	bic	z3.s, p0/m, z3.s, z7.s
-	adrp	x8, rempitabdp
-	add	z3.s, p0/m, z3.s, z3.s
-	add	x8, x8, :lo12:rempitabdp
-	add	z3.s, p0/m, z3.s, z3.s
-	ld1d	{z7.d}, p0/z, [x8, z3.d, lsl #3]
-	adrp	x9, .LCPI2_1
-	ldr	d12, [x9, :lo12:.LCPI2_1]
-	add	x9, x8, #8              // =8
-	mov	z4.d, z0.d
-	ld1d	{z8.d}, p0/z, [x9, z3.d, lsl #3]
-	mov	z5.d, z0.d
-	add	x9, x8, #16             // =16
-	fmul	z4.d, p0/m, z4.d, z7.d
-	fmov	z2.d, #4.00000000
-	ld1d	{z11.d}, p0/z, [x9, z3.d, lsl #3]
-	fnmsb	z5.d, p0/m, z7.d, z4.d
-	mov	z7.d, z4.d
-	mov	z9.d, z0.d
-	fmul	z7.d, p0/m, z7.d, z2.d
-	fmov	z6.d, #0.25000000
-	mov	z10.d, z0.d
-	add	x8, x8, #24             // =24
-	fmul	z9.d, p0/m, z9.d, z8.d
-	frinta	z7.d, p0/m, z7.d
-	mov	z12.d, d12
-	ld1d	{z3.d}, p0/z, [x8, z3.d, lsl #3]
-	fnmsb	z10.d, p0/m, z8.d, z9.d
-	mov	z8.d, z7.d
-	fmul	z7.d, p0/m, z7.d, z6.d
-	mov	z13.d, z11.d
-	frinta	z14.d, p0/m, z4.d
-	fsub	z4.d, p0/m, z4.d, z7.d
-	fmul	z13.d, p0/m, z13.d, z0.d
-	mov	z7.d, z4.d
-	fnmsb	z11.d, p0/m, z0.d, z13.d
-	fadd	z7.d, p0/m, z7.d, z5.d
-	fmad	z3.d, p0/m, z0.d, z11.d
-	mov	z11.d, z7.d
-	fsub	z4.d, p0/m, z4.d, z7.d
-	fadd	z11.d, p0/m, z11.d, z9.d
-	fadd	z4.d, p0/m, z4.d, z5.d
-	mov	z5.d, z11.d
-	fadd	z4.d, p0/m, z4.d, z10.d
-	mov	z10.d, z11.d
-	fsub	z5.d, p0/m, z5.d, z7.d
-	fsub	z10.d, p0/m, z10.d, z5.d
-	fsub	z9.d, p0/m, z9.d, z5.d
-	mov	z5.d, z11.d
-	fmul	z5.d, p0/m, z5.d, z2.d
-	frinta	z5.d, p0/m, z5.d
-	fsub	z7.d, p0/m, z7.d, z10.d
-	mov	z10.d, z5.d
-	fmul	z5.d, p0/m, z5.d, z6.d
-	fadd	z7.d, p0/m, z7.d, z9.d
-	frinta	z9.d, p0/m, z11.d
-	fsub	z11.d, p0/m, z11.d, z5.d
-	fadd	z7.d, p0/m, z7.d, z4.d
-	mov	z4.d, z11.d
-	fadd	z4.d, p0/m, z4.d, z7.d
-	mov	z5.d, z4.d
-	fsub	z11.d, p0/m, z11.d, z4.d
-	fadd	z5.d, p0/m, z5.d, z13.d
-	fadd	z11.d, p0/m, z11.d, z7.d
-	mov	z7.d, z5.d
-	adrp	x9, .LCPI2_3
-	fadd	z11.d, p0/m, z11.d, z3.d
-	mov	z3.d, z5.d
-	fsub	z7.d, p0/m, z7.d, z4.d
-	ldr	d6, [x9, :lo12:.LCPI2_3]
-	fsub	z3.d, p0/m, z3.d, z7.d
-	fsub	z13.d, p0/m, z13.d, z7.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	fadd	z4.d, p0/m, z4.d, z13.d
-	mov	z13.d, z5.d
-	fadd	z4.d, p0/m, z4.d, z11.d
-	mov	z6.d, d6
-	fadd	z13.d, p0/m, z13.d, z4.d
-	fcmgt	p1.d, p0/z, z6.d, z1.d
-	mov	z6.d, z13.d
-	fmul	z6.d, p0/m, z6.d, z12.d
-	sel	z11.d, p1, z0.d, z6.d
-	adrp	x8, .LCPI2_2
-	mov	z7.s, #1                // =0x1
-	mov	z3.s, #2                // =0x2
-	fcmgt	p2.d, p0/z, z11.d, #0.0
-	fmul	z14.d, p0/m, z14.d, z2.d
-	fmul	z9.d, p0/m, z9.d, z2.d
-	ldr	d2, [x8, :lo12:.LCPI2_2]
-	adrp	x8, .LCPI2_4
-	sel	z15.s, p2, z3.s, z7.s
-	ldr	d3, [x8, :lo12:.LCPI2_4]
-	fsub	z8.d, p0/m, z8.d, z14.d
-	fsub	z10.d, p0/m, z10.d, z9.d
-	adrp	x9, .LCPI2_5
-	fcvtzs	z8.s, p0/m, z8.d
-	fcvtzs	z9.s, p0/m, z10.d
-	mov	z2.d, d2
-	add	z8.s, p0/m, z8.s, z9.s
-	mov	z9.d, d3
-	ldr	d3, [x9, :lo12:.LCPI2_5]
-	fsub	z5.d, p0/m, z5.d, z13.d
-	fadd	z5.d, p0/m, z5.d, z4.d
-	mov	z4.d, z13.d
-	fnmsb	z4.d, p0/m, z12.d, z6.d
-	adrp	x8, .LCPI2_6
-	fmad	z5.d, p0/m, z12.d, z4.d
-	ldr	d4, [x8, :lo12:.LCPI2_6]
-	mov	z6.d, d3
-	mov	z3.d, z8.d
-	and	z8.s, p0/m, z8.s, z7.s
-	mov	z7.s, #3                // =0x3
-	fmad	z13.d, p0/m, z2.d, z5.d
-	mov	z2.d, z11.d
-	and	z3.s, p0/m, z3.s, z7.s
-	mov	z7.d, #0                // =0x0
-	and	z2.s, p0/m, z2.s, z9.s
-	sel	z5.d, p1, z7.d, z13.d
-	mov	z7.d, z11.d
-	eor	z6.s, p0/m, z6.s, z2.s
-	mov	z4.d, d4
-	cmpeq	p1.s, p0/z, z8.s, #1
-	fadd	z7.d, p0/m, z7.d, z6.d
-	eor	z4.s, p0/m, z4.s, z2.s
-	mov	z9.d, z7.d
-	sel	z2.d, p1, z7.d, z11.d
-	fsub	z7.d, p0/m, z7.d, z11.d
-	fsub	z9.d, p0/m, z9.d, z7.d
-	mov	z8.d, z5.d
-	fsub	z6.d, p0/m, z6.d, z7.d
-	fsub	z11.d, p0/m, z11.d, z9.d
-	fadd	z11.d, p0/m, z11.d, z6.d
-	fadd	z8.d, p0/m, z8.d, z4.d
-	add	z3.s, p0/m, z3.s, z3.s
-	fadd	z11.d, p0/m, z11.d, z8.d
-	add	z3.s, p0/m, z3.s, z15.s
-	sel	z4.d, p1, z11.d, z5.d
-	asr	z3.s, p0/m, z3.s, #2
-	fadd	z2.d, p0/m, z2.d, z4.d
-.LBB2_3:
-	adrp	x8, .LCPI2_4
-	ldr	d4, [x8, :lo12:.LCPI2_4]
-	adrp	x8, .LCPI2_14
-	ldr	d5, [x8, :lo12:.LCPI2_14]
-	adrp	x8, .LCPI2_15
-	ldr	d6, [x8, :lo12:.LCPI2_15]
+	ldr	d1, [x8, :lo12:.LCPI2_11]
 	adrp	x8, .LCPI2_16
-	ldr	d7, [x8, :lo12:.LCPI2_16]
+	mov	z3.d, z0.d
+	ldr	d2, [x8, :lo12:.LCPI2_16]
+	mov	z1.d, d1
 	adrp	x8, .LCPI2_17
-	ldr	d8, [x8, :lo12:.LCPI2_17]
+	fmul	z3.d, p0/m, z3.d, z1.d
+	frinta	z1.d, p0/m, z3.d
+	ldr	d3, [x8, :lo12:.LCPI2_17]
+	mov	z2.d, d2
+	mov	z4.d, z1.d
+	fmad	z4.d, p0/m, z2.d, z0.d
+	frinta	z2.d, p0/m, z1.d
+	mov	z3.d, d3
+	fcvtzs	z2.s, p0/m, z2.d
+	fmad	z1.d, p0/m, z3.d, z4.d
+.LBB2_2:
+	adrp	x8, .LCPI2_4
+	ldr	d3, [x8, :lo12:.LCPI2_4]
+	adrp	x8, .LCPI2_18
+	ldr	d4, [x8, :lo12:.LCPI2_18]
+	adrp	x8, .LCPI2_19
+	ldr	d5, [x8, :lo12:.LCPI2_19]
+	adrp	x8, .LCPI2_20
+	ldr	d6, [x8, :lo12:.LCPI2_20]
+	adrp	x8, .LCPI2_21
+	ldr	d7, [x8, :lo12:.LCPI2_21]
+	adrp	x8, .LCPI2_22
+	ldr	d8, [x8, :lo12:.LCPI2_22]
 	adrp	x8, .LCPI2_23
 	ldr	d9, [x8, :lo12:.LCPI2_23]
-	adrp	x8, .LCPI2_24
-	ldr	d10, [x8, :lo12:.LCPI2_24]
-	adrp	x8, .LCPI2_18
+	ptrue	p1.b
+	mov	z10.s, #1               // =0x1
+	and	z2.s, p1/m, z2.s, z10.s
+	mov	z3.d, d3
+	cmpeq	p2.s, p1/z, z2.s, #1
 	mov	z4.d, d4
 	mov	z5.d, d5
 	mov	z6.d, d6
 	mov	z7.d, d7
 	mov	z8.d, d8
 	mov	z9.d, d9
-	ldr	d11, [x8, :lo12:.LCPI2_18]
-	adrp	x8, .LCPI2_19
-	mov	z10.d, d10
-	fcmeq	p1.d, p0/z, z1.d, z9.d
-	ldr	d9, [x8, :lo12:.LCPI2_19]
-	fcmgt	p2.d, p0/z, z1.d, z10.d
-	mov	z10.s, #1               // =0x1
-	adrp	x8, .LCPI2_20
-	and	z3.s, p0/m, z3.s, z10.s
-	ldr	d10, [x8, :lo12:.LCPI2_20]
-	cmpeq	p3.s, p0/z, z3.s, #1
-	mov	z1.d, d11
-	mov	z9.d, d9
-	movprfx	z3.d, p3/z, z4.d
-	and	z3.d, p3/m, z3.d, z4.d
-	eor	z3.s, p0/m, z3.s, z2.s
-	fmul	z2.d, p0/m, z2.d, z2.d
-	adrp	x8, .LCPI2_21
-	fmad	z6.d, p0/m, z2.d, z5.d
-	cmpeq	p3.d, p0/z, z0.d, z4.d
-	mov	z0.d, d10
-	ldr	d10, [x8, :lo12:.LCPI2_21]
-	adrp	x8, .LCPI2_22
-	fmad	z6.d, p0/m, z2.d, z7.d
-	ldr	d7, [x8, :lo12:.LCPI2_22]
-	fmad	z6.d, p0/m, z2.d, z8.d
-	fmad	z6.d, p0/m, z2.d, z1.d
-	fmad	z6.d, p0/m, z2.d, z9.d
-	mov	z5.d, d10
-	fmad	z6.d, p0/m, z2.d, z0.d
-	mov	z1.d, d7
-	fmad	z6.d, p0/m, z2.d, z5.d
-	fmad	z6.d, p0/m, z2.d, z1.d
-	fmul	z6.d, p0/m, z6.d, z3.d
+	movprfx	z2.d, p2/z, z3.d
+	and	z2.d, p2/m, z2.d, z3.d
+	adrp	x8, .LCPI2_24
+	eor	z2.s, p1/m, z2.s, z1.s
+	fmul	z1.d, p0/m, z1.d, z1.d
+	ldr	d10, [x8, :lo12:.LCPI2_24]
+	fmad	z5.d, p0/m, z1.d, z4.d
+	adrp	x8, .LCPI2_25
+	fmad	z5.d, p0/m, z1.d, z6.d
+	ldr	d6, [x8, :lo12:.LCPI2_25]
+	adrp	x8, .LCPI2_26
+	fmad	z5.d, p0/m, z1.d, z7.d
+	ldr	d7, [x8, :lo12:.LCPI2_26]
+	fmad	z5.d, p0/m, z1.d, z8.d
+	mov	z4.d, d10
+	fmad	z5.d, p0/m, z1.d, z9.d
+	mov	z6.d, d6
+	fmad	z5.d, p0/m, z1.d, z4.d
+	fmad	z5.d, p0/m, z1.d, z6.d
+	mov	z4.d, d7
+	fmad	z5.d, p0/m, z1.d, z4.d
+	fmul	z5.d, p0/m, z5.d, z2.d
 	ldr	z8, [sp, #7, mul vl]
 	ldr	z9, [sp, #6, mul vl]
 	ldr	z10, [sp, #5, mul vl]
@@ -470,13 +284,229 @@ xsin:                                   // @xsin
 	ldr	z13, [sp, #2, mul vl]
 	ldr	z14, [sp, #1, mul vl]
 	ldr	z15, [sp]
-	orr	p2.b, p0/z, p3.b, p2.b
-	fmul	z2.d, p0/m, z2.d, z6.d
-	fadd	z2.d, p0/m, z2.d, z3.d
-	bic	p0.b, p0/z, p2.b, p1.b
-	sel	z0.d, p0, z4.d, z2.d
+	fmul	z1.d, p0/m, z1.d, z5.d
+	fadd	z1.d, p0/m, z1.d, z2.d
+	cmpeq	p0.d, p0/z, z0.d, z3.d
+	sel	z0.d, p0, z0.d, z1.d
 	addvl	sp, sp, #8
 	ret
+.LBB2_3:
+	adrp	x9, .LCPI2_0
+	ldr	d2, [x9, :lo12:.LCPI2_0]
+	mov	z2.d, d2
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB2_5
+// BB#4:
+	adrp	x8, .LCPI2_9
+	ldr	d1, [x8, :lo12:.LCPI2_9]
+	adrp	x8, .LCPI2_10
+	ldr	d2, [x8, :lo12:.LCPI2_10]
+	adrp	x8, .LCPI2_11
+	ldr	d3, [x8, :lo12:.LCPI2_11]
+	mov	z1.d, d1
+	adrp	x8, .LCPI2_12
+	mov	z6.d, z0.d
+	ldr	d4, [x8, :lo12:.LCPI2_12]
+	fmul	z6.d, p0/m, z6.d, z1.d
+	mov	z2.d, d2
+	adrp	x8, .LCPI2_13
+	frintz	z1.d, p0/m, z6.d
+	mov	z3.d, d3
+	ldr	d5, [x8, :lo12:.LCPI2_13]
+	mov	z7.d, z0.d
+	fmul	z1.d, p0/m, z1.d, z2.d
+	fnmsb	z7.d, p0/m, z3.d, z1.d
+	mov	z4.d, d4
+	mov	z2.d, z1.d
+	frinta	z3.d, p0/m, z7.d
+	adrp	x8, .LCPI2_14
+	fmad	z2.d, p0/m, z4.d, z0.d
+	mov	z6.d, z3.d
+	mov	z5.d, d5
+	ldr	d8, [x8, :lo12:.LCPI2_14]
+	fmad	z6.d, p0/m, z4.d, z2.d
+	mov	z2.d, z1.d
+	adrp	x8, .LCPI2_15
+	fmad	z2.d, p0/m, z5.d, z6.d
+	mov	z6.d, z3.d
+	fmad	z6.d, p0/m, z5.d, z2.d
+	ldr	d5, [x8, :lo12:.LCPI2_15]
+	mov	z4.d, d8
+	mov	z7.d, z1.d
+	fmad	z7.d, p0/m, z4.d, z6.d
+	frinta	z2.d, p0/m, z3.d
+	fadd	z1.d, p0/m, z1.d, z3.d
+	fmad	z3.d, p0/m, z4.d, z7.d
+	mov	z4.d, d5
+	fcvtzs	z2.s, p0/m, z2.d
+	fmad	z1.d, p0/m, z4.d, z3.d
+	b	.LBB2_2
+.LBB2_5:
+	mov	z2.d, z0.d
+	orr	w9, wzr, #0x7ff
+	lsr	z2.d, p0/m, z2.d, #32
+	orr	w8, wzr, #0x3ff
+	mov	z4.s, w9
+	lsr	z2.s, p0/m, z2.s, #20
+	mov	z12.s, w8
+	and	z2.s, p0/m, z2.s, z4.s
+	mov	z3.s, #55               // =0x37
+	sub	z2.s, p0/m, z2.s, z12.s
+	sub	z2.s, p0/m, z2.s, z3.s
+	adrp	x9, .LCPI2_1
+	mov	z3.d, z2.d
+	ldr	d6, [x9, :lo12:.LCPI2_1]
+	asr	z3.s, p0/m, z3.s, #31
+	bic	z2.s, p0/m, z2.s, z3.s
+	adrp	x9, rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	add	x9, x9, :lo12:rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	mov	z6.d, d6
+	ld1d	{z3.d}, p0/z, [x9, z2.d, lsl #3]
+	adrp	x8, .LCPI2_2
+	ldr	d13, [x8, :lo12:.LCPI2_2]
+	add	x8, x9, #8              // =8
+	mov	z7.d, z0.d
+	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
+	mov	z8.d, z0.d
+	add	x8, x9, #16             // =16
+	fmul	z7.d, p0/m, z7.d, z3.d
+	fmov	z5.d, #4.00000000
+	ld1d	{z12.d}, p0/z, [x8, z2.d, lsl #3]
+	fnmsb	z8.d, p0/m, z3.d, z7.d
+	mov	z3.d, z7.d
+	mov	z10.d, z0.d
+	fmul	z3.d, p0/m, z3.d, z5.d
+	fmov	z9.d, #0.25000000
+	mov	z11.d, z0.d
+	add	x9, x9, #24             // =24
+	fmul	z10.d, p0/m, z10.d, z4.d
+	frinta	z3.d, p0/m, z3.d
+	ld1d	{z2.d}, p0/z, [x9, z2.d, lsl #3]
+	fnmsb	z11.d, p0/m, z4.d, z10.d
+	mov	z4.d, z3.d
+	fmul	z3.d, p0/m, z3.d, z9.d
+	mov	z14.d, z12.d
+	frinta	z15.d, p0/m, z7.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fmul	z14.d, p0/m, z14.d, z0.d
+	mov	z3.d, z7.d
+	fnmsb	z12.d, p0/m, z0.d, z14.d
+	fadd	z3.d, p0/m, z3.d, z8.d
+	fmad	z2.d, p0/m, z0.d, z12.d
+	mov	z12.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fadd	z12.d, p0/m, z12.d, z10.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	mov	z8.d, z12.d
+	fadd	z7.d, p0/m, z7.d, z11.d
+	mov	z11.d, z12.d
+	fsub	z8.d, p0/m, z8.d, z3.d
+	fsub	z11.d, p0/m, z11.d, z8.d
+	fsub	z10.d, p0/m, z10.d, z8.d
+	mov	z8.d, z12.d
+	fmul	z8.d, p0/m, z8.d, z5.d
+	frinta	z8.d, p0/m, z8.d
+	fsub	z3.d, p0/m, z3.d, z11.d
+	mov	z11.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z9.d
+	fadd	z3.d, p0/m, z3.d, z10.d
+	frinta	z10.d, p0/m, z12.d
+	fsub	z12.d, p0/m, z12.d, z8.d
+	fadd	z3.d, p0/m, z3.d, z7.d
+	mov	z7.d, z12.d
+	fadd	z7.d, p0/m, z7.d, z3.d
+	mov	z8.d, z7.d
+	fsub	z12.d, p0/m, z12.d, z7.d
+	fadd	z8.d, p0/m, z8.d, z14.d
+	adrp	x8, .LCPI2_3
+	fadd	z12.d, p0/m, z12.d, z3.d
+	mov	z3.d, z8.d
+	mov	z9.d, d13
+	ldr	d13, [x8, :lo12:.LCPI2_3]
+	fadd	z12.d, p0/m, z12.d, z2.d
+	mov	z2.d, z8.d
+	fsub	z3.d, p0/m, z3.d, z7.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fsub	z14.d, p0/m, z14.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z2.d
+	fadd	z7.d, p0/m, z7.d, z14.d
+	mov	z2.d, d13
+	mov	z13.d, z8.d
+	fadd	z7.d, p0/m, z7.d, z12.d
+	fadd	z13.d, p0/m, z13.d, z7.d
+	fsub	z8.d, p0/m, z8.d, z13.d
+	mov	z12.d, z13.d
+	adrp	x8, .LCPI2_4
+	fadd	z8.d, p0/m, z8.d, z7.d
+	mov	z7.d, z13.d
+	fmul	z12.d, p0/m, z12.d, z6.d
+	ldr	d3, [x8, :lo12:.LCPI2_4]
+	fnmsb	z7.d, p0/m, z6.d, z12.d
+	adrp	x8, .LCPI2_5
+	fmad	z8.d, p0/m, z6.d, z7.d
+	ldr	d6, [x8, :lo12:.LCPI2_5]
+	adrp	x8, .LCPI2_6
+	fcmgt	p1.d, p0/z, z2.d, z1.d
+	ldr	d2, [x8, :lo12:.LCPI2_6]
+	adrp	x8, .LCPI2_7
+	mov	z3.d, d3
+	fmad	z13.d, p0/m, z9.d, z8.d
+	mov	z6.d, d6
+	mov	z9.d, d2
+	ldr	d2, [x8, :lo12:.LCPI2_7]
+	fmul	z15.d, p0/m, z15.d, z5.d
+	fmul	z10.d, p0/m, z10.d, z5.d
+	fsub	z4.d, p0/m, z4.d, z15.d
+	fsub	z11.d, p0/m, z11.d, z10.d
+	fcvtzs	z4.s, p0/m, z4.d
+	fcvtzs	z10.s, p0/m, z11.d
+	sel	z11.d, p1, z0.d, z12.d
+	mov	z8.s, #1                // =0x1
+	mov	z5.s, #2                // =0x2
+	mov	z2.d, d2
+	add	z4.s, p0/m, z4.s, z10.s
+	fcmgt	p2.d, p0/z, z11.d, #0.0
+	mov	z7.d, #0                // =0x0
+	sel	z5.s, p2, z5.s, z8.s
+	fcmeq	p2.d, p0/z, z1.d, z2.d
+	mov	z2.d, z4.d
+	and	z4.s, p0/m, z4.s, z8.s
+	sel	z8.d, p1, z7.d, z13.d
+	cmpeq	p1.s, p0/z, z4.s, #1
+	mov	z4.d, z11.d
+	and	z4.s, p0/m, z4.s, z3.s
+	mov	z12.d, z11.d
+	eor	z6.s, p0/m, z6.s, z4.s
+	adrp	x8, .LCPI2_8
+	fadd	z12.d, p0/m, z12.d, z6.d
+	eor	z9.s, p0/m, z9.s, z4.s
+	mov	z3.d, z8.d
+	ldr	d10, [x8, :lo12:.LCPI2_8]
+	mov	z4.d, z12.d
+	fadd	z3.d, p0/m, z3.d, z9.d
+	sel	z9.d, p1, z12.d, z11.d
+	fsub	z12.d, p0/m, z12.d, z11.d
+	fsub	z4.d, p0/m, z4.d, z12.d
+	fsub	z6.d, p0/m, z6.d, z12.d
+	fsub	z11.d, p0/m, z11.d, z4.d
+	mov	z12.s, #3               // =0x3
+	fadd	z11.d, p0/m, z11.d, z6.d
+	mov	z10.d, d10
+	fadd	z11.d, p0/m, z11.d, z3.d
+	and	z2.s, p0/m, z2.s, z12.s
+	sel	z3.d, p1, z11.d, z8.d
+	fcmgt	p1.d, p0/z, z1.d, z10.d
+	add	z2.s, p0/m, z2.s, z2.s
+	add	z2.s, p0/m, z2.s, z5.s
+	fadd	z9.d, p0/m, z9.d, z3.d
+	bic	p1.b, p0/z, p1.b, p2.b
+	asr	z2.s, p0/m, z2.s, #2
+	sel	z1.d, p1, z7.d, z9.d
+	b	.LBB2_2
 .Lfunc_end2:
 	.size	xsin, .Lfunc_end2-xsin
 	.cfi_endproc
@@ -498,43 +528,43 @@ xsin:                                   // @xsin
 .LCPI3_6:
 	.xword	-4858919839960114169    // double -6.123233995736766E-17
 .LCPI3_7:
-	.xword	4491319390000236675     // double 1.8972747694479864E-8
-.LCPI3_8:
-	.xword	4715268809856909312     // double 16777216
-.LCPI3_9:
-	.xword	4599405781057128579     // double 0.31830988618379069
-.LCPI3_10:
-	.xword	-4609115380374306816    // double -3.1415926218032837
-.LCPI3_11:
-	.xword	-4728479766871539712    // double -3.1786509424591713E-8
-.LCPI3_12:
-	.xword	-4854416240384409600    // double -1.2246467864107189E-16
-.LCPI3_13:
-	.xword	-4974046704551119798    // double -1.27366343270219E-24
-.LCPI3_14:
-	.xword	-4609115380302729960    // double -3.1415926535897931
-.LCPI3_15:
-	.xword	-4854416240332743673    // double -1.2246467991473532E-16
-.LCPI3_16:
-	.xword	-4797771615172455600    // double -7.6429259411395447E-13
-.LCPI3_17:
-	.xword	4388899785603723549     // double 2.7205241613852957E-15
-.LCPI3_18:
-	.xword	4460272531817914215     // double 1.605893701172779E-10
-.LCPI3_19:
-	.xword	-4730215273302709927    // double -2.5052106814843123E-8
-.LCPI3_20:
-	.xword	4523617214282464237     // double 2.7557319210442822E-6
-.LCPI3_21:
-	.xword	-4671919876300783067    // double -1.9841269841204645E-4
-.LCPI3_22:
-	.xword	4575957461383581881     // double 0.0083333333333331805
-.LCPI3_23:
-	.xword	-4628199217061079723    // double -0.16666666666666666
-.LCPI3_24:
 	.xword	9218868437227405312     // double +Inf
+.LCPI3_8:
+	.xword	9080133147627747248     // double 1.0000000000000001E+299
+.LCPI3_9:
+	.xword	4491319390000236675     // double 1.8972747694479864E-8
+.LCPI3_10:
+	.xword	4715268809856909312     // double 16777216
+.LCPI3_11:
+	.xword	4599405781057128579     // double 0.31830988618379069
+.LCPI3_12:
+	.xword	-4609115380374306816    // double -3.1415926218032837
+.LCPI3_13:
+	.xword	-4728479766871539712    // double -3.1786509424591713E-8
+.LCPI3_14:
+	.xword	-4854416240384409600    // double -1.2246467864107189E-16
+.LCPI3_15:
+	.xword	-4974046704551119798    // double -1.27366343270219E-24
+.LCPI3_16:
+	.xword	-4609115380302729960    // double -3.1415926535897931
+.LCPI3_17:
+	.xword	-4854416240332743673    // double -1.2246467991473532E-16
+.LCPI3_18:
+	.xword	-4797771615172455600    // double -7.6429259411395447E-13
+.LCPI3_19:
+	.xword	4388899785603723549     // double 2.7205241613852957E-15
+.LCPI3_20:
+	.xword	4460272531817914215     // double 1.605893701172779E-10
+.LCPI3_21:
+	.xword	-4730215273302709927    // double -2.5052106814843123E-8
+.LCPI3_22:
+	.xword	4523617214282464237     // double 2.7557319210442822E-6
+.LCPI3_23:
+	.xword	-4671919876300783067    // double -1.9841269841204645E-4
+.LCPI3_24:
+	.xword	4575957461383581881     // double 0.0083333333333331805
 .LCPI3_25:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
+	.xword	-4628199217061079723    // double -0.16666666666666666
 	.text
 	.globl	xsin_u1
 	.p2align	2
@@ -574,368 +604,96 @@ xsin_u1:                                // @xsin_u1
 	cntp	x9, p1, p2.d
 	cntd	x8
 	cmp	x9, x8
-	b.ne	.LBB3_2
+	b.ne	.LBB3_3
 // BB#1:
-	adrp	x8, .LCPI3_9
-	ldr	d2, [x8, :lo12:.LCPI3_9]
-	adrp	x8, .LCPI3_14
-	mov	z4.d, z0.d
-	ldr	d3, [x8, :lo12:.LCPI3_14]
-	mov	z2.d, d2
-	adrp	x8, .LCPI3_15
-	fmul	z4.d, p0/m, z4.d, z2.d
-	frinta	z6.d, p0/m, z4.d
-	ldr	d4, [x8, :lo12:.LCPI3_15]
-	mov	z5.d, d3
-	mov	z3.d, z6.d
-	fmad	z3.d, p0/m, z5.d, z0.d
-	mov	z4.d, d4
-	frinta	z2.d, p0/m, z6.d
-	fmul	z6.d, p0/m, z6.d, z4.d
-	mov	z4.d, z3.d
-	fadd	z4.d, p0/m, z4.d, z6.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	fcvtzs	z2.s, p0/m, z2.d
-	fadd	z3.d, p0/m, z3.d, z6.d
-	b	.LBB3_5
-.LBB3_2:
-	adrp	x9, .LCPI3_0
-	ldr	d2, [x9, :lo12:.LCPI3_0]
-	mov	z2.d, d2
-	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x9, p1, p2.d
-	cmp	x9, x8
-	b.ne	.LBB3_4
-// BB#3:
-	adrp	x8, .LCPI3_7
-	ldr	d2, [x8, :lo12:.LCPI3_7]
-	adrp	x8, .LCPI3_8
-	ldr	d3, [x8, :lo12:.LCPI3_8]
-	adrp	x8, .LCPI3_9
-	ldr	d4, [x8, :lo12:.LCPI3_9]
-	adrp	x8, .LCPI3_10
-	mov	z2.d, d2
-	mov	z8.d, z0.d
-	ldr	d5, [x8, :lo12:.LCPI3_10]
-	fmul	z8.d, p0/m, z8.d, z2.d
-	mov	z3.d, d3
-	frintz	z8.d, p0/m, z8.d
 	adrp	x8, .LCPI3_11
-	mov	z4.d, d4
-	mov	z9.d, z0.d
-	fmul	z8.d, p0/m, z8.d, z3.d
-	ldr	d6, [x8, :lo12:.LCPI3_11]
-	adrp	x8, .LCPI3_12
-	fnmsb	z9.d, p0/m, z4.d, z8.d
-	ldr	d7, [x8, :lo12:.LCPI3_12]
-	mov	z5.d, d5
-	adrp	x8, .LCPI3_13
-	mov	z3.d, z8.d
-	frinta	z9.d, p0/m, z9.d
-	ldr	d10, [x8, :lo12:.LCPI3_13]
-	mov	z12.d, z9.d
-	fmad	z3.d, p0/m, z5.d, z0.d
-	fmul	z12.d, p0/m, z12.d, z5.d
-	mov	z5.d, z3.d
-	mov	z6.d, d6
-	mov	z2.d, z8.d
-	mov	z13.d, z9.d
-	fadd	z5.d, p0/m, z5.d, z12.d
-	mov	z7.d, d7
-	mov	z4.d, z8.d
-	fmul	z2.d, p0/m, z2.d, z6.d
-	fmul	z13.d, p0/m, z13.d, z6.d
-	mov	z6.d, z5.d
-	fmul	z4.d, p0/m, z4.d, z7.d
-	frinta	z11.d, p0/m, z9.d
-	fadd	z8.d, p0/m, z8.d, z9.d
-	fmul	z9.d, p0/m, z9.d, z7.d
-	mov	z7.d, d10
-	fadd	z6.d, p0/m, z6.d, z2.d
-	fmul	z8.d, p0/m, z8.d, z7.d
-	mov	z7.d, z6.d
-	mov	z10.d, z6.d
-	fsub	z7.d, p0/m, z7.d, z5.d
-	fsub	z10.d, p0/m, z10.d, z7.d
-	fsub	z2.d, p0/m, z2.d, z7.d
-	mov	z7.d, z6.d
-	fadd	z7.d, p0/m, z7.d, z13.d
-	fsub	z3.d, p0/m, z3.d, z5.d
-	fsub	z5.d, p0/m, z5.d, z10.d
-	mov	z10.d, z7.d
-	fadd	z3.d, p0/m, z3.d, z12.d
-	mov	z12.d, z7.d
-	fsub	z10.d, p0/m, z10.d, z6.d
-	fsub	z12.d, p0/m, z12.d, z10.d
-	fsub	z13.d, p0/m, z13.d, z10.d
-	mov	z10.d, z7.d
-	fadd	z5.d, p0/m, z5.d, z2.d
-	fadd	z10.d, p0/m, z10.d, z4.d
-	fadd	z5.d, p0/m, z5.d, z3.d
-	mov	z3.d, z10.d
-	fcvtzs	z2.s, p0/m, z11.d
-	mov	z11.d, z10.d
-	fsub	z3.d, p0/m, z3.d, z7.d
-	fsub	z6.d, p0/m, z6.d, z12.d
-	fsub	z11.d, p0/m, z11.d, z3.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	mov	z3.d, z10.d
-	fadd	z6.d, p0/m, z6.d, z13.d
-	fadd	z3.d, p0/m, z3.d, z9.d
-	fadd	z6.d, p0/m, z6.d, z5.d
-	mov	z5.d, z3.d
-	fsub	z7.d, p0/m, z7.d, z11.d
-	mov	z11.d, z3.d
-	fsub	z5.d, p0/m, z5.d, z10.d
-	fadd	z7.d, p0/m, z7.d, z4.d
-	mov	z4.d, z3.d
-	fsub	z11.d, p0/m, z11.d, z5.d
-	fadd	z4.d, p0/m, z4.d, z8.d
-	fsub	z9.d, p0/m, z9.d, z5.d
-	fsub	z10.d, p0/m, z10.d, z11.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	fadd	z7.d, p0/m, z7.d, z6.d
-	fadd	z10.d, p0/m, z10.d, z9.d
-	fadd	z10.d, p0/m, z10.d, z7.d
-	fadd	z3.d, p0/m, z3.d, z8.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	b	.LBB3_5
-.LBB3_4:
-	mov	z4.d, z0.d
-	orr	w8, wzr, #0x7ff
-	lsr	z4.d, p0/m, z4.d, #32
-	orr	w9, wzr, #0x3ff
-	mov	z9.s, w8
-	lsr	z4.s, p0/m, z4.s, #20
-	mov	z11.s, w9
-	and	z4.s, p0/m, z4.s, z9.s
-	mov	z8.s, #55               // =0x37
-	sub	z4.s, p0/m, z4.s, z11.s
-	sub	z4.s, p0/m, z4.s, z8.s
-	mov	z8.d, z4.d
-	asr	z8.s, p0/m, z8.s, #31
-	bic	z4.s, p0/m, z4.s, z8.s
-	adrp	x8, rempitabdp
-	add	z4.s, p0/m, z4.s, z4.s
-	add	x8, x8, :lo12:rempitabdp
-	add	z4.s, p0/m, z4.s, z4.s
-	ld1d	{z8.d}, p0/z, [x8, z4.d, lsl #3]
-	adrp	x9, .LCPI3_1
-	ldr	d12, [x9, :lo12:.LCPI3_1]
-	add	x9, x8, #8              // =8
-	mov	z3.d, z0.d
-	ld1d	{z9.d}, p0/z, [x9, z4.d, lsl #3]
-	mov	z5.d, z0.d
-	add	x9, x8, #16             // =16
-	fmul	z3.d, p0/m, z3.d, z8.d
-	fmov	z2.d, #4.00000000
-	ld1d	{z11.d}, p0/z, [x9, z4.d, lsl #3]
-	fnmsb	z5.d, p0/m, z8.d, z3.d
-	mov	z8.d, z3.d
-	mov	z7.d, z0.d
-	fmul	z8.d, p0/m, z8.d, z2.d
-	fmov	z6.d, #0.25000000
-	mov	z10.d, z0.d
-	add	x8, x8, #24             // =24
-	fmul	z7.d, p0/m, z7.d, z9.d
-	frinta	z8.d, p0/m, z8.d
-	mov	z12.d, d12
-	ld1d	{z4.d}, p0/z, [x8, z4.d, lsl #3]
-	fnmsb	z10.d, p0/m, z9.d, z7.d
-	mov	z9.d, z8.d
-	fmul	z8.d, p0/m, z8.d, z6.d
-	mov	z13.d, z11.d
-	frinta	z14.d, p0/m, z3.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	fmul	z13.d, p0/m, z13.d, z0.d
-	mov	z8.d, z3.d
-	fnmsb	z11.d, p0/m, z0.d, z13.d
-	fadd	z8.d, p0/m, z8.d, z5.d
-	fmad	z4.d, p0/m, z0.d, z11.d
-	mov	z11.d, z8.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	fadd	z11.d, p0/m, z11.d, z7.d
-	fadd	z3.d, p0/m, z3.d, z5.d
-	mov	z5.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	mov	z10.d, z11.d
-	fsub	z5.d, p0/m, z5.d, z8.d
-	fsub	z10.d, p0/m, z10.d, z5.d
-	fsub	z7.d, p0/m, z7.d, z5.d
-	mov	z5.d, z11.d
-	fmul	z5.d, p0/m, z5.d, z2.d
-	frinta	z5.d, p0/m, z5.d
-	fsub	z8.d, p0/m, z8.d, z10.d
-	mov	z10.d, z5.d
-	fmul	z5.d, p0/m, z5.d, z6.d
-	fadd	z8.d, p0/m, z8.d, z7.d
-	frinta	z7.d, p0/m, z11.d
-	fsub	z11.d, p0/m, z11.d, z5.d
-	fadd	z8.d, p0/m, z8.d, z3.d
-	mov	z3.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z8.d
-	mov	z5.d, z3.d
-	fsub	z11.d, p0/m, z11.d, z3.d
-	fadd	z5.d, p0/m, z5.d, z13.d
-	fadd	z11.d, p0/m, z11.d, z8.d
-	mov	z8.d, z5.d
-	adrp	x9, .LCPI3_3
-	fadd	z11.d, p0/m, z11.d, z4.d
-	mov	z4.d, z5.d
-	fsub	z8.d, p0/m, z8.d, z3.d
-	adrp	x8, .LCPI3_2
-	ldr	d6, [x9, :lo12:.LCPI3_3]
-	fsub	z4.d, p0/m, z4.d, z8.d
-	fmul	z14.d, p0/m, z14.d, z2.d
-	fmul	z7.d, p0/m, z7.d, z2.d
-	ldr	d2, [x8, :lo12:.LCPI3_2]
-	fsub	z13.d, p0/m, z13.d, z8.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	fadd	z3.d, p0/m, z3.d, z13.d
-	mov	z13.d, z5.d
-	fadd	z3.d, p0/m, z3.d, z11.d
-	adrp	x8, .LCPI3_4
-	mov	z6.d, d6
-	fadd	z13.d, p0/m, z13.d, z3.d
-	fsub	z10.d, p0/m, z10.d, z7.d
-	mov	z7.d, d2
-	ldr	d2, [x8, :lo12:.LCPI3_4]
-	fcmgt	p1.d, p0/z, z6.d, z1.d
-	mov	z6.d, z13.d
-	fsub	z5.d, p0/m, z5.d, z13.d
-	fmul	z6.d, p0/m, z6.d, z12.d
-	fsub	z9.d, p0/m, z9.d, z14.d
-	fadd	z5.d, p0/m, z5.d, z3.d
-	mov	z3.d, z13.d
-	adrp	x9, .LCPI3_5
-	fcvtzs	z9.s, p0/m, z9.d
-	fcvtzs	z10.s, p0/m, z10.d
-	fnmsb	z3.d, p0/m, z12.d, z6.d
-	adrp	x8, .LCPI3_6
-	add	z9.s, p0/m, z9.s, z10.s
-	mov	z10.d, d2
-	ldr	d2, [x9, :lo12:.LCPI3_5]
-	fmad	z5.d, p0/m, z12.d, z3.d
-	ldr	d3, [x8, :lo12:.LCPI3_6]
-	sel	z11.d, p1, z0.d, z6.d
-	mov	z8.s, #1                // =0x1
-	mov	z4.s, #2                // =0x2
-	fcmgt	p2.d, p0/z, z11.d, #0.0
-	mov	z6.d, d2
-	mov	z12.d, d3
-	mov	z3.d, z11.d
-	sel	z4.s, p2, z4.s, z8.s
-	mov	z2.d, z9.d
-	and	z9.s, p0/m, z9.s, z8.s
-	mov	z8.s, #3                // =0x3
-	and	z3.s, p0/m, z3.s, z10.s
-	and	z2.s, p0/m, z2.s, z8.s
-	mov	z8.d, #0                // =0x0
-	fmad	z13.d, p0/m, z7.d, z5.d
-	mov	z7.d, z11.d
-	eor	z6.s, p0/m, z6.s, z3.s
-	sel	z5.d, p1, z8.d, z13.d
-	cmpeq	p1.s, p0/z, z9.s, #1
-	fadd	z7.d, p0/m, z7.d, z6.d
-	eor	z12.s, p0/m, z12.s, z3.s
-	mov	z8.d, z7.d
-	sel	z3.d, p1, z7.d, z11.d
-	fsub	z7.d, p0/m, z7.d, z11.d
-	add	z2.s, p0/m, z2.s, z2.s
-	fsub	z8.d, p0/m, z8.d, z7.d
-	add	z2.s, p0/m, z2.s, z4.s
-	mov	z4.d, z5.d
-	fsub	z6.d, p0/m, z6.d, z7.d
-	fsub	z11.d, p0/m, z11.d, z8.d
-	fadd	z11.d, p0/m, z11.d, z6.d
-	fadd	z4.d, p0/m, z4.d, z12.d
-	fadd	z11.d, p0/m, z11.d, z4.d
-	mov	z5.d, p1/m, z11.d
-	mov	z4.d, z3.d
-	fadd	z4.d, p0/m, z4.d, z5.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	asr	z2.s, p0/m, z2.s, #2
-	fadd	z3.d, p0/m, z3.d, z5.d
-.LBB3_5:
+	ldr	d1, [x8, :lo12:.LCPI3_11]
 	adrp	x8, .LCPI3_16
-	ldr	d5, [x8, :lo12:.LCPI3_16]
+	mov	z3.d, z0.d
+	ldr	d2, [x8, :lo12:.LCPI3_16]
+	mov	z1.d, d1
 	adrp	x8, .LCPI3_17
-	ldr	d8, [x8, :lo12:.LCPI3_17]
+	fmul	z3.d, p0/m, z3.d, z1.d
+	frinta	z5.d, p0/m, z3.d
+	ldr	d3, [x8, :lo12:.LCPI3_17]
+	mov	z4.d, d2
+	mov	z2.d, z5.d
+	fmad	z2.d, p0/m, z4.d, z0.d
+	mov	z3.d, d3
+	frinta	z1.d, p0/m, z5.d
+	fmul	z5.d, p0/m, z5.d, z3.d
+	mov	z3.d, z2.d
+	fadd	z3.d, p0/m, z3.d, z5.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fcvtzs	z1.s, p0/m, z1.d
+	fadd	z2.d, p0/m, z2.d, z5.d
+.LBB3_2:
 	adrp	x8, .LCPI3_18
-	ldr	d6, [x8, :lo12:.LCPI3_18]
+	ldr	d4, [x8, :lo12:.LCPI3_18]
 	adrp	x8, .LCPI3_19
-	ldr	d7, [x8, :lo12:.LCPI3_19]
-	adrp	x8, .LCPI3_24
-	ldr	d9, [x8, :lo12:.LCPI3_24]
-	adrp	x8, .LCPI3_25
-	ldr	d10, [x8, :lo12:.LCPI3_25]
+	ldr	d5, [x8, :lo12:.LCPI3_19]
 	adrp	x8, .LCPI3_20
-	ldr	d11, [x8, :lo12:.LCPI3_20]
-	mov	z5.d, d5
-	mov	z8.d, d8
-	mov	z6.d, d6
-	mov	z7.d, d7
-	mov	z9.d, d9
-	mov	z10.d, d10
+	ldr	d6, [x8, :lo12:.LCPI3_20]
 	adrp	x8, .LCPI3_21
-	fcmeq	p1.d, p0/z, z1.d, z9.d
-	fcmgt	p2.d, p0/z, z1.d, z10.d
-	mov	z1.d, d11
-	ldr	d10, [x8, :lo12:.LCPI3_21]
+	ldr	d7, [x8, :lo12:.LCPI3_21]
 	adrp	x8, .LCPI3_22
-	mov	z11.s, #1               // =0x1
-	and	z2.s, p0/m, z2.s, z11.s
-	ldr	d11, [x8, :lo12:.LCPI3_22]
-	mov	z9.d, z4.d
-	fmul	z9.d, p0/m, z9.d, z9.d
+	ldr	d8, [x8, :lo12:.LCPI3_22]
 	adrp	x8, .LCPI3_23
-	fmad	z8.d, p0/m, z9.d, z5.d
-	mov	z10.d, d10
-	mov	z5.d, d11
-	ldr	d11, [x8, :lo12:.LCPI3_23]
-	fmad	z8.d, p0/m, z9.d, z6.d
-	fmad	z8.d, p0/m, z9.d, z7.d
-	fmad	z8.d, p0/m, z9.d, z1.d
-	fmad	z8.d, p0/m, z9.d, z10.d
+	ldr	d9, [x8, :lo12:.LCPI3_23]
+	adrp	x8, .LCPI3_24
+	ldr	d11, [x8, :lo12:.LCPI3_24]
+	mov	z10.d, z3.d
+	mov	z4.d, d4
+	mov	z5.d, d5
+	fmul	z10.d, p0/m, z10.d, z10.d
+	mov	z6.d, d6
+	adrp	x8, .LCPI3_25
+	fmad	z5.d, p0/m, z10.d, z4.d
+	mov	z7.d, d7
+	mov	z8.d, d8
+	mov	z9.d, d9
+	mov	z4.d, d11
+	ldr	d11, [x8, :lo12:.LCPI3_25]
+	fmad	z5.d, p0/m, z10.d, z6.d
+	fmad	z5.d, p0/m, z10.d, z7.d
+	fmad	z5.d, p0/m, z10.d, z8.d
+	fmad	z5.d, p0/m, z10.d, z9.d
 	mov	z7.d, d11
-	fmad	z8.d, p0/m, z9.d, z5.d
-	mov	z10.d, z7.d
-	fmul	z8.d, p0/m, z8.d, z9.d
-	fadd	z10.d, p0/m, z10.d, z8.d
-	fsub	z7.d, p0/m, z7.d, z10.d
-	mov	z5.d, z10.d
-	fadd	z7.d, p0/m, z7.d, z8.d
-	mov	z8.d, z10.d
-	fmul	z5.d, p0/m, z5.d, z9.d
-	mov	z1.d, z4.d
-	fnmsb	z8.d, p0/m, z9.d, z5.d
-	adrp	x8, .LCPI3_4
-	fmad	z7.d, p0/m, z9.d, z8.d
-	fnmsb	z1.d, p0/m, z1.d, z9.d
-	ldr	d9, [x8, :lo12:.LCPI3_4]
-	mov	z6.d, z4.d
-	fadd	z6.d, p0/m, z6.d, z6.d
-	fmov	z8.d, #1.00000000
-	cmpeq	p3.s, p0/z, z2.s, #1
-	fmad	z6.d, p0/m, z3.d, z1.d
-	mov	z1.d, d9
-	movprfx	z9.d, p3/z, z1.d
-	and	z9.d, p3/m, z9.d, z1.d
-	cmpeq	p3.d, p0/z, z0.d, z1.d
-	mov	z0.d, z8.d
-	fadd	z0.d, p0/m, z0.d, z5.d
-	fsub	z8.d, p0/m, z8.d, z0.d
-	fmad	z10.d, p0/m, z6.d, z7.d
+	fmad	z5.d, p0/m, z10.d, z4.d
+	mov	z8.d, z7.d
+	fmul	z5.d, p0/m, z5.d, z10.d
 	fadd	z8.d, p0/m, z8.d, z5.d
-	mov	z2.d, z4.d
-	fadd	z8.d, p0/m, z8.d, z10.d
-	fmul	z2.d, p0/m, z2.d, z8.d
-	fmad	z3.d, p0/m, z0.d, z2.d
-	orr	p2.b, p0/z, p3.b, p2.b
-	fmad	z4.d, p0/m, z0.d, z3.d
-	eor	z9.s, p0/m, z9.s, z4.s
-	bic	p0.b, p0/z, p2.b, p1.b
-	sel	z0.d, p0, z1.d, z9.d
+	fsub	z7.d, p0/m, z7.d, z8.d
+	mov	z4.d, z8.d
+	fadd	z7.d, p0/m, z7.d, z5.d
+	mov	z5.d, z8.d
+	fmul	z4.d, p0/m, z4.d, z10.d
+	fnmsb	z5.d, p0/m, z10.d, z4.d
+	mov	z6.d, z3.d
+	fmad	z7.d, p0/m, z10.d, z5.d
+	mov	z5.d, z3.d
+	fnmsb	z5.d, p0/m, z5.d, z10.d
+	fadd	z6.d, p0/m, z6.d, z6.d
+	fmad	z6.d, p0/m, z2.d, z5.d
+	fmov	z9.d, #1.00000000
+	ptrue	p1.b
+	fmad	z8.d, p0/m, z6.d, z7.d
+	mov	z7.s, #1                // =0x1
+	adrp	x8, .LCPI3_4
+	and	z1.s, p1/m, z1.s, z7.s
+	mov	z7.d, z9.d
+	ldr	d6, [x8, :lo12:.LCPI3_4]
+	fadd	z7.d, p0/m, z7.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z7.d
+	fadd	z9.d, p0/m, z9.d, z4.d
+	mov	z5.d, z3.d
+	fadd	z9.d, p0/m, z9.d, z8.d
+	cmpeq	p2.s, p1/z, z1.s, #1
+	mov	z1.d, d6
+	fmul	z5.d, p0/m, z5.d, z9.d
+	movprfx	z6.d, p2/z, z1.d
+	and	z6.d, p2/m, z6.d, z1.d
+	fmad	z2.d, p0/m, z7.d, z5.d
 	ldr	z8, [sp, #6, mul vl]
 	ldr	z9, [sp, #5, mul vl]
 	ldr	z10, [sp, #4, mul vl]
@@ -943,8 +701,282 @@ xsin_u1:                                // @xsin_u1
 	ldr	z12, [sp, #2, mul vl]
 	ldr	z13, [sp, #1, mul vl]
 	ldr	z14, [sp]
+	fmad	z3.d, p0/m, z7.d, z2.d
+	eor	z6.s, p1/m, z6.s, z3.s
+	cmpeq	p0.d, p0/z, z0.d, z1.d
+	sel	z0.d, p0, z0.d, z6.d
 	addvl	sp, sp, #7
 	ret
+.LBB3_3:
+	adrp	x9, .LCPI3_0
+	ldr	d2, [x9, :lo12:.LCPI3_0]
+	mov	z2.d, d2
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB3_5
+// BB#4:
+	adrp	x8, .LCPI3_9
+	ldr	d1, [x8, :lo12:.LCPI3_9]
+	adrp	x8, .LCPI3_10
+	ldr	d2, [x8, :lo12:.LCPI3_10]
+	adrp	x8, .LCPI3_11
+	ldr	d3, [x8, :lo12:.LCPI3_11]
+	adrp	x8, .LCPI3_12
+	mov	z1.d, d1
+	mov	z7.d, z0.d
+	ldr	d4, [x8, :lo12:.LCPI3_12]
+	fmul	z7.d, p0/m, z7.d, z1.d
+	mov	z2.d, d2
+	frintz	z7.d, p0/m, z7.d
+	adrp	x8, .LCPI3_13
+	mov	z3.d, d3
+	mov	z8.d, z0.d
+	fmul	z7.d, p0/m, z7.d, z2.d
+	ldr	d5, [x8, :lo12:.LCPI3_13]
+	adrp	x8, .LCPI3_14
+	fnmsb	z8.d, p0/m, z3.d, z7.d
+	ldr	d6, [x8, :lo12:.LCPI3_14]
+	mov	z4.d, d4
+	adrp	x8, .LCPI3_15
+	mov	z2.d, z7.d
+	frinta	z8.d, p0/m, z8.d
+	ldr	d9, [x8, :lo12:.LCPI3_15]
+	mov	z11.d, z8.d
+	fmad	z2.d, p0/m, z4.d, z0.d
+	fmul	z11.d, p0/m, z11.d, z4.d
+	mov	z4.d, z2.d
+	mov	z5.d, d5
+	mov	z1.d, z7.d
+	mov	z12.d, z8.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	mov	z6.d, d6
+	mov	z3.d, z7.d
+	fmul	z1.d, p0/m, z1.d, z5.d
+	fmul	z12.d, p0/m, z12.d, z5.d
+	mov	z5.d, z4.d
+	fmul	z3.d, p0/m, z3.d, z6.d
+	frinta	z10.d, p0/m, z8.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z6.d
+	mov	z6.d, d9
+	fadd	z5.d, p0/m, z5.d, z1.d
+	fmul	z7.d, p0/m, z7.d, z6.d
+	mov	z6.d, z5.d
+	mov	z9.d, z5.d
+	fsub	z6.d, p0/m, z6.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z6.d
+	fsub	z1.d, p0/m, z1.d, z6.d
+	mov	z6.d, z5.d
+	fadd	z6.d, p0/m, z6.d, z12.d
+	fsub	z2.d, p0/m, z2.d, z4.d
+	fsub	z4.d, p0/m, z4.d, z9.d
+	mov	z9.d, z6.d
+	fadd	z2.d, p0/m, z2.d, z11.d
+	mov	z11.d, z6.d
+	fsub	z9.d, p0/m, z9.d, z5.d
+	fsub	z11.d, p0/m, z11.d, z9.d
+	fsub	z12.d, p0/m, z12.d, z9.d
+	mov	z9.d, z6.d
+	fadd	z4.d, p0/m, z4.d, z1.d
+	fadd	z9.d, p0/m, z9.d, z3.d
+	fadd	z4.d, p0/m, z4.d, z2.d
+	mov	z2.d, z9.d
+	fcvtzs	z1.s, p0/m, z10.d
+	mov	z10.d, z9.d
+	fsub	z2.d, p0/m, z2.d, z6.d
+	fsub	z5.d, p0/m, z5.d, z11.d
+	fsub	z10.d, p0/m, z10.d, z2.d
+	fsub	z3.d, p0/m, z3.d, z2.d
+	mov	z2.d, z9.d
+	fadd	z5.d, p0/m, z5.d, z12.d
+	fadd	z2.d, p0/m, z2.d, z8.d
+	fadd	z5.d, p0/m, z5.d, z4.d
+	mov	z4.d, z2.d
+	fsub	z6.d, p0/m, z6.d, z10.d
+	mov	z10.d, z2.d
+	fsub	z4.d, p0/m, z4.d, z9.d
+	fadd	z6.d, p0/m, z6.d, z3.d
+	mov	z3.d, z2.d
+	fsub	z10.d, p0/m, z10.d, z4.d
+	fadd	z3.d, p0/m, z3.d, z7.d
+	fsub	z8.d, p0/m, z8.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z10.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fadd	z6.d, p0/m, z6.d, z5.d
+	fadd	z9.d, p0/m, z9.d, z8.d
+	fadd	z9.d, p0/m, z9.d, z6.d
+	fadd	z2.d, p0/m, z2.d, z7.d
+	fadd	z2.d, p0/m, z2.d, z9.d
+	b	.LBB3_2
+.LBB3_5:
+	mov	z2.d, z0.d
+	orr	w8, wzr, #0x7ff
+	adrp	x9, .LCPI3_3
+	lsr	z2.d, p0/m, z2.d, #32
+	ldr	d5, [x9, :lo12:.LCPI3_3]
+	orr	w9, wzr, #0x3ff
+	mov	z4.s, w8
+	lsr	z2.s, p0/m, z2.s, #20
+	mov	z13.s, w9
+	and	z2.s, p0/m, z2.s, z4.s
+	mov	z3.s, #55               // =0x37
+	sub	z2.s, p0/m, z2.s, z13.s
+	sub	z2.s, p0/m, z2.s, z3.s
+	adrp	x8, .LCPI3_7
+	mov	z3.d, z2.d
+	ldr	d6, [x8, :lo12:.LCPI3_7]
+	asr	z3.s, p0/m, z3.s, #31
+	bic	z2.s, p0/m, z2.s, z3.s
+	adrp	x8, rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	add	x8, x8, :lo12:rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	mov	z5.d, d5
+	mov	z6.d, d6
+	ld1d	{z3.d}, p0/z, [x8, z2.d, lsl #3]
+	adrp	x9, .LCPI3_8
+	ldr	d14, [x9, :lo12:.LCPI3_8]
+	add	x9, x8, #8              // =8
+	mov	z7.d, z0.d
+	ld1d	{z4.d}, p0/z, [x9, z2.d, lsl #3]
+	mov	z8.d, z0.d
+	add	x9, x8, #16             // =16
+	fmul	z7.d, p0/m, z7.d, z3.d
+	fmov	z9.d, #4.00000000
+	ld1d	{z13.d}, p0/z, [x9, z2.d, lsl #3]
+	fnmsb	z8.d, p0/m, z3.d, z7.d
+	mov	z3.d, z7.d
+	mov	z11.d, z0.d
+	fmul	z3.d, p0/m, z3.d, z9.d
+	fmov	z10.d, #0.25000000
+	mov	z12.d, z0.d
+	add	x8, x8, #24             // =24
+	fcmeq	p2.d, p0/z, z1.d, z6.d
+	mov	z6.d, d14
+	fmul	z11.d, p0/m, z11.d, z4.d
+	frinta	z3.d, p0/m, z3.d
+	fcmgt	p1.d, p0/z, z5.d, z1.d
+	fcmgt	p3.d, p0/z, z1.d, z6.d
+	ld1d	{z1.d}, p0/z, [x8, z2.d, lsl #3]
+	fnmsb	z12.d, p0/m, z4.d, z11.d
+	mov	z4.d, z3.d
+	fmul	z3.d, p0/m, z3.d, z10.d
+	mov	z2.d, z13.d
+	frinta	z6.d, p0/m, z7.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fmul	z2.d, p0/m, z2.d, z0.d
+	mov	z3.d, z7.d
+	fnmsb	z13.d, p0/m, z0.d, z2.d
+	fadd	z3.d, p0/m, z3.d, z8.d
+	fmad	z1.d, p0/m, z0.d, z13.d
+	mov	z13.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fadd	z13.d, p0/m, z13.d, z11.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	mov	z8.d, z13.d
+	fadd	z7.d, p0/m, z7.d, z12.d
+	mov	z12.d, z13.d
+	fsub	z8.d, p0/m, z8.d, z3.d
+	fsub	z12.d, p0/m, z12.d, z8.d
+	fsub	z11.d, p0/m, z11.d, z8.d
+	mov	z8.d, z13.d
+	fmul	z8.d, p0/m, z8.d, z9.d
+	frinta	z8.d, p0/m, z8.d
+	fsub	z3.d, p0/m, z3.d, z12.d
+	mov	z12.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z10.d
+	fadd	z3.d, p0/m, z3.d, z11.d
+	frinta	z11.d, p0/m, z13.d
+	fsub	z13.d, p0/m, z13.d, z8.d
+	fadd	z3.d, p0/m, z3.d, z7.d
+	mov	z7.d, z13.d
+	fadd	z7.d, p0/m, z7.d, z3.d
+	mov	z8.d, z7.d
+	fsub	z13.d, p0/m, z13.d, z7.d
+	fadd	z8.d, p0/m, z8.d, z2.d
+	fadd	z13.d, p0/m, z13.d, z3.d
+	mov	z3.d, z8.d
+	adrp	x9, .LCPI3_1
+	fadd	z13.d, p0/m, z13.d, z1.d
+	mov	z1.d, z8.d
+	fsub	z3.d, p0/m, z3.d, z7.d
+	ldr	d14, [x9, :lo12:.LCPI3_1]
+	fsub	z1.d, p0/m, z1.d, z3.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z1.d
+	fadd	z7.d, p0/m, z7.d, z2.d
+	adrp	x8, .LCPI3_2
+	fadd	z7.d, p0/m, z7.d, z13.d
+	ldr	d13, [x8, :lo12:.LCPI3_2]
+	mov	z3.d, d14
+	mov	z14.d, z8.d
+	fadd	z14.d, p0/m, z14.d, z7.d
+	mov	z1.d, z14.d
+	adrp	x8, .LCPI3_4
+	fmul	z6.d, p0/m, z6.d, z9.d
+	fmul	z11.d, p0/m, z11.d, z9.d
+	fsub	z8.d, p0/m, z8.d, z14.d
+	fmul	z1.d, p0/m, z1.d, z3.d
+	fsub	z4.d, p0/m, z4.d, z6.d
+	mov	z6.d, d13
+	ldr	d13, [x8, :lo12:.LCPI3_4]
+	adrp	x8, .LCPI3_5
+	fsub	z12.d, p0/m, z12.d, z11.d
+	fadd	z8.d, p0/m, z8.d, z7.d
+	mov	z7.d, z14.d
+	ldr	d11, [x8, :lo12:.LCPI3_5]
+	fcvtzs	z4.s, p0/m, z4.d
+	fcvtzs	z12.s, p0/m, z12.d
+	fnmsb	z7.d, p0/m, z3.d, z1.d
+	mov	z5.s, #1                // =0x1
+	add	z4.s, p0/m, z4.s, z12.s
+	fmad	z8.d, p0/m, z3.d, z7.d
+	sel	z2.d, p1, z0.d, z1.d
+	mov	z7.d, #0                // =0x0
+	mov	z1.d, z4.d
+	and	z4.s, p0/m, z4.s, z5.s
+	mov	z3.s, #3                // =0x3
+	fmad	z14.d, p0/m, z6.d, z8.d
+	mov	z9.d, d13
+	adrp	x8, .LCPI3_6
+	and	z1.s, p0/m, z1.s, z3.s
+	sel	z3.d, p1, z7.d, z14.d
+	cmpeq	p1.s, p0/z, z4.s, #1
+	mov	z4.d, z2.d
+	mov	z11.d, d11
+	ldr	d12, [x8, :lo12:.LCPI3_6]
+	and	z4.s, p0/m, z4.s, z9.s
+	mov	z6.d, z2.d
+	eor	z11.s, p0/m, z11.s, z4.s
+	fadd	z6.d, p0/m, z6.d, z11.d
+	mov	z10.s, #2               // =0x2
+	bic	p2.b, p0/z, p3.b, p2.b
+	fcmgt	p3.d, p0/z, z2.d, #0.0
+	mov	z8.d, z6.d
+	sel	z9.d, p1, z6.d, z2.d
+	fsub	z6.d, p0/m, z6.d, z2.d
+	sel	z10.s, p3, z10.s, z5.s
+	mov	z5.d, d12
+	fsub	z8.d, p0/m, z8.d, z6.d
+	eor	z5.s, p0/m, z5.s, z4.s
+	mov	z4.d, z3.d
+	fsub	z11.d, p0/m, z11.d, z6.d
+	fsub	z2.d, p0/m, z2.d, z8.d
+	fadd	z4.d, p0/m, z4.d, z5.d
+	fadd	z2.d, p0/m, z2.d, z11.d
+	fadd	z2.d, p0/m, z2.d, z4.d
+	mov	z5.d, z9.d
+	sel	z2.d, p1, z2.d, z3.d
+	fadd	z5.d, p0/m, z5.d, z2.d
+	add	z1.s, p0/m, z1.s, z1.s
+	fsub	z9.d, p0/m, z9.d, z5.d
+	add	z1.s, p0/m, z1.s, z10.s
+	fadd	z9.d, p0/m, z9.d, z2.d
+	asr	z1.s, p0/m, z1.s, #2
+	sel	z3.d, p2, z7.d, z5.d
+	sel	z2.d, p2, z7.d, z9.d
+	b	.LBB3_2
 .Lfunc_end3:
 	.size	xsin_u1, .Lfunc_end3-xsin_u1
 	.cfi_endproc
@@ -966,45 +998,45 @@ xsin_u1:                                // @xsin_u1
 .LCPI4_6:
 	.xword	-4858919839960114169    // double -6.123233995736766E-17
 .LCPI4_7:
-	.xword	-4732052646854539133    // double -1.8972747694479864E-8
-.LCPI4_8:
-	.xword	4495822989627607171     // double 3.7945495388959729E-8
-.LCPI4_9:
-	.xword	4599405781057128579     // double 0.31830988618379069
-.LCPI4_10:
-	.xword	-4512606826625236992    // double -8388608
-.LCPI4_11:
-	.xword	4715268809856909312     // double 16777216
-.LCPI4_12:
-	.xword	-4613618980001677312    // double -1.5707963109016418
-.LCPI4_13:
-	.xword	-4732983366498910208    // double -1.5893254712295857E-8
-.LCPI4_14:
-	.xword	-4858919840011780096    // double -6.1232339320535943E-17
-.LCPI4_15:
-	.xword	-4978550304178490294    // double -6.3683171635109499E-25
-.LCPI4_16:
-	.xword	4389126886643033490     // double 2.810099727108632E-15
-.LCPI4_17:
-	.xword	-4872223909453945154    // double -7.9725595500903787E-18
-.LCPI4_18:
-	.xword	-4797767459407702081    // double -7.6471221911815883E-13
-.LCPI4_19:
-	.xword	4460272572843571558     // double 1.605904306056645E-10
-.LCPI4_20:
-	.xword	-4730215272830773370    // double -2.5052108376350205E-8
-.LCPI4_21:
-	.xword	4523617214285646416     // double 2.7557319223919875E-6
-.LCPI4_22:
-	.xword	-4671919876300759097    // double -1.9841269841269616E-4
-.LCPI4_23:
-	.xword	4575957461383581967     // double 0.0083333333333333297
-.LCPI4_24:
-	.xword	-4628199217061079723    // double -0.16666666666666666
-.LCPI4_25:
 	.xword	9218868437227405312     // double +Inf
+.LCPI4_8:
+	.xword	9080133147627747248     // double 1.0000000000000001E+299
+.LCPI4_9:
+	.xword	-4732052646854539133    // double -1.8972747694479864E-8
+.LCPI4_10:
+	.xword	4495822989627607171     // double 3.7945495388959729E-8
+.LCPI4_11:
+	.xword	4599405781057128579     // double 0.31830988618379069
+.LCPI4_12:
+	.xword	-4512606826625236992    // double -8388608
+.LCPI4_13:
+	.xword	4715268809856909312     // double 16777216
+.LCPI4_14:
+	.xword	-4613618980001677312    // double -1.5707963109016418
+.LCPI4_15:
+	.xword	-4732983366498910208    // double -1.5893254712295857E-8
+.LCPI4_16:
+	.xword	-4858919840011780096    // double -6.1232339320535943E-17
+.LCPI4_17:
+	.xword	-4978550304178490294    // double -6.3683171635109499E-25
+.LCPI4_18:
+	.xword	4389126886643033490     // double 2.810099727108632E-15
+.LCPI4_19:
+	.xword	-4872223909453945154    // double -7.9725595500903787E-18
+.LCPI4_20:
+	.xword	-4797767459407702081    // double -7.6471221911815883E-13
+.LCPI4_21:
+	.xword	4460272572843571558     // double 1.605904306056645E-10
+.LCPI4_22:
+	.xword	-4730215272830773370    // double -2.5052108376350205E-8
+.LCPI4_23:
+	.xword	4523617214285646416     // double 2.7557319223919875E-6
+.LCPI4_24:
+	.xword	-4671919876300759097    // double -1.9841269841269616E-4
+.LCPI4_25:
+	.xword	4575957461383581967     // double 0.0083333333333333297
 .LCPI4_26:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
+	.xword	-4628199217061079723    // double -0.16666666666666666
 	.text
 	.globl	xcos
 	.p2align	2
@@ -1012,319 +1044,352 @@ xsin_u1:                                // @xsin_u1
 xcos:                                   // @xcos
 	.cfi_startproc
 // BB#0:
-	addvl	sp, sp, #-6
-	str	z8, [sp, #5, mul vl]
-	str	z9, [sp, #4, mul vl]
-	str	z10, [sp, #3, mul vl]
-	str	z11, [sp, #2, mul vl]
-	str	z12, [sp, #1, mul vl]
-	str	z13, [sp]
-.Lcfi19:                                // cfa = SP + 0 + VG * 48
-	.cfi_escape 0x0f, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi20:                                // cfi(Z8) = SP + 0 + VG * 40
-	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi21:                                // cfi(Z9) = SP + 0 + VG * 32
-	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi22:                                // cfi(Z10) = SP + 0 + VG * 24
-	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi23:                                // cfi(Z11) = SP + 0 + VG * 16
-	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi24:                                // cfi(Z12) = SP + 0 + VG * 8
-	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi25:                                // cfi(Z13) = SP + 0 + VG * 0
-	.cfi_escape 0x10, 0x6d, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
-	adrp	x8, .LCPI4_0
-	ldr	d2, [x8, :lo12:.LCPI4_0]
+	addvl	sp, sp, #-7
+	str	z8, [sp, #6, mul vl]
+	str	z9, [sp, #5, mul vl]
+	str	z10, [sp, #4, mul vl]
+	str	z11, [sp, #3, mul vl]
+	str	z12, [sp, #2, mul vl]
+	str	z13, [sp, #1, mul vl]
+	str	z14, [sp]
+.Lcfi19:                                // cfa = SP + 0 + VG * 56
+	.cfi_escape 0x0f, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi20:                                // cfi(Z8) = SP + 0 + VG * 48
+	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi21:                                // cfi(Z9) = SP + 0 + VG * 40
+	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi22:                                // cfi(Z10) = SP + 0 + VG * 32
+	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi23:                                // cfi(Z11) = SP + 0 + VG * 24
+	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi24:                                // cfi(Z12) = SP + 0 + VG * 16
+	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi25:                                // cfi(Z13) = SP + 0 + VG * 8
+	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi26:                                // cfi(Z14) = SP + 0 + VG * 0
+	.cfi_escape 0x10, 0x6e, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
+	fmov	z2.d, #15.00000000
 	fabs	z1.d, p0/m, z0.d
 	ptrue	p1.d
-	mov	z2.d, d2
 	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x8, p1, p2.d
-	cntd	x9
-	cmp	x8, x9
-	b.ne	.LBB4_2
+	cntp	x9, p1, p2.d
+	cntd	x8
+	cmp	x9, x8
+	b.ne	.LBB4_3
 // BB#1:
-	adrp	x8, .LCPI4_7
-	ldr	d2, [x8, :lo12:.LCPI4_7]
-	adrp	x8, .LCPI4_8
-	ldr	d3, [x8, :lo12:.LCPI4_8]
-	adrp	x8, .LCPI4_9
-	ldr	d4, [x8, :lo12:.LCPI4_9]
-	adrp	x8, .LCPI4_10
-	ldr	d5, [x8, :lo12:.LCPI4_10]
-	mov	z2.d, d2
-	mov	z3.d, d3
-	mov	z6.d, z0.d
-	fmad	z6.d, p0/m, z3.d, z2.d
 	adrp	x8, .LCPI4_11
-	frintz	z2.d, p0/m, z6.d
+	ldr	d1, [x8, :lo12:.LCPI4_11]
+	fmov	z2.d, #-0.50000000
+	mov	z3.d, z0.d
+	adrp	x8, .LCPI4_5
+	mov	z1.d, d1
+	ldr	d4, [x8, :lo12:.LCPI4_5]
+	fmad	z3.d, p0/m, z1.d, z2.d
+	fmov	z2.d, #1.00000000
+	fmov	z1.d, #2.00000000
+	adrp	x8, .LCPI4_6
+	frinta	z3.d, p0/m, z3.d
+	fmad	z1.d, p0/m, z3.d, z2.d
+	ldr	d3, [x8, :lo12:.LCPI4_6]
+	mov	z4.d, d4
+	mov	z5.d, z1.d
+	fmad	z5.d, p0/m, z4.d, z0.d
+	frinta	z0.d, p0/m, z1.d
+	fcvtzs	z2.s, p0/m, z0.d
+	mov	z0.d, d3
+	fmad	z1.d, p0/m, z0.d, z5.d
+.LBB4_2:
+	adrp	x8, .LCPI4_4
+	ldr	d0, [x8, :lo12:.LCPI4_4]
+	adrp	x8, .LCPI4_18
+	ldr	d3, [x8, :lo12:.LCPI4_18]
+	adrp	x8, .LCPI4_19
+	ldr	d4, [x8, :lo12:.LCPI4_19]
+	adrp	x8, .LCPI4_20
+	ldr	d5, [x8, :lo12:.LCPI4_20]
+	adrp	x8, .LCPI4_21
+	ldr	d6, [x8, :lo12:.LCPI4_21]
+	adrp	x8, .LCPI4_22
+	ldr	d7, [x8, :lo12:.LCPI4_22]
+	adrp	x8, .LCPI4_23
+	ldr	d9, [x8, :lo12:.LCPI4_23]
+	mov	z8.s, #2                // =0x2
+	and	z2.s, p0/m, z2.s, z8.s
+	mov	z0.d, d0
+	cmpeq	p1.s, p0/z, z2.s, #0
+	mov	z3.d, d3
 	mov	z4.d, d4
 	mov	z5.d, d5
-	ldr	d7, [x8, :lo12:.LCPI4_11]
-	fmov	z3.d, #-0.50000000
-	mov	z6.d, z2.d
-	fmad	z6.d, p0/m, z5.d, z3.d
-	mov	z3.d, z0.d
-	fmul	z3.d, p0/m, z3.d, z4.d
+	mov	z6.d, d6
+	mov	z7.d, d7
+	mov	z2.d, d9
+	movprfx	z9.d, p1/z, z0.d
+	and	z9.d, p1/m, z9.d, z0.d
+	adrp	x8, .LCPI4_24
+	eor	z9.s, p0/m, z9.s, z1.s
+	fmul	z1.d, p0/m, z1.d, z1.d
+	ldr	d8, [x8, :lo12:.LCPI4_24]
+	fmad	z4.d, p0/m, z1.d, z3.d
+	adrp	x8, .LCPI4_25
+	fmad	z4.d, p0/m, z1.d, z5.d
+	ldr	d3, [x8, :lo12:.LCPI4_25]
+	adrp	x8, .LCPI4_26
+	fmad	z4.d, p0/m, z1.d, z6.d
+	ldr	d5, [x8, :lo12:.LCPI4_26]
+	fmad	z4.d, p0/m, z1.d, z7.d
+	mov	z0.d, d8
+	fmad	z4.d, p0/m, z1.d, z2.d
+	mov	z3.d, d3
+	fmad	z4.d, p0/m, z1.d, z0.d
+	fmad	z4.d, p0/m, z1.d, z3.d
+	mov	z0.d, d5
+	fmad	z4.d, p0/m, z1.d, z0.d
+	fmul	z4.d, p0/m, z4.d, z9.d
+	fmul	z1.d, p0/m, z1.d, z4.d
+	fadd	z1.d, p0/m, z1.d, z9.d
+	ldr	z8, [sp, #6, mul vl]
+	ldr	z9, [sp, #5, mul vl]
+	ldr	z10, [sp, #4, mul vl]
+	ldr	z11, [sp, #3, mul vl]
+	ldr	z12, [sp, #2, mul vl]
+	ldr	z13, [sp, #1, mul vl]
+	ldr	z14, [sp]
+	mov	z0.d, z1.d
+	addvl	sp, sp, #7
+	ret
+.LBB4_3:
+	adrp	x9, .LCPI4_0
+	ldr	d2, [x9, :lo12:.LCPI4_0]
+	mov	z2.d, d2
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB4_5
+// BB#4:
+	adrp	x8, .LCPI4_9
+	ldr	d1, [x8, :lo12:.LCPI4_9]
+	adrp	x8, .LCPI4_10
+	ldr	d2, [x8, :lo12:.LCPI4_10]
+	adrp	x8, .LCPI4_11
+	ldr	d3, [x8, :lo12:.LCPI4_11]
 	adrp	x8, .LCPI4_12
-	fadd	z3.d, p0/m, z3.d, z6.d
-	mov	z5.d, d7
-	ldr	d7, [x8, :lo12:.LCPI4_12]
-	frinta	z3.d, p0/m, z3.d
-	fcvtzs	z3.s, p0/m, z3.d
-	mov	z4.s, #1                // =0x1
-	add	z3.s, p0/m, z3.s, z3.s
+	ldr	d4, [x8, :lo12:.LCPI4_12]
+	mov	z1.d, d1
+	mov	z2.d, d2
+	mov	z5.d, z0.d
+	fmad	z5.d, p0/m, z2.d, z1.d
 	adrp	x8, .LCPI4_13
-	fmul	z2.d, p0/m, z2.d, z5.d
-	add	z3.s, p0/m, z3.s, z4.s
-	mov	z5.d, d7
-	ldr	d7, [x8, :lo12:.LCPI4_13]
-	mov	z6.d, z2.d
-	scvtf	z4.d, p0/m, z3.s
+	frintz	z1.d, p0/m, z5.d
+	mov	z3.d, d3
+	mov	z4.d, d4
+	ldr	d6, [x8, :lo12:.LCPI4_13]
+	fmov	z2.d, #-0.50000000
+	mov	z5.d, z1.d
+	fmad	z5.d, p0/m, z4.d, z2.d
+	mov	z2.d, z0.d
+	fmul	z2.d, p0/m, z2.d, z3.d
 	adrp	x8, .LCPI4_14
-	fmad	z6.d, p0/m, z5.d, z0.d
-	mov	z0.d, z4.d
-	fmad	z0.d, p0/m, z5.d, z6.d
+	fadd	z2.d, p0/m, z2.d, z5.d
+	mov	z4.d, d6
 	ldr	d6, [x8, :lo12:.LCPI4_14]
-	mov	z5.d, d7
-	mov	z7.d, z2.d
+	frinta	z2.d, p0/m, z2.d
+	fcvtzs	z2.s, p0/m, z2.d
+	mov	z3.s, #1                // =0x1
+	add	z2.s, p0/m, z2.s, z2.s
 	adrp	x8, .LCPI4_15
-	fmad	z7.d, p0/m, z5.d, z0.d
-	mov	z0.d, z4.d
-	fmad	z0.d, p0/m, z5.d, z7.d
-	mov	z5.d, d6
+	fmul	z1.d, p0/m, z1.d, z4.d
+	add	z2.s, p0/m, z2.s, z3.s
+	mov	z4.d, d6
 	ldr	d6, [x8, :lo12:.LCPI4_15]
-	mov	z7.d, z2.d
-	fmad	z7.d, p0/m, z5.d, z0.d
-	fadd	z2.d, p0/m, z2.d, z4.d
-	fmad	z4.d, p0/m, z5.d, z7.d
-	mov	z0.d, d6
-	fmad	z2.d, p0/m, z0.d, z4.d
-	b	.LBB4_3
-.LBB4_2:
-	mov	z4.d, z0.d
-	orr	w8, wzr, #0x7ff
-	lsr	z4.d, p0/m, z4.d, #32
-	orr	w9, wzr, #0x3ff
-	mov	z9.s, w8
-	lsr	z4.s, p0/m, z4.s, #20
-	mov	z11.s, w9
-	and	z4.s, p0/m, z4.s, z9.s
-	mov	z8.s, #55               // =0x37
-	sub	z4.s, p0/m, z4.s, z11.s
-	sub	z4.s, p0/m, z4.s, z8.s
-	mov	z8.d, z4.d
-	asr	z8.s, p0/m, z8.s, #31
-	bic	z4.s, p0/m, z4.s, z8.s
-	adrp	x8, rempitabdp
-	add	z4.s, p0/m, z4.s, z4.s
-	add	x8, x8, :lo12:rempitabdp
-	add	z4.s, p0/m, z4.s, z4.s
-	ld1d	{z8.d}, p0/z, [x8, z4.d, lsl #3]
-	add	x9, x8, #8              // =8
-	ld1d	{z9.d}, p0/z, [x9, z4.d, lsl #3]
+	mov	z5.d, z1.d
+	scvtf	z3.d, p0/m, z2.s
+	adrp	x8, .LCPI4_16
+	fmad	z5.d, p0/m, z4.d, z0.d
+	mov	z0.d, z3.d
+	fmad	z0.d, p0/m, z4.d, z5.d
+	ldr	d5, [x8, :lo12:.LCPI4_16]
+	mov	z4.d, d6
+	mov	z6.d, z1.d
+	adrp	x8, .LCPI4_17
+	fmad	z6.d, p0/m, z4.d, z0.d
+	mov	z0.d, z3.d
+	fmad	z0.d, p0/m, z4.d, z6.d
+	mov	z4.d, d5
+	ldr	d5, [x8, :lo12:.LCPI4_17]
+	mov	z6.d, z1.d
+	fmad	z6.d, p0/m, z4.d, z0.d
+	fadd	z1.d, p0/m, z1.d, z3.d
+	fmad	z3.d, p0/m, z4.d, z6.d
+	mov	z0.d, d5
+	fmad	z1.d, p0/m, z0.d, z3.d
+	b	.LBB4_2
+.LBB4_5:
 	mov	z3.d, z0.d
+	orr	w8, wzr, #0x7ff
+	lsr	z3.d, p0/m, z3.d, #32
+	orr	w9, wzr, #0x3ff
+	mov	z8.s, w8
+	lsr	z3.s, p0/m, z3.s, #20
+	mov	z11.s, w9
+	and	z3.s, p0/m, z3.s, z8.s
+	mov	z6.s, #55               // =0x37
+	sub	z3.s, p0/m, z3.s, z11.s
+	sub	z3.s, p0/m, z3.s, z6.s
+	mov	z6.d, z3.d
+	asr	z6.s, p0/m, z6.s, #31
+	bic	z3.s, p0/m, z3.s, z6.s
+	adrp	x8, rempitabdp
+	add	z3.s, p0/m, z3.s, z3.s
+	add	x8, x8, :lo12:rempitabdp
+	add	z3.s, p0/m, z3.s, z3.s
+	adrp	x9, .LCPI4_1
+	ld1d	{z6.d}, p0/z, [x8, z3.d, lsl #3]
+	ldr	d12, [x9, :lo12:.LCPI4_1]
+	add	x9, x8, #8              // =8
+	ld1d	{z8.d}, p0/z, [x9, z3.d, lsl #3]
+	mov	z4.d, z0.d
 	add	x9, x8, #16             // =16
 	add	x8, x8, #24             // =24
-	fmul	z3.d, p0/m, z3.d, z8.d
+	fmul	z4.d, p0/m, z4.d, z6.d
 	fmov	z2.d, #4.00000000
-	mov	z6.d, z0.d
-	ld1d	{z11.d}, p0/z, [x9, z4.d, lsl #3]
-	ld1d	{z12.d}, p0/z, [x8, z4.d, lsl #3]
-	mov	z4.d, z3.d
+	mov	z9.d, z0.d
+	ld1d	{z11.d}, p0/z, [x9, z3.d, lsl #3]
+	ld1d	{z13.d}, p0/z, [x8, z3.d, lsl #3]
+	mov	z3.d, z4.d
 	mov	z10.d, z0.d
-	fmul	z6.d, p0/m, z6.d, z9.d
-	fmul	z4.d, p0/m, z4.d, z2.d
+	fmul	z9.d, p0/m, z9.d, z8.d
+	fmul	z3.d, p0/m, z3.d, z2.d
 	fmov	z7.d, #0.25000000
-	fnmsb	z10.d, p0/m, z9.d, z6.d
-	frinta	z9.d, p0/m, z4.d
-	mov	z5.d, z0.d
-	mov	z4.d, z9.d
-	fmul	z9.d, p0/m, z9.d, z7.d
-	mov	z13.d, z11.d
-	fnmsb	z5.d, p0/m, z8.d, z3.d
+	fnmsb	z10.d, p0/m, z8.d, z9.d
 	frinta	z8.d, p0/m, z3.d
-	fsub	z3.d, p0/m, z3.d, z9.d
-	fmul	z13.d, p0/m, z13.d, z0.d
-	mov	z9.d, z3.d
-	fnmsb	z11.d, p0/m, z0.d, z13.d
-	fadd	z9.d, p0/m, z9.d, z5.d
-	fmad	z12.d, p0/m, z0.d, z11.d
-	mov	z11.d, z9.d
-	fsub	z3.d, p0/m, z3.d, z9.d
-	fadd	z11.d, p0/m, z11.d, z6.d
-	fadd	z3.d, p0/m, z3.d, z5.d
+	mov	z5.d, z0.d
+	mov	z3.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z7.d
+	mov	z14.d, z11.d
+	fnmsb	z5.d, p0/m, z6.d, z4.d
+	frinta	z6.d, p0/m, z4.d
+	fsub	z4.d, p0/m, z4.d, z8.d
+	fmul	z14.d, p0/m, z14.d, z0.d
+	mov	z8.d, z4.d
+	fnmsb	z11.d, p0/m, z0.d, z14.d
+	fadd	z8.d, p0/m, z8.d, z5.d
+	fmad	z13.d, p0/m, z0.d, z11.d
+	mov	z11.d, z8.d
+	fsub	z4.d, p0/m, z4.d, z8.d
+	fadd	z11.d, p0/m, z11.d, z9.d
+	fadd	z4.d, p0/m, z4.d, z5.d
 	mov	z5.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z10.d
+	fadd	z4.d, p0/m, z4.d, z10.d
 	mov	z10.d, z11.d
-	fsub	z5.d, p0/m, z5.d, z9.d
+	fsub	z5.d, p0/m, z5.d, z8.d
 	fsub	z10.d, p0/m, z10.d, z5.d
-	fsub	z6.d, p0/m, z6.d, z5.d
+	fsub	z9.d, p0/m, z9.d, z5.d
 	mov	z5.d, z11.d
 	fmul	z5.d, p0/m, z5.d, z2.d
 	frinta	z5.d, p0/m, z5.d
-	fsub	z9.d, p0/m, z9.d, z10.d
+	fsub	z8.d, p0/m, z8.d, z10.d
 	mov	z10.d, z5.d
 	fmul	z5.d, p0/m, z5.d, z7.d
-	fadd	z9.d, p0/m, z9.d, z6.d
-	frinta	z6.d, p0/m, z11.d
+	fadd	z8.d, p0/m, z8.d, z9.d
+	frinta	z9.d, p0/m, z11.d
 	fsub	z11.d, p0/m, z11.d, z5.d
-	fadd	z9.d, p0/m, z9.d, z3.d
-	mov	z3.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z9.d
-	mov	z5.d, z3.d
-	fsub	z11.d, p0/m, z11.d, z3.d
-	fadd	z5.d, p0/m, z5.d, z13.d
-	fadd	z11.d, p0/m, z11.d, z9.d
-	mov	z9.d, z5.d
-	fadd	z11.d, p0/m, z11.d, z12.d
-	mov	z12.d, z5.d
-	fsub	z9.d, p0/m, z9.d, z3.d
-	adrp	x8, .LCPI4_1
-	fsub	z12.d, p0/m, z12.d, z9.d
-	ldr	d7, [x8, :lo12:.LCPI4_1]
-	fsub	z13.d, p0/m, z13.d, z9.d
-	fsub	z3.d, p0/m, z3.d, z12.d
-	fadd	z3.d, p0/m, z3.d, z13.d
-	mov	z12.d, z5.d
-	fadd	z3.d, p0/m, z3.d, z11.d
-	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z7.d, d7
-	fsub	z5.d, p0/m, z5.d, z12.d
-	mov	z11.d, z12.d
-	fadd	z5.d, p0/m, z5.d, z3.d
-	mov	z3.d, z12.d
-	fmul	z11.d, p0/m, z11.d, z7.d
-	adrp	x8, .LCPI4_2
-	adrp	x9, .LCPI4_3
-	fnmsb	z3.d, p0/m, z7.d, z11.d
-	ldr	d9, [x8, :lo12:.LCPI4_2]
-	fmad	z5.d, p0/m, z7.d, z3.d
-	ldr	d3, [x9, :lo12:.LCPI4_3]
-	fmul	z8.d, p0/m, z8.d, z2.d
-	fmul	z6.d, p0/m, z6.d, z2.d
-	fsub	z4.d, p0/m, z4.d, z8.d
-	fsub	z10.d, p0/m, z10.d, z6.d
-	mov	z9.d, d9
-	adrp	x8, .LCPI4_4
-	mov	z3.d, d3
-	fcvtzs	z4.s, p0/m, z4.d
-	fcvtzs	z8.s, p0/m, z10.d
-	ldr	d6, [x8, :lo12:.LCPI4_4]
-	add	z4.s, p0/m, z4.s, z8.s
-	mov	z8.s, #1                // =0x1
-	adrp	x8, .LCPI4_5
-	fcmgt	p1.d, p0/z, z3.d, z1.d
-	mov	z3.d, z4.d
-	and	z4.s, p0/m, z4.s, z8.s
-	ldr	d8, [x8, :lo12:.LCPI4_5]
-	sel	z0.d, p1, z0.d, z11.d
-	mov	z2.s, #7                // =0x7
-	mov	z10.s, #8               // =0x8
-	fcmgt	p2.d, p0/z, z0.d, #0.0
-	mov	z7.d, #0                // =0x0
-	mov	z2.s, p2/m, z10.s
-	fmov	z10.d, #-1.00000000
-	mov	z6.d, d6
-	adrp	x8, .LCPI4_6
-	mov	z10.d, p2/m, z7.d
-	mov	z13.s, #3               // =0x3
-	mov	z8.d, d8
-	ldr	d11, [x8, :lo12:.LCPI4_6]
-	and	z10.s, p0/m, z10.s, z6.s
-	and	z3.s, p0/m, z3.s, z13.s
-	cmpeq	p2.s, p0/z, z4.s, #0
-	mov	z4.d, z0.d
-	eor	z8.s, p0/m, z8.s, z10.s
-	add	z3.s, p0/m, z3.s, z3.s
-	fmad	z12.d, p0/m, z9.d, z5.d
+	fadd	z8.d, p0/m, z8.d, z4.d
+	mov	z4.d, z11.d
 	fadd	z4.d, p0/m, z4.d, z8.d
-	sel	z5.d, p1, z7.d, z12.d
-	add	z3.s, p0/m, z3.s, z2.s
-	mov	z7.d, z4.d
-	sel	z2.d, p2, z4.d, z0.d
-	fsub	z4.d, p0/m, z4.d, z0.d
-	mov	z11.d, d11
-	fsub	z7.d, p0/m, z7.d, z4.d
-	eor	z11.s, p0/m, z11.s, z10.s
-	mov	z6.d, z5.d
+	mov	z5.d, z4.d
+	fsub	z11.d, p0/m, z11.d, z4.d
+	fadd	z5.d, p0/m, z5.d, z14.d
+	fadd	z11.d, p0/m, z11.d, z8.d
+	mov	z8.d, z5.d
+	adrp	x9, .LCPI4_2
+	fadd	z11.d, p0/m, z11.d, z13.d
+	mov	z13.d, z5.d
 	fsub	z8.d, p0/m, z8.d, z4.d
-	fsub	z0.d, p0/m, z0.d, z7.d
-	fadd	z0.d, p0/m, z0.d, z8.d
-	fadd	z6.d, p0/m, z6.d, z11.d
-	fadd	z0.d, p0/m, z0.d, z6.d
-	sel	z0.d, p2, z0.d, z5.d
-	asr	z3.s, p0/m, z3.s, #1
-	fadd	z2.d, p0/m, z2.d, z0.d
-.LBB4_3:
+	mov	z7.d, d12
+	ldr	d12, [x9, :lo12:.LCPI4_2]
+	fsub	z13.d, p0/m, z13.d, z8.d
+	fsub	z14.d, p0/m, z14.d, z8.d
+	fsub	z4.d, p0/m, z4.d, z13.d
+	fadd	z4.d, p0/m, z4.d, z14.d
+	adrp	x8, .LCPI4_3
+	mov	z13.d, z5.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	mov	z8.d, d12
+	ldr	d12, [x8, :lo12:.LCPI4_3]
+	fadd	z13.d, p0/m, z13.d, z4.d
+	fsub	z5.d, p0/m, z5.d, z13.d
+	mov	z11.d, z13.d
+	fadd	z5.d, p0/m, z5.d, z4.d
+	mov	z4.d, z13.d
+	fmul	z11.d, p0/m, z11.d, z7.d
+	fnmsb	z4.d, p0/m, z7.d, z11.d
 	adrp	x8, .LCPI4_4
-	ldr	d0, [x8, :lo12:.LCPI4_4]
-	adrp	x8, .LCPI4_16
-	ldr	d4, [x8, :lo12:.LCPI4_16]
-	adrp	x8, .LCPI4_17
-	ldr	d5, [x8, :lo12:.LCPI4_17]
-	adrp	x8, .LCPI4_18
-	ldr	d6, [x8, :lo12:.LCPI4_18]
-	adrp	x8, .LCPI4_19
-	ldr	d7, [x8, :lo12:.LCPI4_19]
-	adrp	x8, .LCPI4_20
-	ldr	d8, [x8, :lo12:.LCPI4_20]
-	adrp	x8, .LCPI4_25
-	ldr	d9, [x8, :lo12:.LCPI4_25]
-	mov	z10.s, #2               // =0x2
-	adrp	x8, .LCPI4_26
-	and	z3.s, p0/m, z3.s, z10.s
-	ldr	d10, [x8, :lo12:.LCPI4_26]
-	mov	z0.d, d0
-	cmpeq	p1.s, p0/z, z3.s, #0
-	mov	z4.d, d4
-	mov	z5.d, d5
-	mov	z6.d, d6
+	fmad	z5.d, p0/m, z7.d, z4.d
+	mov	z4.d, d12
+	ldr	d7, [x8, :lo12:.LCPI4_4]
+	adrp	x8, .LCPI4_5
+	fcmgt	p1.d, p0/z, z4.d, z1.d
+	ldr	d4, [x8, :lo12:.LCPI4_5]
+	adrp	x8, .LCPI4_6
+	fmul	z6.d, p0/m, z6.d, z2.d
+	fmul	z9.d, p0/m, z9.d, z2.d
+	ldr	d2, [x8, :lo12:.LCPI4_6]
+	fsub	z3.d, p0/m, z3.d, z6.d
+	fsub	z10.d, p0/m, z10.d, z9.d
 	mov	z7.d, d7
+	mov	z4.d, d4
+	adrp	x8, .LCPI4_7
+	mov	z12.d, d2
+	fcvtzs	z3.s, p0/m, z3.d
+	fcvtzs	z2.s, p0/m, z10.d
+	add	z3.s, p0/m, z3.s, z2.s
+	ldr	d2, [x8, :lo12:.LCPI4_7]
+	sel	z0.d, p1, z0.d, z11.d
+	fmad	z13.d, p0/m, z8.d, z5.d
+	mov	z5.d, #0                // =0x0
+	fmov	z10.d, #-1.00000000
+	fcmgt	p2.d, p0/z, z0.d, #0.0
+	mov	z8.s, #7                // =0x7
+	mov	z6.s, #8                // =0x8
+	mov	z9.s, #1                // =0x1
+	mov	z2.d, d2
+	mov	z10.d, p2/m, z5.d
+	sel	z6.s, p2, z6.s, z8.s
+	fcmeq	p2.d, p0/z, z1.d, z2.d
+	mov	z2.d, z3.d
+	and	z3.s, p0/m, z3.s, z9.s
+	and	z10.s, p0/m, z10.s, z7.s
+	sel	z11.d, p1, z5.d, z13.d
+	cmpeq	p1.s, p0/z, z3.s, #0
+	mov	z3.d, z0.d
+	eor	z4.s, p0/m, z4.s, z10.s
+	adrp	x8, .LCPI4_8
+	eor	z12.s, p0/m, z12.s, z10.s
+	mov	z7.d, z11.d
+	fadd	z3.d, p0/m, z3.d, z4.d
+	ldr	d8, [x8, :lo12:.LCPI4_8]
+	fadd	z7.d, p0/m, z7.d, z12.d
+	mov	z10.d, z3.d
+	sel	z12.d, p1, z3.d, z0.d
+	fsub	z3.d, p0/m, z3.d, z0.d
+	fsub	z10.d, p0/m, z10.d, z3.d
+	fsub	z4.d, p0/m, z4.d, z3.d
+	fsub	z0.d, p0/m, z0.d, z10.d
+	mov	z9.s, #3                // =0x3
+	fadd	z0.d, p0/m, z0.d, z4.d
 	mov	z8.d, d8
-	mov	z9.d, d9
-	adrp	x8, .LCPI4_21
-	mov	z3.d, d10
-	movprfx	z10.d, p1/z, z0.d
-	and	z10.d, p1/m, z10.d, z0.d
-	fcmeq	p2.d, p0/z, z1.d, z9.d
-	ldr	d9, [x8, :lo12:.LCPI4_21]
-	adrp	x8, .LCPI4_22
-	eor	z10.s, p0/m, z10.s, z2.s
-	fmul	z2.d, p0/m, z2.d, z2.d
-	fcmgt	p1.d, p0/z, z1.d, z3.d
-	ldr	d1, [x8, :lo12:.LCPI4_22]
-	adrp	x8, .LCPI4_23
-	fmad	z5.d, p0/m, z2.d, z4.d
-	ldr	d3, [x8, :lo12:.LCPI4_23]
-	fmad	z5.d, p0/m, z2.d, z6.d
-	adrp	x8, .LCPI4_24
-	fmad	z5.d, p0/m, z2.d, z7.d
-	ldr	d4, [x8, :lo12:.LCPI4_24]
-	mov	z0.d, d9
-	fmad	z5.d, p0/m, z2.d, z8.d
-	mov	z1.d, d1
-	fmad	z5.d, p0/m, z2.d, z0.d
-	mov	z3.d, d3
-	fmad	z5.d, p0/m, z2.d, z1.d
-	mov	z0.d, d4
-	fmad	z5.d, p0/m, z2.d, z3.d
-	fmad	z5.d, p0/m, z2.d, z0.d
-	fmul	z5.d, p0/m, z5.d, z10.d
-	fmul	z2.d, p0/m, z2.d, z5.d
-	fadd	z2.d, p0/m, z2.d, z10.d
-	ldr	z8, [sp, #5, mul vl]
-	ldr	z9, [sp, #4, mul vl]
-	ldr	z10, [sp, #3, mul vl]
-	ldr	z11, [sp, #2, mul vl]
-	ldr	z12, [sp, #1, mul vl]
-	ldr	z13, [sp]
+	fadd	z0.d, p0/m, z0.d, z7.d
+	and	z2.s, p0/m, z2.s, z9.s
+	sel	z0.d, p1, z0.d, z11.d
+	fcmgt	p1.d, p0/z, z1.d, z8.d
+	add	z2.s, p0/m, z2.s, z2.s
+	add	z2.s, p0/m, z2.s, z6.s
+	fadd	z12.d, p0/m, z12.d, z0.d
 	bic	p1.b, p0/z, p1.b, p2.b
-	fmov	z0.d, #1.00000000
-	sel	z0.d, p1, z0.d, z2.d
-	addvl	sp, sp, #6
-	ret
+	asr	z2.s, p0/m, z2.s, #1
+	sel	z1.d, p1, z5.d, z12.d
+	b	.LBB4_2
 .Lfunc_end4:
 	.size	xcos, .Lfunc_end4-xcos
 	.cfi_endproc
@@ -1346,43 +1411,43 @@ xcos:                                   // @xcos
 .LCPI5_6:
 	.xword	-4858919839960114169    // double -6.123233995736766E-17
 .LCPI5_7:
-	.xword	-4732052646854539133    // double -1.8972747694479864E-8
-.LCPI5_8:
-	.xword	4495822989627607171     // double 3.7945495388959729E-8
-.LCPI5_9:
-	.xword	4599405781057128579     // double 0.31830988618379069
-.LCPI5_10:
-	.xword	-4512606826625236992    // double -8388608
-.LCPI5_11:
-	.xword	4715268809856909312     // double 16777216
-.LCPI5_12:
-	.xword	-4613618980001677312    // double -1.5707963109016418
-.LCPI5_13:
-	.xword	-4732983366498910208    // double -1.5893254712295857E-8
-.LCPI5_14:
-	.xword	-4858919840011780096    // double -6.1232339320535943E-17
-.LCPI5_15:
-	.xword	-4978550304178490294    // double -6.3683171635109499E-25
-.LCPI5_16:
-	.xword	-4797771615172455600    // double -7.6429259411395447E-13
-.LCPI5_17:
-	.xword	4388899785603723549     // double 2.7205241613852957E-15
-.LCPI5_18:
-	.xword	4460272531817914215     // double 1.605893701172779E-10
-.LCPI5_19:
-	.xword	-4730215273302709927    // double -2.5052106814843123E-8
-.LCPI5_20:
-	.xword	4523617214282464237     // double 2.7557319210442822E-6
-.LCPI5_21:
-	.xword	-4671919876300783067    // double -1.9841269841204645E-4
-.LCPI5_22:
-	.xword	4575957461383581881     // double 0.0083333333333331805
-.LCPI5_23:
-	.xword	-4628199217061079723    // double -0.16666666666666666
-.LCPI5_24:
 	.xword	9218868437227405312     // double +Inf
+.LCPI5_8:
+	.xword	9080133147627747248     // double 1.0000000000000001E+299
+.LCPI5_9:
+	.xword	-4732052646854539133    // double -1.8972747694479864E-8
+.LCPI5_10:
+	.xword	4495822989627607171     // double 3.7945495388959729E-8
+.LCPI5_11:
+	.xword	4599405781057128579     // double 0.31830988618379069
+.LCPI5_12:
+	.xword	-4512606826625236992    // double -8388608
+.LCPI5_13:
+	.xword	4715268809856909312     // double 16777216
+.LCPI5_14:
+	.xword	-4613618980001677312    // double -1.5707963109016418
+.LCPI5_15:
+	.xword	-4732983366498910208    // double -1.5893254712295857E-8
+.LCPI5_16:
+	.xword	-4858919840011780096    // double -6.1232339320535943E-17
+.LCPI5_17:
+	.xword	-4978550304178490294    // double -6.3683171635109499E-25
+.LCPI5_18:
+	.xword	-4797771615172455600    // double -7.6429259411395447E-13
+.LCPI5_19:
+	.xword	4388899785603723549     // double 2.7205241613852957E-15
+.LCPI5_20:
+	.xword	4460272531817914215     // double 1.605893701172779E-10
+.LCPI5_21:
+	.xword	-4730215273302709927    // double -2.5052106814843123E-8
+.LCPI5_22:
+	.xword	4523617214282464237     // double 2.7557319210442822E-6
+.LCPI5_23:
+	.xword	-4671919876300783067    // double -1.9841269841204645E-4
+.LCPI5_24:
+	.xword	4575957461383581881     // double 0.0083333333333331805
 .LCPI5_25:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
+	.xword	-4628199217061079723    // double -0.16666666666666666
 	.text
 	.globl	xcos_u1
 	.p2align	2
@@ -1390,27 +1455,30 @@ xcos:                                   // @xcos
 xcos_u1:                                // @xcos_u1
 	.cfi_startproc
 // BB#0:
-	addvl	sp, sp, #-6
-	str	z8, [sp, #5, mul vl]
-	str	z9, [sp, #4, mul vl]
-	str	z10, [sp, #3, mul vl]
-	str	z11, [sp, #2, mul vl]
-	str	z12, [sp, #1, mul vl]
-	str	z13, [sp]
-.Lcfi26:                                // cfa = SP + 0 + VG * 48
-	.cfi_escape 0x0f, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi27:                                // cfi(Z8) = SP + 0 + VG * 40
-	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi28:                                // cfi(Z9) = SP + 0 + VG * 32
-	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi29:                                // cfi(Z10) = SP + 0 + VG * 24
-	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi30:                                // cfi(Z11) = SP + 0 + VG * 16
-	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi31:                                // cfi(Z12) = SP + 0 + VG * 8
-	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi32:                                // cfi(Z13) = SP + 0 + VG * 0
-	.cfi_escape 0x10, 0x6d, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
+	addvl	sp, sp, #-7
+	str	z8, [sp, #6, mul vl]
+	str	z9, [sp, #5, mul vl]
+	str	z10, [sp, #4, mul vl]
+	str	z11, [sp, #3, mul vl]
+	str	z12, [sp, #2, mul vl]
+	str	z13, [sp, #1, mul vl]
+	str	z14, [sp]
+.Lcfi27:                                // cfa = SP + 0 + VG * 56
+	.cfi_escape 0x0f, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi28:                                // cfi(Z8) = SP + 0 + VG * 48
+	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi29:                                // cfi(Z9) = SP + 0 + VG * 40
+	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi30:                                // cfi(Z10) = SP + 0 + VG * 32
+	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi31:                                // cfi(Z11) = SP + 0 + VG * 24
+	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi32:                                // cfi(Z12) = SP + 0 + VG * 16
+	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi33:                                // cfi(Z13) = SP + 0 + VG * 8
+	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi34:                                // cfi(Z14) = SP + 0 + VG * 0
+	.cfi_escape 0x10, 0x6e, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z2.d, #15.00000000
 	fabs	z1.d, p0/m, z0.d
@@ -1419,409 +1487,410 @@ xcos_u1:                                // @xcos_u1
 	cntp	x9, p1, p2.d
 	cntd	x8
 	cmp	x9, x8
-	b.ne	.LBB5_2
+	b.ne	.LBB5_3
 // BB#1:
-	adrp	x8, .LCPI5_9
-	ldr	d2, [x8, :lo12:.LCPI5_9]
+	adrp	x8, .LCPI5_11
+	ldr	d1, [x8, :lo12:.LCPI5_11]
 	adrp	x8, .LCPI5_5
-	ldr	d3, [x8, :lo12:.LCPI5_5]
-	fmov	z4.d, #-0.50000000
-	mov	z2.d, d2
-	mov	z5.d, z0.d
+	ldr	d2, [x8, :lo12:.LCPI5_5]
+	fmov	z3.d, #-0.50000000
+	mov	z1.d, d1
+	mov	z4.d, z0.d
 	adrp	x8, .LCPI5_6
-	fmad	z5.d, p0/m, z2.d, z4.d
-	ldr	d7, [x8, :lo12:.LCPI5_6]
-	fmov	z8.d, #1.00000000
-	fmov	z9.d, #2.00000000
-	frinta	z4.d, p0/m, z5.d
-	fmad	z9.d, p0/m, z4.d, z8.d
-	mov	z6.d, d3
-	mov	z5.d, z9.d
-	mov	z3.d, z0.d
-	fmul	z5.d, p0/m, z5.d, z6.d
-	mov	z2.d, d7
-	frinta	z4.d, p0/m, z9.d
-	fadd	z3.d, p0/m, z3.d, z5.d
-	fmul	z9.d, p0/m, z9.d, z2.d
-	fcvtzs	z2.s, p0/m, z4.d
-	mov	z4.d, z3.d
-	mov	z6.d, z3.d
-	fsub	z4.d, p0/m, z4.d, z0.d
-	fsub	z6.d, p0/m, z6.d, z4.d
-	fsub	z5.d, p0/m, z5.d, z4.d
-	mov	z4.d, z3.d
-	fadd	z4.d, p0/m, z4.d, z9.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	fsub	z0.d, p0/m, z0.d, z6.d
-	fadd	z0.d, p0/m, z0.d, z5.d
-	fadd	z3.d, p0/m, z3.d, z9.d
-	b	.LBB5_5
+	fmad	z4.d, p0/m, z1.d, z3.d
+	ldr	d6, [x8, :lo12:.LCPI5_6]
+	fmov	z7.d, #1.00000000
+	fmov	z8.d, #2.00000000
+	frinta	z3.d, p0/m, z4.d
+	fmad	z8.d, p0/m, z3.d, z7.d
+	mov	z5.d, d2
+	mov	z4.d, z8.d
+	mov	z2.d, z0.d
+	fmul	z4.d, p0/m, z4.d, z5.d
+	mov	z1.d, d6
+	frinta	z3.d, p0/m, z8.d
+	fadd	z2.d, p0/m, z2.d, z4.d
+	fmul	z8.d, p0/m, z8.d, z1.d
+	fcvtzs	z1.s, p0/m, z3.d
+	mov	z3.d, z2.d
+	mov	z5.d, z2.d
+	fsub	z3.d, p0/m, z3.d, z0.d
+	fsub	z5.d, p0/m, z5.d, z3.d
+	fsub	z4.d, p0/m, z4.d, z3.d
+	mov	z3.d, z2.d
+	fadd	z3.d, p0/m, z3.d, z8.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fsub	z0.d, p0/m, z0.d, z5.d
+	fadd	z0.d, p0/m, z0.d, z4.d
+	fadd	z2.d, p0/m, z2.d, z8.d
+	fadd	z2.d, p0/m, z2.d, z0.d
 .LBB5_2:
+	adrp	x8, .LCPI5_18
+	ldr	d0, [x8, :lo12:.LCPI5_18]
+	adrp	x8, .LCPI5_19
+	ldr	d4, [x8, :lo12:.LCPI5_19]
+	adrp	x8, .LCPI5_20
+	ldr	d5, [x8, :lo12:.LCPI5_20]
+	adrp	x8, .LCPI5_21
+	ldr	d6, [x8, :lo12:.LCPI5_21]
+	adrp	x8, .LCPI5_22
+	ldr	d7, [x8, :lo12:.LCPI5_22]
+	adrp	x8, .LCPI5_23
+	ldr	d8, [x8, :lo12:.LCPI5_23]
+	adrp	x8, .LCPI5_24
+	ldr	d10, [x8, :lo12:.LCPI5_24]
+	mov	z9.d, z3.d
+	mov	z0.d, d0
+	mov	z4.d, d4
+	fmul	z9.d, p0/m, z9.d, z9.d
+	mov	z5.d, d5
+	adrp	x8, .LCPI5_25
+	fmad	z4.d, p0/m, z9.d, z0.d
+	mov	z6.d, d6
+	mov	z7.d, d7
+	mov	z8.d, d8
+	mov	z0.d, d10
+	ldr	d10, [x8, :lo12:.LCPI5_25]
+	fmad	z4.d, p0/m, z9.d, z5.d
+	fmad	z4.d, p0/m, z9.d, z6.d
+	fmad	z4.d, p0/m, z9.d, z7.d
+	fmad	z4.d, p0/m, z9.d, z8.d
+	mov	z6.d, d10
+	fmad	z4.d, p0/m, z9.d, z0.d
+	mov	z7.d, z6.d
+	fmul	z4.d, p0/m, z4.d, z9.d
+	fadd	z7.d, p0/m, z7.d, z4.d
+	fsub	z6.d, p0/m, z6.d, z7.d
+	mov	z0.d, z7.d
+	fadd	z6.d, p0/m, z6.d, z4.d
+	mov	z4.d, z7.d
+	fmul	z0.d, p0/m, z0.d, z9.d
+	fnmsb	z4.d, p0/m, z9.d, z0.d
+	mov	z5.d, z3.d
+	fmad	z6.d, p0/m, z9.d, z4.d
+	mov	z4.d, z3.d
+	fnmsb	z4.d, p0/m, z4.d, z9.d
+	fadd	z5.d, p0/m, z5.d, z5.d
+	fmad	z5.d, p0/m, z2.d, z4.d
+	fmov	z8.d, #1.00000000
+	adrp	x8, .LCPI5_4
+	fmad	z7.d, p0/m, z5.d, z6.d
+	mov	z6.s, #2                // =0x2
+	ldr	d5, [x8, :lo12:.LCPI5_4]
+	and	z1.s, p0/m, z1.s, z6.s
+	mov	z6.d, z8.d
+	fadd	z6.d, p0/m, z6.d, z0.d
+	fsub	z8.d, p0/m, z8.d, z6.d
+	fadd	z8.d, p0/m, z8.d, z0.d
+	mov	z4.d, z3.d
+	cmpeq	p1.s, p0/z, z1.s, #0
+	mov	z1.d, d5
+	fadd	z8.d, p0/m, z8.d, z7.d
+	fmul	z4.d, p0/m, z4.d, z8.d
+	movprfx	z0.d, p1/z, z1.d
+	and	z0.d, p1/m, z0.d, z1.d
+	ldr	z8, [sp, #6, mul vl]
+	ldr	z9, [sp, #5, mul vl]
+	ldr	z10, [sp, #4, mul vl]
+	ldr	z11, [sp, #3, mul vl]
+	ldr	z12, [sp, #2, mul vl]
+	ldr	z13, [sp, #1, mul vl]
+	ldr	z14, [sp]
+	fmad	z2.d, p0/m, z6.d, z4.d
+	fmad	z3.d, p0/m, z6.d, z2.d
+	eor	z0.s, p0/m, z0.s, z3.s
+	addvl	sp, sp, #7
+	ret
+.LBB5_3:
 	adrp	x9, .LCPI5_0
 	ldr	d2, [x9, :lo12:.LCPI5_0]
 	mov	z2.d, d2
 	fcmgt	p2.d, p0/z, z2.d, z1.d
 	cntp	x9, p1, p2.d
 	cmp	x9, x8
-	b.ne	.LBB5_4
-// BB#3:
-	adrp	x8, .LCPI5_7
-	ldr	d2, [x8, :lo12:.LCPI5_7]
-	adrp	x8, .LCPI5_8
-	ldr	d3, [x8, :lo12:.LCPI5_8]
+	b.ne	.LBB5_5
+// BB#4:
 	adrp	x8, .LCPI5_9
-	mov	z4.d, d2
-	ldr	d2, [x8, :lo12:.LCPI5_9]
+	ldr	d1, [x8, :lo12:.LCPI5_9]
 	adrp	x8, .LCPI5_10
-	mov	z6.d, d3
-	ldr	d3, [x8, :lo12:.LCPI5_10]
+	ldr	d2, [x8, :lo12:.LCPI5_10]
 	adrp	x8, .LCPI5_11
-	ldr	d5, [x8, :lo12:.LCPI5_11]
+	mov	z3.d, d1
+	ldr	d1, [x8, :lo12:.LCPI5_11]
 	adrp	x8, .LCPI5_12
-	ldr	d7, [x8, :lo12:.LCPI5_12]
-	mov	z10.d, z0.d
-	fmad	z10.d, p0/m, z6.d, z4.d
-	mov	z2.d, d2
-	mov	z3.d, d3
-	mov	z8.d, d5
-	mov	z5.d, d7
-	mov	z7.d, z0.d
-	frintz	z10.d, p0/m, z10.d
+	mov	z5.d, d2
+	ldr	d2, [x8, :lo12:.LCPI5_12]
 	adrp	x8, .LCPI5_13
-	fmov	z9.d, #-0.50000000
-	fmul	z7.d, p0/m, z7.d, z2.d
-	mov	z2.d, z10.d
-	ldr	d11, [x8, :lo12:.LCPI5_13]
+	ldr	d4, [x8, :lo12:.LCPI5_13]
 	adrp	x8, .LCPI5_14
-	fmul	z10.d, p0/m, z10.d, z8.d
-	fmad	z2.d, p0/m, z3.d, z9.d
-	ldr	d12, [x8, :lo12:.LCPI5_14]
-	mov	z3.d, z10.d
-	fadd	z7.d, p0/m, z7.d, z2.d
-	fmad	z3.d, p0/m, z5.d, z0.d
-	frinta	z0.d, p0/m, z7.d
-	fcvtzs	z2.s, p0/m, z0.d
-	mov	z4.s, #1                // =0x1
+	ldr	d6, [x8, :lo12:.LCPI5_14]
+	mov	z9.d, z0.d
+	fmad	z9.d, p0/m, z5.d, z3.d
+	mov	z1.d, d1
+	mov	z2.d, d2
+	mov	z7.d, d4
+	mov	z4.d, d6
+	mov	z6.d, z0.d
+	frintz	z9.d, p0/m, z9.d
 	adrp	x8, .LCPI5_15
-	add	z2.s, p0/m, z2.s, z2.s
-	mov	z11.d, d11
-	mov	z6.d, d12
-	ldr	d12, [x8, :lo12:.LCPI5_15]
-	add	z2.s, p0/m, z2.s, z4.s
-	scvtf	z0.d, p0/m, z2.s
-	mov	z4.d, z0.d
-	mov	z9.d, z10.d
-	fmul	z4.d, p0/m, z4.d, z5.d
-	mov	z5.d, z3.d
-	mov	z8.d, z10.d
-	fmul	z9.d, p0/m, z9.d, z6.d
-	mov	z7.d, z0.d
-	fadd	z10.d, p0/m, z10.d, z0.d
-	fmul	z0.d, p0/m, z0.d, z6.d
-	mov	z6.d, d12
-	fadd	z5.d, p0/m, z5.d, z4.d
-	fmul	z10.d, p0/m, z10.d, z6.d
-	mov	z6.d, z5.d
-	fmul	z8.d, p0/m, z8.d, z11.d
-	fmul	z7.d, p0/m, z7.d, z11.d
-	mov	z11.d, z5.d
-	fsub	z6.d, p0/m, z6.d, z3.d
-	fsub	z11.d, p0/m, z11.d, z6.d
-	fsub	z4.d, p0/m, z4.d, z6.d
-	mov	z6.d, z5.d
-	fadd	z6.d, p0/m, z6.d, z8.d
-	fsub	z3.d, p0/m, z3.d, z11.d
-	mov	z11.d, z6.d
-	fadd	z3.d, p0/m, z3.d, z4.d
-	mov	z4.d, z6.d
-	fsub	z11.d, p0/m, z11.d, z5.d
-	fsub	z4.d, p0/m, z4.d, z11.d
-	fsub	z8.d, p0/m, z8.d, z11.d
-	mov	z11.d, z6.d
-	fadd	z11.d, p0/m, z11.d, z7.d
-	fsub	z5.d, p0/m, z5.d, z4.d
-	mov	z12.d, z11.d
-	mov	z4.d, z11.d
-	fadd	z5.d, p0/m, z5.d, z8.d
-	fadd	z12.d, p0/m, z12.d, z9.d
-	mov	z8.d, z11.d
-	fsub	z4.d, p0/m, z4.d, z6.d
-	fadd	z5.d, p0/m, z5.d, z3.d
-	mov	z3.d, z12.d
-	fsub	z8.d, p0/m, z8.d, z4.d
-	fsub	z7.d, p0/m, z7.d, z4.d
-	mov	z4.d, z12.d
-	fsub	z3.d, p0/m, z3.d, z11.d
-	fsub	z6.d, p0/m, z6.d, z8.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	fsub	z9.d, p0/m, z9.d, z3.d
-	mov	z3.d, z12.d
-	fadd	z6.d, p0/m, z6.d, z7.d
-	fadd	z3.d, p0/m, z3.d, z0.d
-	fadd	z6.d, p0/m, z6.d, z5.d
-	mov	z5.d, z3.d
-	mov	z7.d, z3.d
-	fsub	z5.d, p0/m, z5.d, z12.d
-	fsub	z11.d, p0/m, z11.d, z4.d
-	mov	z4.d, z3.d
-	fsub	z7.d, p0/m, z7.d, z5.d
-	fadd	z11.d, p0/m, z11.d, z9.d
-	fadd	z4.d, p0/m, z4.d, z10.d
-	fsub	z0.d, p0/m, z0.d, z5.d
-	fsub	z12.d, p0/m, z12.d, z7.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	fadd	z11.d, p0/m, z11.d, z6.d
-	fadd	z12.d, p0/m, z12.d, z0.d
-	fadd	z12.d, p0/m, z12.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	fadd	z3.d, p0/m, z3.d, z12.d
-	b	.LBB5_6
-.LBB5_4:
-	mov	z5.d, z0.d
-	orr	w8, wzr, #0x7ff
-	lsr	z5.d, p0/m, z5.d, #32
-	orr	w9, wzr, #0x3ff
-	mov	z9.s, w8
-	lsr	z5.s, p0/m, z5.s, #20
-	mov	z11.s, w9
-	and	z5.s, p0/m, z5.s, z9.s
-	mov	z8.s, #55               // =0x37
-	sub	z5.s, p0/m, z5.s, z11.s
-	sub	z5.s, p0/m, z5.s, z8.s
-	mov	z8.d, z5.d
-	asr	z8.s, p0/m, z8.s, #31
-	bic	z5.s, p0/m, z5.s, z8.s
-	adrp	x8, rempitabdp
-	add	z5.s, p0/m, z5.s, z5.s
-	add	x8, x8, :lo12:rempitabdp
-	add	z5.s, p0/m, z5.s, z5.s
-	ld1d	{z8.d}, p0/z, [x8, z5.d, lsl #3]
-	add	x9, x8, #8              // =8
-	ld1d	{z9.d}, p0/z, [x9, z5.d, lsl #3]
-	mov	z3.d, z0.d
-	add	x9, x8, #16             // =16
-	add	x8, x8, #24             // =24
-	fmul	z3.d, p0/m, z3.d, z8.d
-	fmov	z2.d, #4.00000000
-	mov	z4.d, z0.d
-	ld1d	{z11.d}, p0/z, [x9, z5.d, lsl #3]
-	ld1d	{z12.d}, p0/z, [x8, z5.d, lsl #3]
-	mov	z5.d, z3.d
-	mov	z10.d, z0.d
-	fmul	z4.d, p0/m, z4.d, z9.d
-	fmul	z5.d, p0/m, z5.d, z2.d
-	fmov	z7.d, #0.25000000
-	fnmsb	z10.d, p0/m, z9.d, z4.d
-	frinta	z9.d, p0/m, z5.d
-	mov	z6.d, z0.d
-	mov	z5.d, z9.d
-	fmul	z9.d, p0/m, z9.d, z7.d
-	mov	z13.d, z11.d
-	fnmsb	z6.d, p0/m, z8.d, z3.d
-	frinta	z8.d, p0/m, z3.d
-	fsub	z3.d, p0/m, z3.d, z9.d
-	fmul	z13.d, p0/m, z13.d, z0.d
-	mov	z9.d, z3.d
-	fnmsb	z11.d, p0/m, z0.d, z13.d
-	fadd	z9.d, p0/m, z9.d, z6.d
-	fmad	z12.d, p0/m, z0.d, z11.d
-	mov	z11.d, z9.d
-	fsub	z3.d, p0/m, z3.d, z9.d
-	fadd	z11.d, p0/m, z11.d, z4.d
-	fadd	z3.d, p0/m, z3.d, z6.d
-	mov	z6.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	mov	z10.d, z11.d
-	fsub	z6.d, p0/m, z6.d, z9.d
-	fsub	z10.d, p0/m, z10.d, z6.d
-	fsub	z4.d, p0/m, z4.d, z6.d
-	mov	z6.d, z11.d
-	fmul	z6.d, p0/m, z6.d, z2.d
-	frinta	z6.d, p0/m, z6.d
-	fsub	z9.d, p0/m, z9.d, z10.d
-	mov	z10.d, z6.d
-	fmul	z6.d, p0/m, z6.d, z7.d
-	fadd	z9.d, p0/m, z9.d, z4.d
-	frinta	z4.d, p0/m, z11.d
-	fsub	z11.d, p0/m, z11.d, z6.d
-	fadd	z9.d, p0/m, z9.d, z3.d
-	mov	z3.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z9.d
-	mov	z6.d, z3.d
-	fsub	z11.d, p0/m, z11.d, z3.d
-	fadd	z6.d, p0/m, z6.d, z13.d
-	adrp	x8, .LCPI5_1
-	fadd	z11.d, p0/m, z11.d, z9.d
-	mov	z9.d, z6.d
-	ldr	d7, [x8, :lo12:.LCPI5_1]
-	fadd	z11.d, p0/m, z11.d, z12.d
-	mov	z12.d, z6.d
-	fsub	z9.d, p0/m, z9.d, z3.d
-	adrp	x8, .LCPI5_2
-	adrp	x9, .LCPI5_3
-	fmul	z8.d, p0/m, z8.d, z2.d
-	fsub	z12.d, p0/m, z12.d, z9.d
-	fsub	z13.d, p0/m, z13.d, z9.d
-	ldr	d9, [x8, :lo12:.LCPI5_2]
-	fsub	z5.d, p0/m, z5.d, z8.d
-	ldr	d8, [x9, :lo12:.LCPI5_3]
-	fsub	z3.d, p0/m, z3.d, z12.d
-	fadd	z3.d, p0/m, z3.d, z13.d
-	fmul	z4.d, p0/m, z4.d, z2.d
-	mov	z12.d, z6.d
-	fadd	z3.d, p0/m, z3.d, z11.d
-	fsub	z10.d, p0/m, z10.d, z4.d
-	mov	z7.d, d7
-	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z9.d, d9
-	adrp	x8, .LCPI5_4
-	mov	z2.d, d8
-	fcvtzs	z5.s, p0/m, z5.d
-	fcvtzs	z8.s, p0/m, z10.d
-	fsub	z6.d, p0/m, z6.d, z12.d
-	mov	z11.d, z12.d
-	ldr	d4, [x8, :lo12:.LCPI5_4]
-	add	z5.s, p0/m, z5.s, z8.s
-	mov	z8.s, #1                // =0x1
-	adrp	x8, .LCPI5_5
-	fadd	z6.d, p0/m, z6.d, z3.d
-	mov	z3.d, z12.d
-	fmul	z11.d, p0/m, z11.d, z7.d
-	fcmgt	p1.d, p0/z, z2.d, z1.d
-	mov	z2.d, z5.d
-	and	z5.s, p0/m, z5.s, z8.s
-	ldr	d8, [x8, :lo12:.LCPI5_5]
-	fnmsb	z3.d, p0/m, z7.d, z11.d
-	sel	z0.d, p1, z0.d, z11.d
-	fmad	z6.d, p0/m, z7.d, z3.d
-	mov	z3.d, #0                // =0x0
-	fcmgt	p2.d, p0/z, z0.d, #0.0
-	fmov	z11.d, #-1.00000000
-	mov	z7.s, #3                // =0x3
-	mov	z4.d, d4
-	adrp	x8, .LCPI5_6
-	mov	z11.d, p2/m, z3.d
-	mov	z13.s, #7               // =0x7
-	and	z2.s, p0/m, z2.s, z7.s
-	mov	z7.s, #8                // =0x8
-	mov	z8.d, d8
-	ldr	d10, [x8, :lo12:.LCPI5_6]
-	and	z11.s, p0/m, z11.s, z4.s
-	sel	z7.s, p2, z7.s, z13.s
-	cmpeq	p2.s, p0/z, z5.s, #0
-	mov	z5.d, z0.d
-	eor	z8.s, p0/m, z8.s, z11.s
-	add	z2.s, p0/m, z2.s, z2.s
-	fmad	z12.d, p0/m, z9.d, z6.d
-	fadd	z5.d, p0/m, z5.d, z8.d
-	sel	z6.d, p1, z3.d, z12.d
-	add	z2.s, p0/m, z2.s, z7.s
-	mov	z7.d, z5.d
-	sel	z3.d, p2, z5.d, z0.d
-	fsub	z5.d, p0/m, z5.d, z0.d
-	mov	z10.d, d10
-	fsub	z7.d, p0/m, z7.d, z5.d
-	eor	z10.s, p0/m, z10.s, z11.s
-	mov	z4.d, z6.d
-	fsub	z8.d, p0/m, z8.d, z5.d
-	fsub	z0.d, p0/m, z0.d, z7.d
-	fadd	z0.d, p0/m, z0.d, z8.d
-	fadd	z4.d, p0/m, z4.d, z10.d
-	fadd	z0.d, p0/m, z0.d, z4.d
-	sel	z0.d, p2, z0.d, z6.d
-	mov	z4.d, z3.d
-	fadd	z4.d, p0/m, z4.d, z0.d
-	asr	z2.s, p0/m, z2.s, #1
-	fsub	z3.d, p0/m, z3.d, z4.d
-.LBB5_5:
-	fadd	z3.d, p0/m, z3.d, z0.d
-.LBB5_6:
+	fmov	z8.d, #-0.50000000
+	fmul	z6.d, p0/m, z6.d, z1.d
+	mov	z1.d, z9.d
+	ldr	d10, [x8, :lo12:.LCPI5_15]
 	adrp	x8, .LCPI5_16
-	ldr	d0, [x8, :lo12:.LCPI5_16]
+	fmul	z9.d, p0/m, z9.d, z7.d
+	fmad	z1.d, p0/m, z2.d, z8.d
+	ldr	d11, [x8, :lo12:.LCPI5_16]
+	mov	z2.d, z9.d
+	fadd	z6.d, p0/m, z6.d, z1.d
+	fmad	z2.d, p0/m, z4.d, z0.d
+	frinta	z0.d, p0/m, z6.d
+	fcvtzs	z1.s, p0/m, z0.d
+	mov	z3.s, #1                // =0x1
 	adrp	x8, .LCPI5_17
-	ldr	d6, [x8, :lo12:.LCPI5_17]
-	adrp	x8, .LCPI5_18
-	ldr	d7, [x8, :lo12:.LCPI5_18]
-	adrp	x8, .LCPI5_19
-	ldr	d8, [x8, :lo12:.LCPI5_19]
-	adrp	x8, .LCPI5_20
-	mov	z5.d, d0
-	mov	z0.d, d6
-	ldr	d6, [x8, :lo12:.LCPI5_20]
-	adrp	x8, .LCPI5_4
-	ldr	d9, [x8, :lo12:.LCPI5_4]
-	adrp	x8, .LCPI5_24
-	ldr	d10, [x8, :lo12:.LCPI5_24]
-	mov	z11.s, #2               // =0x2
-	adrp	x8, .LCPI5_25
-	and	z2.s, p0/m, z2.s, z11.s
-	ldr	d11, [x8, :lo12:.LCPI5_25]
-	mov	z7.d, d7
-	mov	z8.d, d8
-	mov	z6.d, d6
-	mov	z9.d, d9
+	add	z1.s, p0/m, z1.s, z1.s
 	mov	z10.d, d10
-	adrp	x8, .LCPI5_21
-	cmpeq	p1.s, p0/z, z2.s, #0
-	fcmeq	p2.d, p0/z, z1.d, z10.d
-	ldr	d10, [x8, :lo12:.LCPI5_21]
-	adrp	x8, .LCPI5_22
-	mov	z2.d, d11
-	movprfx	z11.d, p1/z, z9.d
-	and	z11.d, p1/m, z11.d, z9.d
-	ldr	d9, [x8, :lo12:.LCPI5_22]
-	fcmgt	p1.d, p0/z, z1.d, z2.d
-	mov	z1.d, z4.d
-	fmul	z1.d, p0/m, z1.d, z1.d
-	adrp	x8, .LCPI5_23
-	fmad	z0.d, p0/m, z1.d, z5.d
-	mov	z2.d, d10
-	mov	z5.d, d9
-	ldr	d9, [x8, :lo12:.LCPI5_23]
-	fmad	z0.d, p0/m, z1.d, z7.d
-	fmad	z0.d, p0/m, z1.d, z8.d
-	fmad	z0.d, p0/m, z1.d, z6.d
-	fmad	z0.d, p0/m, z1.d, z2.d
-	mov	z8.d, d9
-	fmad	z0.d, p0/m, z1.d, z5.d
-	mov	z2.d, z8.d
-	fmul	z0.d, p0/m, z0.d, z1.d
-	fadd	z2.d, p0/m, z2.d, z0.d
-	fsub	z8.d, p0/m, z8.d, z2.d
-	mov	z5.d, z2.d
-	fadd	z8.d, p0/m, z8.d, z0.d
-	mov	z0.d, z2.d
-	fmul	z5.d, p0/m, z5.d, z1.d
-	mov	z7.d, z4.d
-	mov	z6.d, z4.d
-	fnmsb	z0.d, p0/m, z1.d, z5.d
-	fmad	z8.d, p0/m, z1.d, z0.d
-	fmov	z0.d, #1.00000000
-	fnmsb	z6.d, p0/m, z6.d, z1.d
-	fadd	z7.d, p0/m, z7.d, z7.d
-	fmad	z7.d, p0/m, z3.d, z6.d
+	mov	z5.d, d11
+	ldr	d11, [x8, :lo12:.LCPI5_17]
+	add	z1.s, p0/m, z1.s, z3.s
+	scvtf	z0.d, p0/m, z1.s
+	mov	z3.d, z0.d
+	mov	z8.d, z9.d
+	fmul	z3.d, p0/m, z3.d, z4.d
+	mov	z4.d, z2.d
+	mov	z7.d, z9.d
+	fmul	z8.d, p0/m, z8.d, z5.d
 	mov	z6.d, z0.d
-	fmad	z2.d, p0/m, z7.d, z8.d
+	fadd	z9.d, p0/m, z9.d, z0.d
+	fmul	z0.d, p0/m, z0.d, z5.d
+	mov	z5.d, d11
+	fadd	z4.d, p0/m, z4.d, z3.d
+	fmul	z9.d, p0/m, z9.d, z5.d
+	mov	z5.d, z4.d
+	fmul	z7.d, p0/m, z7.d, z10.d
+	fmul	z6.d, p0/m, z6.d, z10.d
+	mov	z10.d, z4.d
+	fsub	z5.d, p0/m, z5.d, z2.d
+	fsub	z10.d, p0/m, z10.d, z5.d
+	fsub	z3.d, p0/m, z3.d, z5.d
+	mov	z5.d, z4.d
+	fadd	z5.d, p0/m, z5.d, z7.d
+	fsub	z2.d, p0/m, z2.d, z10.d
+	mov	z10.d, z5.d
+	fadd	z2.d, p0/m, z2.d, z3.d
+	mov	z3.d, z5.d
+	fsub	z10.d, p0/m, z10.d, z4.d
+	fsub	z3.d, p0/m, z3.d, z10.d
+	fsub	z7.d, p0/m, z7.d, z10.d
+	mov	z10.d, z5.d
+	fadd	z10.d, p0/m, z10.d, z6.d
+	fsub	z4.d, p0/m, z4.d, z3.d
+	mov	z11.d, z10.d
+	mov	z3.d, z10.d
+	fadd	z4.d, p0/m, z4.d, z7.d
+	fadd	z11.d, p0/m, z11.d, z8.d
+	mov	z7.d, z10.d
+	fsub	z3.d, p0/m, z3.d, z5.d
+	fadd	z4.d, p0/m, z4.d, z2.d
+	mov	z2.d, z11.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fsub	z6.d, p0/m, z6.d, z3.d
+	mov	z3.d, z11.d
+	fsub	z2.d, p0/m, z2.d, z10.d
+	fsub	z5.d, p0/m, z5.d, z7.d
+	fsub	z3.d, p0/m, z3.d, z2.d
+	fsub	z8.d, p0/m, z8.d, z2.d
+	mov	z2.d, z11.d
+	fadd	z5.d, p0/m, z5.d, z6.d
+	fadd	z2.d, p0/m, z2.d, z0.d
+	fadd	z5.d, p0/m, z5.d, z4.d
+	mov	z4.d, z2.d
+	mov	z6.d, z2.d
+	fsub	z4.d, p0/m, z4.d, z11.d
+	fsub	z10.d, p0/m, z10.d, z3.d
+	mov	z3.d, z2.d
+	fsub	z6.d, p0/m, z6.d, z4.d
+	fadd	z10.d, p0/m, z10.d, z8.d
+	fadd	z3.d, p0/m, z3.d, z9.d
+	fsub	z0.d, p0/m, z0.d, z4.d
+	fsub	z11.d, p0/m, z11.d, z6.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fadd	z10.d, p0/m, z10.d, z5.d
+	fadd	z11.d, p0/m, z11.d, z0.d
+	fadd	z11.d, p0/m, z11.d, z10.d
+	fadd	z2.d, p0/m, z2.d, z9.d
+	fadd	z2.d, p0/m, z2.d, z11.d
+	b	.LBB5_2
+.LBB5_5:
+	mov	z2.d, z0.d
+	orr	w8, wzr, #0x7ff
+	adrp	x9, .LCPI5_3
+	lsr	z2.d, p0/m, z2.d, #32
+	ldr	d5, [x9, :lo12:.LCPI5_3]
+	orr	w9, wzr, #0x3ff
+	mov	z4.s, w8
+	lsr	z2.s, p0/m, z2.s, #20
+	mov	z13.s, w9
+	and	z2.s, p0/m, z2.s, z4.s
+	mov	z3.s, #55               // =0x37
+	sub	z2.s, p0/m, z2.s, z13.s
+	sub	z2.s, p0/m, z2.s, z3.s
+	adrp	x8, .LCPI5_7
+	mov	z3.d, z2.d
+	ldr	d6, [x8, :lo12:.LCPI5_7]
+	asr	z3.s, p0/m, z3.s, #31
+	bic	z2.s, p0/m, z2.s, z3.s
+	adrp	x8, rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	add	x8, x8, :lo12:rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	mov	z5.d, d5
+	mov	z6.d, d6
+	ld1d	{z3.d}, p0/z, [x8, z2.d, lsl #3]
+	adrp	x9, .LCPI5_8
+	ldr	d14, [x9, :lo12:.LCPI5_8]
+	add	x9, x8, #8              // =8
 	mov	z7.d, z0.d
-	fadd	z6.d, p0/m, z6.d, z5.d
-	fsub	z7.d, p0/m, z7.d, z6.d
-	fadd	z7.d, p0/m, z7.d, z5.d
-	mov	z1.d, z4.d
+	ld1d	{z4.d}, p0/z, [x9, z2.d, lsl #3]
+	mov	z8.d, z0.d
+	add	x9, x8, #16             // =16
+	fmul	z7.d, p0/m, z7.d, z3.d
+	fmov	z9.d, #4.00000000
+	ld1d	{z13.d}, p0/z, [x9, z2.d, lsl #3]
+	fnmsb	z8.d, p0/m, z3.d, z7.d
+	mov	z3.d, z7.d
+	mov	z11.d, z0.d
+	fmul	z3.d, p0/m, z3.d, z9.d
+	fmov	z10.d, #0.25000000
+	mov	z12.d, z0.d
+	add	x8, x8, #24             // =24
+	fcmeq	p2.d, p0/z, z1.d, z6.d
+	mov	z6.d, d14
+	fmul	z11.d, p0/m, z11.d, z4.d
+	frinta	z3.d, p0/m, z3.d
+	fcmgt	p1.d, p0/z, z5.d, z1.d
+	fcmgt	p3.d, p0/z, z1.d, z6.d
+	ld1d	{z1.d}, p0/z, [x8, z2.d, lsl #3]
+	fnmsb	z12.d, p0/m, z4.d, z11.d
+	mov	z4.d, z3.d
+	fmul	z3.d, p0/m, z3.d, z10.d
+	mov	z2.d, z13.d
+	frinta	z6.d, p0/m, z7.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fmul	z2.d, p0/m, z2.d, z0.d
+	mov	z3.d, z7.d
+	fnmsb	z13.d, p0/m, z0.d, z2.d
+	fadd	z3.d, p0/m, z3.d, z8.d
+	fmad	z1.d, p0/m, z0.d, z13.d
+	mov	z13.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fadd	z13.d, p0/m, z13.d, z11.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	mov	z8.d, z13.d
+	fadd	z7.d, p0/m, z7.d, z12.d
+	mov	z12.d, z13.d
+	fsub	z8.d, p0/m, z8.d, z3.d
+	fsub	z12.d, p0/m, z12.d, z8.d
+	fsub	z11.d, p0/m, z11.d, z8.d
+	mov	z8.d, z13.d
+	fmul	z8.d, p0/m, z8.d, z9.d
+	frinta	z8.d, p0/m, z8.d
+	fsub	z3.d, p0/m, z3.d, z12.d
+	mov	z12.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z10.d
+	fadd	z3.d, p0/m, z3.d, z11.d
+	frinta	z11.d, p0/m, z13.d
+	fsub	z13.d, p0/m, z13.d, z8.d
+	fadd	z3.d, p0/m, z3.d, z7.d
+	mov	z7.d, z13.d
+	fadd	z7.d, p0/m, z7.d, z3.d
+	mov	z8.d, z7.d
+	adrp	x9, .LCPI5_1
+	fsub	z13.d, p0/m, z13.d, z7.d
+	fadd	z8.d, p0/m, z8.d, z2.d
+	ldr	d14, [x9, :lo12:.LCPI5_1]
+	fadd	z13.d, p0/m, z13.d, z3.d
+	mov	z3.d, z8.d
+	fadd	z13.d, p0/m, z13.d, z1.d
+	mov	z1.d, z8.d
+	fsub	z3.d, p0/m, z3.d, z7.d
+	fsub	z1.d, p0/m, z1.d, z3.d
+	fsub	z2.d, p0/m, z2.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z1.d
+	adrp	x8, .LCPI5_2
+	mov	z1.d, d14
 	fadd	z7.d, p0/m, z7.d, z2.d
-	fmul	z1.d, p0/m, z1.d, z7.d
-	fmad	z3.d, p0/m, z6.d, z1.d
-	fmad	z4.d, p0/m, z6.d, z3.d
-	eor	z11.s, p0/m, z11.s, z4.s
-	bic	p0.b, p0/z, p1.b, p2.b
-	sel	z0.d, p0, z0.d, z11.d
-	ldr	z8, [sp, #5, mul vl]
-	ldr	z9, [sp, #4, mul vl]
-	ldr	z10, [sp, #3, mul vl]
-	ldr	z11, [sp, #2, mul vl]
-	ldr	z12, [sp, #1, mul vl]
-	ldr	z13, [sp]
-	addvl	sp, sp, #6
-	ret
+	ldr	d14, [x8, :lo12:.LCPI5_2]
+	mov	z2.d, z8.d
+	fadd	z7.d, p0/m, z7.d, z13.d
+	fadd	z2.d, p0/m, z2.d, z7.d
+	mov	z13.d, z2.d
+	adrp	x8, .LCPI5_4
+	fmul	z6.d, p0/m, z6.d, z9.d
+	fmul	z13.d, p0/m, z13.d, z1.d
+	fsub	z4.d, p0/m, z4.d, z6.d
+	mov	z6.d, d14
+	ldr	d14, [x8, :lo12:.LCPI5_4]
+	fmul	z11.d, p0/m, z11.d, z9.d
+	adrp	x8, .LCPI5_5
+	sel	z0.d, p1, z0.d, z13.d
+	fsub	z12.d, p0/m, z12.d, z11.d
+	ldr	d11, [x8, :lo12:.LCPI5_5]
+	fsub	z8.d, p0/m, z8.d, z2.d
+	mov	z10.s, #7               // =0x7
+	mov	z3.s, #8                // =0x8
+	bic	p2.b, p0/z, p3.b, p2.b
+	fcmgt	p3.d, p0/z, z0.d, #0.0
+	fadd	z8.d, p0/m, z8.d, z7.d
+	mov	z7.d, z2.d
+	mov	z5.d, #0                // =0x0
+	sel	z3.s, p3, z3.s, z10.s
+	fmov	z10.d, #-1.00000000
+	fcvtzs	z4.s, p0/m, z4.d
+	fcvtzs	z12.s, p0/m, z12.d
+	fnmsb	z7.d, p0/m, z1.d, z13.d
+	mov	z10.d, p3/m, z5.d
+	mov	z9.d, d14
+	add	z4.s, p0/m, z4.s, z12.s
+	adrp	x8, .LCPI5_6
+	fmad	z8.d, p0/m, z1.d, z7.d
+	mov	z7.s, #1                // =0x1
+	mov	z11.d, d11
+	ldr	d12, [x8, :lo12:.LCPI5_6]
+	mov	z1.d, z4.d
+	and	z4.s, p0/m, z4.s, z7.s
+	fmad	z2.d, p0/m, z6.d, z8.d
+	and	z10.s, p0/m, z10.s, z9.s
+	mov	z2.d, p1/m, z5.d
+	cmpeq	p1.s, p0/z, z4.s, #0
+	mov	z4.d, z0.d
+	eor	z11.s, p0/m, z11.s, z10.s
+	mov	z7.s, #3                // =0x3
+	fadd	z4.d, p0/m, z4.d, z11.d
+	and	z1.s, p0/m, z1.s, z7.s
+	mov	z6.d, z4.d
+	sel	z7.d, p1, z4.d, z0.d
+	fsub	z4.d, p0/m, z4.d, z0.d
+	mov	z12.d, d12
+	add	z1.s, p0/m, z1.s, z1.s
+	fsub	z6.d, p0/m, z6.d, z4.d
+	add	z1.s, p0/m, z1.s, z3.s
+	eor	z12.s, p0/m, z12.s, z10.s
+	mov	z3.d, z2.d
+	fsub	z11.d, p0/m, z11.d, z4.d
+	fsub	z0.d, p0/m, z0.d, z6.d
+	fadd	z3.d, p0/m, z3.d, z12.d
+	fadd	z0.d, p0/m, z0.d, z11.d
+	fadd	z0.d, p0/m, z0.d, z3.d
+	mov	z8.d, z7.d
+	sel	z0.d, p1, z0.d, z2.d
+	fadd	z8.d, p0/m, z8.d, z0.d
+	fsub	z7.d, p0/m, z7.d, z8.d
+	fadd	z7.d, p0/m, z7.d, z0.d
+	asr	z1.s, p0/m, z1.s, #1
+	sel	z3.d, p2, z5.d, z8.d
+	sel	z2.d, p2, z5.d, z7.d
+	b	.LBB5_2
 .Lfunc_end5:
 	.size	xcos_u1, .Lfunc_end5-xcos_u1
 	.cfi_endproc
@@ -1837,51 +1906,55 @@ xcos_u1:                                // @xcos_u1
 .LCPI6_3:
 	.xword	4604480259023595110     // double 0.69999999999999996
 .LCPI6_4:
-	.xword	4495822989627607171     // double 3.7945495388959729E-8
+	.xword	9080133147627747248     // double 1.0000000000000001E+299
 .LCPI6_5:
-	.xword	4715268809856909312     // double 16777216
-.LCPI6_6:
-	.xword	4603909380684499075     // double 0.63661977236758138
-.LCPI6_7:
-	.xword	-4613618980001677312    // double -1.5707963109016418
-.LCPI6_8:
-	.xword	-4732983366498910208    // double -1.5893254712295857E-8
-.LCPI6_9:
-	.xword	-4858919840011780096    // double -6.1232339320535943E-17
-.LCPI6_10:
-	.xword	-4978550304178490294    // double -6.3683171635109499E-25
-.LCPI6_11:
-	.xword	-4730215700193937704    // double -2.5050694350253979E-8
-.LCPI6_12:
-	.xword	4460208659418237803     // double 1.5893830728322895E-10
-.LCPI6_13:
-	.xword	4523617212858019484     // double 2.7557313177684636E-6
-.LCPI6_14:
-	.xword	-4671919876305694870    // double -1.9841269827891177E-4
-.LCPI6_15:
-	.xword	4575957461383573813     // double 0.0083333333333191848
-.LCPI6_16:
-	.xword	-4628199217061079742    // double -0.16666666666666613
-.LCPI6_17:
-	.xword	-9223372036854775808    // double -0
-.LCPI6_18:
-	.xword	4477121875918495493     // double 2.0875747120704006E-9
-.LCPI6_19:
-	.xword	-4780293954337916722    // double -1.1361535023909744E-11
-.LCPI6_20:
-	.xword	-4714566979968516452    // double -2.7557314402884755E-7
-.LCPI6_21:
-	.xword	4537941361668190245     // double 2.4801587289000185E-5
-.LCPI6_22:
-	.xword	-4659324094485803882    // double -0.0013888888888871401
-.LCPI6_23:
-	.xword	4586165620538955077     // double 0.041666666666666553
-.LCPI6_24:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
-.LCPI6_25:
 	.xword	9218868437227405312     // double +Inf
-.LCPI6_26:
+.LCPI6_6:
 	.xword	-1                      // double NaN
+.LCPI6_7:
+	.xword	4495822989627607171     // double 3.7945495388959729E-8
+.LCPI6_8:
+	.xword	4715268809856909312     // double 16777216
+.LCPI6_9:
+	.xword	4603909380684499075     // double 0.63661977236758138
+.LCPI6_10:
+	.xword	-4613618980001677312    // double -1.5707963109016418
+.LCPI6_11:
+	.xword	-4732983366498910208    // double -1.5893254712295857E-8
+.LCPI6_12:
+	.xword	-4858919840011780096    // double -6.1232339320535943E-17
+.LCPI6_13:
+	.xword	-4978550304178490294    // double -6.3683171635109499E-25
+.LCPI6_14:
+	.xword	-4613618979930100456    // double -1.5707963267948966
+.LCPI6_15:
+	.xword	-4858919839960114169    // double -6.123233995736766E-17
+.LCPI6_16:
+	.xword	-4730215700193937704    // double -2.5050694350253979E-8
+.LCPI6_17:
+	.xword	4460208659418237803     // double 1.5893830728322895E-10
+.LCPI6_18:
+	.xword	4523617212858019484     // double 2.7557313177684636E-6
+.LCPI6_19:
+	.xword	-4671919876305694870    // double -1.9841269827891177E-4
+.LCPI6_20:
+	.xword	4575957461383573813     // double 0.0083333333333191848
+.LCPI6_21:
+	.xword	-4628199217061079742    // double -0.16666666666666613
+.LCPI6_22:
+	.xword	-9223372036854775808    // double -0
+.LCPI6_23:
+	.xword	4477121875918495493     // double 2.0875747120704006E-9
+.LCPI6_24:
+	.xword	-4780293954337916722    // double -1.1361535023909744E-11
+.LCPI6_25:
+	.xword	-4714566979968516452    // double -2.7557314402884755E-7
+.LCPI6_26:
+	.xword	4537941361668190245     // double 2.4801587289000185E-5
+.LCPI6_27:
+	.xword	-4659324094485803882    // double -0.0013888888888871401
+.LCPI6_28:
+	.xword	4586165620538955077     // double 0.041666666666666553
 	.text
 	.globl	xsincos
 	.p2align	2
@@ -1889,88 +1962,206 @@ xcos_u1:                                // @xcos_u1
 xsincos:                                // @xsincos
 	.cfi_startproc
 // BB#0:
-	addvl	sp, sp, #-7
-	str	z8, [sp, #6, mul vl]
-	str	z9, [sp, #5, mul vl]
-	str	z10, [sp, #4, mul vl]
-	str	z11, [sp, #3, mul vl]
-	str	z12, [sp, #2, mul vl]
-	str	z13, [sp, #1, mul vl]
-	str	z14, [sp]
-.Lcfi33:                                // cfa = SP + 0 + VG * 56
-	.cfi_escape 0x0f, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi34:                                // cfi(Z8) = SP + 0 + VG * 48
-	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi35:                                // cfi(Z9) = SP + 0 + VG * 40
-	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi36:                                // cfi(Z10) = SP + 0 + VG * 32
-	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi37:                                // cfi(Z11) = SP + 0 + VG * 24
-	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi38:                                // cfi(Z12) = SP + 0 + VG * 16
-	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi39:                                // cfi(Z13) = SP + 0 + VG * 8
-	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi40:                                // cfi(Z14) = SP + 0 + VG * 0
-	.cfi_escape 0x10, 0x6e, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
-	adrp	x8, .LCPI6_0
-	ldr	d2, [x8, :lo12:.LCPI6_0]
+	addvl	sp, sp, #-8
+	str	z8, [sp, #7, mul vl]
+	str	z9, [sp, #6, mul vl]
+	str	z10, [sp, #5, mul vl]
+	str	z11, [sp, #4, mul vl]
+	str	z12, [sp, #3, mul vl]
+	str	z13, [sp, #2, mul vl]
+	str	z14, [sp, #1, mul vl]
+	str	z15, [sp]
+.Lcfi35:                                // cfa = SP + 0 + VG * 64
+	.cfi_escape 0x0f, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi36:                                // cfi(Z8) = SP + 0 + VG * 56
+	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi37:                                // cfi(Z9) = SP + 0 + VG * 48
+	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi38:                                // cfi(Z10) = SP + 0 + VG * 40
+	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi39:                                // cfi(Z11) = SP + 0 + VG * 32
+	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi40:                                // cfi(Z12) = SP + 0 + VG * 24
+	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi41:                                // cfi(Z13) = SP + 0 + VG * 16
+	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi42:                                // cfi(Z14) = SP + 0 + VG * 8
+	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi43:                                // cfi(Z15) = SP + 0 + VG * 0
+	.cfi_escape 0x10, 0x6f, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
+	fmov	z2.d, #15.00000000
 	fabs	z1.d, p0/m, z0.d
 	ptrue	p1.d
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cntd	x8
+	cmp	x9, x8
+	b.ne	.LBB6_3
+// BB#1:
+	adrp	x8, .LCPI6_9
+	ldr	d1, [x8, :lo12:.LCPI6_9]
+	adrp	x8, .LCPI6_14
+	ldr	d2, [x8, :lo12:.LCPI6_14]
+	adrp	x8, .LCPI6_15
+	mov	z1.d, d1
+	mov	z3.d, z0.d
+	ldr	d4, [x8, :lo12:.LCPI6_15]
+	fmul	z3.d, p0/m, z3.d, z1.d
+	frinta	z3.d, p0/m, z3.d
+	mov	z2.d, d2
+	mov	z5.d, z3.d
+	fmad	z5.d, p0/m, z2.d, z0.d
+	frinta	z1.d, p0/m, z3.d
+	mov	z2.d, d4
+	fcvtzs	z1.s, p0/m, z1.d
+	fmad	z3.d, p0/m, z2.d, z5.d
+.LBB6_2:
+	adrp	x8, .LCPI6_22
+	ldr	d7, [x8, :lo12:.LCPI6_22]
+	adrp	x8, .LCPI6_16
+	ldr	d8, [x8, :lo12:.LCPI6_16]
+	adrp	x8, .LCPI6_17
+	ldr	d9, [x8, :lo12:.LCPI6_17]
+	adrp	x8, .LCPI6_23
+	ldr	d10, [x8, :lo12:.LCPI6_23]
+	adrp	x8, .LCPI6_18
+	ptrue	p1.b
+	mov	z4.s, #1                // =0x1
+	mov	z2.s, #2                // =0x2
+	mov	z6.d, z1.d
+	ldr	d11, [x8, :lo12:.LCPI6_18]
+	adrp	x8, .LCPI6_24
+	mov	z5.d, z1.d
+	and	z6.s, p1/m, z6.s, z2.s
+	add	z1.s, p1/m, z1.s, z4.s
+	ldr	d12, [x8, :lo12:.LCPI6_24]
+	cmpeq	p2.s, p1/z, z6.s, #2
+	and	z1.s, p1/m, z1.s, z2.s
+	mov	z6.d, d7
+	movprfx	z2.d, p2/z, z6.d
+	and	z2.d, p2/m, z2.d, z6.d
+	cmpeq	p2.s, p1/z, z1.s, #2
+	mov	z7.d, z3.d
+	movprfx	z1.d, p2/z, z6.d
+	and	z1.d, p2/m, z1.d, z6.d
+	mov	z8.d, d8
+	mov	z9.d, d9
+	adrp	x8, .LCPI6_25
+	fmul	z7.d, p0/m, z7.d, z7.d
+	mov	z10.d, d10
+	fmad	z9.d, p0/m, z7.d, z8.d
+	mov	z8.d, d12
+	ldr	d12, [x8, :lo12:.LCPI6_25]
+	adrp	x8, .LCPI6_19
+	fmad	z8.d, p0/m, z7.d, z10.d
+	mov	z10.d, d11
+	ldr	d11, [x8, :lo12:.LCPI6_19]
+	adrp	x8, .LCPI6_26
+	fmad	z9.d, p0/m, z7.d, z10.d
+	mov	z10.d, d12
+	ldr	d12, [x8, :lo12:.LCPI6_26]
+	adrp	x8, .LCPI6_20
+	fmad	z8.d, p0/m, z7.d, z10.d
+	mov	z10.d, d11
+	ldr	d11, [x8, :lo12:.LCPI6_20]
+	adrp	x8, .LCPI6_27
+	fmad	z9.d, p0/m, z7.d, z10.d
+	mov	z10.d, d12
+	ldr	d12, [x8, :lo12:.LCPI6_27]
+	adrp	x8, .LCPI6_21
+	fmad	z8.d, p0/m, z7.d, z10.d
+	mov	z10.d, d11
+	ldr	d11, [x8, :lo12:.LCPI6_21]
+	adrp	x8, .LCPI6_28
+	fmad	z9.d, p0/m, z7.d, z10.d
+	mov	z10.d, d12
+	ldr	d12, [x8, :lo12:.LCPI6_28]
+	fmad	z8.d, p0/m, z7.d, z10.d
+	mov	z10.d, d11
+	fmad	z9.d, p0/m, z7.d, z10.d
+	mov	z10.d, d12
+	fmad	z8.d, p0/m, z7.d, z10.d
+	fmov	z10.d, #-0.50000000
+	fmad	z8.d, p0/m, z7.d, z10.d
+	fmov	z10.d, #1.00000000
+	fmul	z9.d, p0/m, z9.d, z7.d
+	fmad	z7.d, p0/m, z8.d, z10.d
+	and	z5.s, p1/m, z5.s, z4.s
+	fmad	z9.d, p0/m, z3.d, z3.d
+	cmpeq	p0.d, p0/z, z0.d, z6.d
+	sel	z0.d, p0, z6.d, z9.d
+	cmpeq	p0.s, p1/z, z5.s, #0
+	ldr	z8, [sp, #7, mul vl]
+	ldr	z9, [sp, #6, mul vl]
+	ldr	z10, [sp, #5, mul vl]
+	ldr	z11, [sp, #4, mul vl]
+	ldr	z12, [sp, #3, mul vl]
+	ldr	z13, [sp, #2, mul vl]
+	ldr	z14, [sp, #1, mul vl]
+	ldr	z15, [sp]
+	sel	z3.d, p0, z0.d, z7.d
+	mov	z0.d, p0/m, z7.d
+	eor	z2.s, p1/m, z2.s, z3.s
+	eor	z1.s, p1/m, z1.s, z0.s
+	mov	z0.d, z2.d
+	addvl	sp, sp, #8
+	ret
+.LBB6_3:
+	adrp	x9, .LCPI6_0
+	ldr	d2, [x9, :lo12:.LCPI6_0]
 	mov	z2.d, d2
 	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x8, p1, p2.d
-	cntd	x9
-	cmp	x8, x9
-	b.ne	.LBB6_2
-// BB#1:
-	adrp	x8, .LCPI6_4
-	ldr	d2, [x8, :lo12:.LCPI6_4]
-	adrp	x8, .LCPI6_5
-	ldr	d3, [x8, :lo12:.LCPI6_5]
-	adrp	x8, .LCPI6_6
-	ldr	d4, [x8, :lo12:.LCPI6_6]
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB6_5
+// BB#4:
 	adrp	x8, .LCPI6_7
-	mov	z2.d, d2
-	mov	z5.d, d3
-	ldr	d3, [x8, :lo12:.LCPI6_7]
+	ldr	d1, [x8, :lo12:.LCPI6_7]
 	adrp	x8, .LCPI6_8
-	ldr	d6, [x8, :lo12:.LCPI6_8]
-	mov	z4.d, d4
-	mov	z7.d, d3
-	mov	z3.d, z0.d
-	fmul	z3.d, p0/m, z3.d, z2.d
-	mov	z8.d, z0.d
+	ldr	d2, [x8, :lo12:.LCPI6_8]
 	adrp	x8, .LCPI6_9
-	frintz	z3.d, p0/m, z3.d
-	mov	z2.d, d6
-	ldr	d6, [x8, :lo12:.LCPI6_9]
-	fmul	z8.d, p0/m, z8.d, z4.d
-	fmul	z3.d, p0/m, z3.d, z5.d
-	fsub	z8.d, p0/m, z8.d, z3.d
-	mov	z4.d, z3.d
-	frinta	z5.d, p0/m, z8.d
-	fmad	z4.d, p0/m, z7.d, z0.d
-	mov	z8.d, z5.d
-	fmad	z8.d, p0/m, z7.d, z4.d
-	mov	z4.d, d6
-	mov	z6.d, z3.d
+	ldr	d3, [x8, :lo12:.LCPI6_9]
 	adrp	x8, .LCPI6_10
-	fmad	z6.d, p0/m, z2.d, z8.d
-	mov	z7.d, z5.d
-	fmad	z7.d, p0/m, z2.d, z6.d
-	ldr	d6, [x8, :lo12:.LCPI6_10]
-	mov	z8.d, z3.d
-	fmad	z8.d, p0/m, z4.d, z7.d
-	frinta	z2.d, p0/m, z5.d
-	fadd	z3.d, p0/m, z3.d, z5.d
-	fmad	z5.d, p0/m, z4.d, z8.d
-	mov	z4.d, d6
-	fcvtzs	z2.s, p0/m, z2.d
-	fmad	z3.d, p0/m, z4.d, z5.d
-	b	.LBB6_3
-.LBB6_2:
+	ldr	d4, [x8, :lo12:.LCPI6_10]
+	adrp	x8, .LCPI6_11
+	mov	z1.d, d1
+	ldr	d5, [x8, :lo12:.LCPI6_11]
+	mov	z6.d, z0.d
+	mov	z2.d, d2
+	mov	z3.d, d3
+	mov	z7.d, z0.d
+	fmul	z6.d, p0/m, z6.d, z1.d
+	fmul	z7.d, p0/m, z7.d, z3.d
+	frintz	z3.d, p0/m, z6.d
+	adrp	x8, .LCPI6_12
+	fmul	z3.d, p0/m, z3.d, z2.d
+	mov	z4.d, d4
+	mov	z1.d, d5
+	ldr	d5, [x8, :lo12:.LCPI6_12]
+	fsub	z7.d, p0/m, z7.d, z3.d
+	mov	z2.d, z3.d
+	frinta	z6.d, p0/m, z7.d
+	fmad	z2.d, p0/m, z4.d, z0.d
+	mov	z7.d, z6.d
+	fmad	z7.d, p0/m, z4.d, z2.d
+	mov	z4.d, z3.d
+	adrp	x8, .LCPI6_13
+	mov	z2.d, d5
+	fmad	z4.d, p0/m, z1.d, z7.d
+	mov	z5.d, z6.d
+	fmad	z5.d, p0/m, z1.d, z4.d
+	ldr	d4, [x8, :lo12:.LCPI6_13]
+	mov	z7.d, z3.d
+	fmad	z7.d, p0/m, z2.d, z5.d
+	frinta	z1.d, p0/m, z6.d
+	fadd	z3.d, p0/m, z3.d, z6.d
+	fmad	z6.d, p0/m, z2.d, z7.d
+	mov	z2.d, d4
+	fcvtzs	z1.s, p0/m, z1.d
+	fmad	z3.d, p0/m, z2.d, z6.d
+	b	.LBB6_2
+.LBB6_5:
 	mov	z2.d, z0.d
 	orr	w9, wzr, #0x7ff
 	lsr	z2.d, p0/m, z2.d, #32
@@ -1982,9 +2173,9 @@ xsincos:                                // @xsincos
 	mov	z3.s, #55               // =0x37
 	sub	z2.s, p0/m, z2.s, z12.s
 	sub	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, .LCPI6_3
+	adrp	x9, .LCPI6_1
 	mov	z3.d, z2.d
-	ldr	d5, [x9, :lo12:.LCPI6_3]
+	ldr	d5, [x9, :lo12:.LCPI6_1]
 	asr	z3.s, p0/m, z3.s, #31
 	bic	z2.s, p0/m, z2.s, z3.s
 	adrp	x9, rempitabdp
@@ -1993,202 +2184,112 @@ xsincos:                                // @xsincos
 	add	z2.s, p0/m, z2.s, z2.s
 	mov	z5.d, d5
 	ld1d	{z3.d}, p0/z, [x9, z2.d, lsl #3]
-	adrp	x8, .LCPI6_1
-	ldr	d13, [x8, :lo12:.LCPI6_1]
+	adrp	x8, .LCPI6_2
+	ldr	d13, [x8, :lo12:.LCPI6_2]
 	add	x8, x9, #8              // =8
 	mov	z6.d, z0.d
 	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
+	mov	z7.d, z0.d
 	add	x8, x9, #16             // =16
-	add	x9, x9, #24             // =24
 	fmul	z6.d, p0/m, z6.d, z3.d
 	fmov	z8.d, #4.00000000
 	ld1d	{z12.d}, p0/z, [x8, z2.d, lsl #3]
-	fcmgt	p1.d, p0/z, z5.d, z1.d
-	ld1d	{z5.d}, p0/z, [x9, z2.d, lsl #3]
-	mov	z2.d, z6.d
+	fnmsb	z7.d, p0/m, z3.d, z6.d
+	mov	z3.d, z6.d
 	mov	z10.d, z0.d
-	fmul	z2.d, p0/m, z2.d, z8.d
-	mov	z7.d, z0.d
+	fmul	z3.d, p0/m, z3.d, z8.d
 	fmov	z9.d, #0.25000000
 	mov	z11.d, z0.d
+	add	x9, x9, #24             // =24
 	fmul	z10.d, p0/m, z10.d, z4.d
-	frinta	z2.d, p0/m, z2.d
-	fnmsb	z7.d, p0/m, z3.d, z6.d
-	frinta	z3.d, p0/m, z6.d
+	frinta	z3.d, p0/m, z3.d
+	ld1d	{z2.d}, p0/z, [x9, z2.d, lsl #3]
 	fnmsb	z11.d, p0/m, z4.d, z10.d
-	mov	z4.d, z2.d
-	fmul	z2.d, p0/m, z2.d, z9.d
+	mov	z4.d, z3.d
+	fmul	z3.d, p0/m, z3.d, z9.d
 	mov	z14.d, z12.d
-	fmul	z3.d, p0/m, z3.d, z8.d
-	fsub	z6.d, p0/m, z6.d, z2.d
+	frinta	z15.d, p0/m, z6.d
+	fsub	z6.d, p0/m, z6.d, z3.d
 	fmul	z14.d, p0/m, z14.d, z0.d
-	fsub	z4.d, p0/m, z4.d, z3.d
 	mov	z3.d, z6.d
 	fnmsb	z12.d, p0/m, z0.d, z14.d
 	fadd	z3.d, p0/m, z3.d, z7.d
-	fmad	z5.d, p0/m, z0.d, z12.d
-	fsub	z6.d, p0/m, z6.d, z3.d
+	fmad	z2.d, p0/m, z0.d, z12.d
 	mov	z12.d, z3.d
+	fsub	z6.d, p0/m, z6.d, z3.d
 	fadd	z12.d, p0/m, z12.d, z10.d
 	fadd	z6.d, p0/m, z6.d, z7.d
-	mov	z2.d, z12.d
-	fadd	z6.d, p0/m, z6.d, z11.d
 	mov	z7.d, z12.d
-	frinta	z11.d, p0/m, z12.d
-	adrp	x8, .LCPI6_2
+	fadd	z6.d, p0/m, z6.d, z11.d
+	mov	z11.d, z12.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fsub	z11.d, p0/m, z11.d, z7.d
+	fsub	z10.d, p0/m, z10.d, z7.d
+	mov	z7.d, z12.d
 	fmul	z7.d, p0/m, z7.d, z8.d
-	fmul	z11.d, p0/m, z11.d, z8.d
-	mov	z8.d, z12.d
-	fsub	z2.d, p0/m, z2.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z2.d
-	fsub	z10.d, p0/m, z10.d, z2.d
-	ldr	d2, [x8, :lo12:.LCPI6_2]
 	frinta	z7.d, p0/m, z7.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	mov	z8.d, z7.d
+	fsub	z3.d, p0/m, z3.d, z11.d
+	mov	z11.d, z7.d
 	fmul	z7.d, p0/m, z7.d, z9.d
 	fadd	z3.d, p0/m, z3.d, z10.d
+	frinta	z10.d, p0/m, z12.d
 	fsub	z12.d, p0/m, z12.d, z7.d
-	fsub	z8.d, p0/m, z8.d, z11.d
 	fadd	z3.d, p0/m, z3.d, z6.d
 	mov	z6.d, z12.d
-	mov	z13.d, d13
-	mov	z9.d, d2
-	fcvtzs	z2.s, p0/m, z4.d
-	fcvtzs	z4.s, p0/m, z8.d
 	fadd	z6.d, p0/m, z6.d, z3.d
-	add	z2.s, p0/m, z2.s, z4.s
-	mov	z4.d, z6.d
+	mov	z7.d, z6.d
 	fsub	z12.d, p0/m, z12.d, z6.d
-	fadd	z4.d, p0/m, z4.d, z14.d
+	fadd	z7.d, p0/m, z7.d, z14.d
+	adrp	x8, .LCPI6_3
 	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z3.d, z4.d
-	mov	z7.d, z4.d
+	mov	z3.d, z7.d
+	mov	z9.d, d13
+	ldr	d13, [x8, :lo12:.LCPI6_3]
+	fadd	z12.d, p0/m, z12.d, z2.d
+	mov	z2.d, z7.d
 	fsub	z3.d, p0/m, z3.d, z6.d
-	fsub	z7.d, p0/m, z7.d, z3.d
+	fsub	z2.d, p0/m, z2.d, z3.d
 	fsub	z14.d, p0/m, z14.d, z3.d
-	fsub	z6.d, p0/m, z6.d, z7.d
-	fadd	z12.d, p0/m, z12.d, z5.d
+	fsub	z6.d, p0/m, z6.d, z2.d
 	fadd	z6.d, p0/m, z6.d, z14.d
-	mov	z5.d, z4.d
+	mov	z2.d, d13
+	mov	z13.d, z7.d
 	fadd	z6.d, p0/m, z6.d, z12.d
-	fadd	z5.d, p0/m, z5.d, z6.d
-	mov	z3.d, z5.d
-	fsub	z4.d, p0/m, z4.d, z5.d
-	mov	z7.d, z5.d
-	fmul	z3.d, p0/m, z3.d, z13.d
-	fadd	z4.d, p0/m, z4.d, z6.d
-	fnmsb	z7.d, p0/m, z13.d, z3.d
-	fmad	z4.d, p0/m, z13.d, z7.d
-	fmad	z5.d, p0/m, z9.d, z4.d
-	mov	z4.d, #0                // =0x0
-	mov	z3.d, p1/m, z0.d
-	sel	z4.d, p1, z4.d, z5.d
-	fadd	z3.d, p0/m, z3.d, z4.d
-.LBB6_3:
-	adrp	x8, .LCPI6_11
-	ldr	d5, [x8, :lo12:.LCPI6_11]
-	adrp	x8, .LCPI6_12
-	ldr	d6, [x8, :lo12:.LCPI6_12]
-	adrp	x8, .LCPI6_17
-	mov	z7.s, #1                // =0x1
-	mov	z8.d, z2.d
-	mov	z9.d, z2.d
-	and	z8.s, p0/m, z8.s, z7.s
-	add	z2.s, p0/m, z2.s, z7.s
-	ldr	d7, [x8, :lo12:.LCPI6_17]
-	mov	z4.d, z3.d
+	fadd	z13.d, p0/m, z13.d, z6.d
+	adrp	x8, .LCPI6_4
+	fsub	z7.d, p0/m, z7.d, z13.d
+	mov	z12.d, z13.d
+	ldr	d3, [x8, :lo12:.LCPI6_4]
+	fadd	z7.d, p0/m, z7.d, z6.d
+	mov	z6.d, z13.d
+	fmul	z12.d, p0/m, z12.d, z5.d
+	fnmsb	z6.d, p0/m, z5.d, z12.d
+	adrp	x8, .LCPI6_5
+	fmad	z7.d, p0/m, z5.d, z6.d
+	ldr	d5, [x8, :lo12:.LCPI6_5]
+	adrp	x8, .LCPI6_6
+	fcmgt	p1.d, p0/z, z2.d, z1.d
+	ldr	d2, [x8, :lo12:.LCPI6_6]
+	mov	z3.d, d3
+	fmad	z13.d, p0/m, z9.d, z7.d
+	mov	z6.d, #0                // =0x0
+	fcmgt	p2.d, p0/z, z1.d, z3.d
+	sel	z3.d, p1, z0.d, z12.d
+	sel	z7.d, p1, z6.d, z13.d
+	fmul	z15.d, p0/m, z15.d, z8.d
+	fmul	z10.d, p0/m, z10.d, z8.d
 	mov	z5.d, d5
-	adrp	x8, .LCPI6_13
-	fmul	z4.d, p0/m, z4.d, z4.d
-	mov	z6.d, d6
-	fmad	z6.d, p0/m, z4.d, z5.d
-	ldr	d5, [x8, :lo12:.LCPI6_13]
-	adrp	x8, .LCPI6_14
-	mov	z7.d, d7
-	cmpeq	p1.d, p0/z, z0.d, z7.d
-	ldr	d0, [x8, :lo12:.LCPI6_14]
-	adrp	x8, .LCPI6_15
-	mov	z5.d, d5
-	fmad	z6.d, p0/m, z4.d, z5.d
-	ldr	d5, [x8, :lo12:.LCPI6_15]
-	adrp	x8, .LCPI6_16
-	mov	z0.d, d0
-	fmad	z6.d, p0/m, z4.d, z0.d
-	ldr	d0, [x8, :lo12:.LCPI6_16]
-	mov	z5.d, d5
-	fmad	z6.d, p0/m, z4.d, z5.d
-	adrp	x8, .LCPI6_18
-	mov	z0.d, d0
-	fmad	z6.d, p0/m, z4.d, z0.d
-	ldr	d0, [x8, :lo12:.LCPI6_18]
-	adrp	x8, .LCPI6_19
-	ldr	d5, [x8, :lo12:.LCPI6_19]
-	adrp	x8, .LCPI6_20
-	fmul	z6.d, p0/m, z6.d, z4.d
-	fmad	z6.d, p0/m, z3.d, z3.d
-	ldr	d3, [x8, :lo12:.LCPI6_20]
-	adrp	x8, .LCPI6_21
-	mov	z6.d, p1/m, z7.d
-	cmpeq	p1.s, p0/z, z8.s, #0
-	ldr	d8, [x8, :lo12:.LCPI6_21]
-	mov	z0.d, d0
-	mov	z5.d, d5
-	adrp	x8, .LCPI6_22
-	fmad	z5.d, p0/m, z4.d, z0.d
-	mov	z0.d, d3
-	ldr	d3, [x8, :lo12:.LCPI6_22]
-	adrp	x8, .LCPI6_23
-	fmad	z5.d, p0/m, z4.d, z0.d
-	mov	z0.d, d8
-	ldr	d8, [x8, :lo12:.LCPI6_23]
-	fmad	z5.d, p0/m, z4.d, z0.d
-	mov	z0.d, d3
-	fmad	z5.d, p0/m, z4.d, z0.d
-	mov	z3.d, d8
-	fmov	z0.d, #-0.50000000
-	fmad	z5.d, p0/m, z4.d, z3.d
-	fmov	z3.d, #1.00000000
-	fmad	z5.d, p0/m, z4.d, z0.d
-	adrp	x8, .LCPI6_24
-	fmad	z4.d, p0/m, z5.d, z3.d
-	sel	z5.d, p1, z6.d, z4.d
-	sel	z4.d, p1, z4.d, z6.d
-	ldr	d6, [x8, :lo12:.LCPI6_24]
-	mov	z0.s, #2                // =0x2
-	adrp	x8, .LCPI6_25
-	and	z9.s, p0/m, z9.s, z0.s
-	cmpeq	p1.s, p0/z, z9.s, #2
-	ldr	d9, [x8, :lo12:.LCPI6_25]
-	adrp	x8, .LCPI6_26
-	and	z2.s, p0/m, z2.s, z0.s
-	movprfx	z0.d, p1/z, z7.d
-	and	z0.d, p1/m, z0.d, z7.d
-	cmpeq	p1.s, p0/z, z2.s, #2
-	mov	z2.d, d6
-	ldr	d6, [x8, :lo12:.LCPI6_26]
-	movprfx	z10.d, p1/z, z7.d
-	and	z10.d, p1/m, z10.d, z7.d
-	mov	z8.d, #0                // =0x0
-	fcmgt	p1.d, p0/z, z1.d, z2.d
-	mov	z2.d, d9
-	eor	z0.s, p0/m, z0.s, z5.s
-	eor	z10.s, p0/m, z10.s, z4.s
-	mov	z6.d, d6
-	fcmeq	p0.d, p0/z, z1.d, z2.d
-	mov	z0.d, p1/m, z8.d
-	sel	z1.d, p1, z3.d, z10.d
-	ldr	z8, [sp, #6, mul vl]
-	ldr	z9, [sp, #5, mul vl]
-	ldr	z10, [sp, #4, mul vl]
-	ldr	z11, [sp, #3, mul vl]
-	ldr	z12, [sp, #2, mul vl]
-	ldr	z13, [sp, #1, mul vl]
-	ldr	z14, [sp]
-	mov	z0.d, p0/m, z6.d
-	mov	z1.d, p0/m, z6.d
-	addvl	sp, sp, #7
-	ret
+	fsub	z4.d, p0/m, z4.d, z15.d
+	fsub	z11.d, p0/m, z11.d, z10.d
+	fadd	z3.d, p0/m, z3.d, z7.d
+	fcmeq	p1.d, p0/z, z1.d, z5.d
+	fcvtzs	z1.s, p0/m, z4.d
+	fcvtzs	z4.s, p0/m, z11.d
+	mov	z3.d, p2/m, z6.d
+	mov	z2.d, d2
+	add	z1.s, p0/m, z1.s, z4.s
+	mov	z3.d, p1/m, z2.d
+	b	.LBB6_2
 .Lfunc_end6:
 	.size	xsincos, .Lfunc_end6-xsincos
 	.cfi_endproc
@@ -2204,55 +2305,55 @@ xsincos:                                // @xsincos
 .LCPI7_3:
 	.xword	4604480259023595110     // double 0.69999999999999996
 .LCPI7_4:
-	.xword	4495822989627607171     // double 3.7945495388959729E-8
+	.xword	9080133147627747248     // double 1.0000000000000001E+299
 .LCPI7_5:
-	.xword	4715268809856909312     // double 16777216
-.LCPI7_6:
-	.xword	4603909380684499075     // double 0.63661977236758138
-.LCPI7_7:
-	.xword	-4613618980001677312    // double -1.5707963109016418
-.LCPI7_8:
-	.xword	-4732983366498910208    // double -1.5893254712295857E-8
-.LCPI7_9:
-	.xword	-4858919840011780096    // double -6.1232339320535943E-17
-.LCPI7_10:
-	.xword	-4978550304178490294    // double -6.3683171635109499E-25
-.LCPI7_11:
-	.xword	-4613618979930100456    // double -1.5707963267948966
-.LCPI7_12:
-	.xword	-4858919839960114169    // double -6.123233995736766E-17
-.LCPI7_13:
-	.xword	-4730215700193937704    // double -2.5050694350253979E-8
-.LCPI7_14:
-	.xword	4460208659418237803     // double 1.5893830728322895E-10
-.LCPI7_15:
-	.xword	4523617212858019484     // double 2.7557313177684636E-6
-.LCPI7_16:
-	.xword	-4671919876305694870    // double -1.9841269827891177E-4
-.LCPI7_17:
-	.xword	4575957461383573813     // double 0.0083333333333191848
-.LCPI7_18:
-	.xword	-4628199217061079742    // double -0.16666666666666613
-.LCPI7_19:
-	.xword	-9223372036854775808    // double -0
-.LCPI7_20:
-	.xword	4477121875918495493     // double 2.0875747120704006E-9
-.LCPI7_21:
-	.xword	-4780293954337916722    // double -1.1361535023909744E-11
-.LCPI7_22:
-	.xword	-4714566979968516452    // double -2.7557314402884755E-7
-.LCPI7_23:
-	.xword	4537941361668190245     // double 2.4801587289000185E-5
-.LCPI7_24:
-	.xword	-4659324094485803882    // double -0.0013888888888871401
-.LCPI7_25:
-	.xword	4586165620538955077     // double 0.041666666666666553
-.LCPI7_26:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
-.LCPI7_27:
 	.xword	9218868437227405312     // double +Inf
-.LCPI7_28:
+.LCPI7_6:
 	.xword	-1                      // double NaN
+.LCPI7_7:
+	.xword	4495822989627607171     // double 3.7945495388959729E-8
+.LCPI7_8:
+	.xword	4715268809856909312     // double 16777216
+.LCPI7_9:
+	.xword	4603909380684499075     // double 0.63661977236758138
+.LCPI7_10:
+	.xword	-4613618980001677312    // double -1.5707963109016418
+.LCPI7_11:
+	.xword	-4732983366498910208    // double -1.5893254712295857E-8
+.LCPI7_12:
+	.xword	-4858919840011780096    // double -6.1232339320535943E-17
+.LCPI7_13:
+	.xword	-4978550304178490294    // double -6.3683171635109499E-25
+.LCPI7_14:
+	.xword	-4613618979930100456    // double -1.5707963267948966
+.LCPI7_15:
+	.xword	-4858919839960114169    // double -6.123233995736766E-17
+.LCPI7_16:
+	.xword	-4730215700193937704    // double -2.5050694350253979E-8
+.LCPI7_17:
+	.xword	4460208659418237803     // double 1.5893830728322895E-10
+.LCPI7_18:
+	.xword	4523617212858019484     // double 2.7557313177684636E-6
+.LCPI7_19:
+	.xword	-4671919876305694870    // double -1.9841269827891177E-4
+.LCPI7_20:
+	.xword	4575957461383573813     // double 0.0083333333333191848
+.LCPI7_21:
+	.xword	-4628199217061079742    // double -0.16666666666666613
+.LCPI7_22:
+	.xword	-9223372036854775808    // double -0
+.LCPI7_23:
+	.xword	4477121875918495493     // double 2.0875747120704006E-9
+.LCPI7_24:
+	.xword	-4780293954337916722    // double -1.1361535023909744E-11
+.LCPI7_25:
+	.xword	-4714566979968516452    // double -2.7557314402884755E-7
+.LCPI7_26:
+	.xword	4537941361668190245     // double 2.4801587289000185E-5
+.LCPI7_27:
+	.xword	-4659324094485803882    // double -0.0013888888888871401
+.LCPI7_28:
+	.xword	4586165620538955077     // double 0.041666666666666553
 	.text
 	.globl	xsincos_u1
 	.p2align	2
@@ -2268,21 +2369,21 @@ xsincos_u1:                             // @xsincos_u1
 	str	z12, [sp, #2, mul vl]
 	str	z13, [sp, #1, mul vl]
 	str	z14, [sp]
-.Lcfi41:                                // cfa = SP + 0 + VG * 56
+.Lcfi44:                                // cfa = SP + 0 + VG * 56
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi42:                                // cfi(Z8) = SP + 0 + VG * 48
+.Lcfi45:                                // cfi(Z8) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi43:                                // cfi(Z9) = SP + 0 + VG * 40
+.Lcfi46:                                // cfi(Z9) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi44:                                // cfi(Z10) = SP + 0 + VG * 32
+.Lcfi47:                                // cfi(Z10) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi45:                                // cfi(Z11) = SP + 0 + VG * 24
+.Lcfi48:                                // cfi(Z11) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi46:                                // cfi(Z12) = SP + 0 + VG * 16
+.Lcfi49:                                // cfi(Z12) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi47:                                // cfi(Z13) = SP + 0 + VG * 8
+.Lcfi50:                                // cfi(Z13) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi48:                                // cfi(Z14) = SP + 0 + VG * 0
+.Lcfi51:                                // cfi(Z14) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6e, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z2.d, #15.00000000
@@ -2292,357 +2393,123 @@ xsincos_u1:                             // @xsincos_u1
 	cntp	x9, p1, p2.d
 	cntd	x8
 	cmp	x9, x8
-	b.ne	.LBB7_2
+	b.ne	.LBB7_3
 // BB#1:
-	adrp	x8, .LCPI7_6
-	ldr	d2, [x8, :lo12:.LCPI7_6]
-	adrp	x8, .LCPI7_11
-	mov	z4.d, z0.d
-	ldr	d3, [x8, :lo12:.LCPI7_11]
+	adrp	x8, .LCPI7_9
+	ldr	d1, [x8, :lo12:.LCPI7_9]
+	adrp	x8, .LCPI7_14
+	ldr	d2, [x8, :lo12:.LCPI7_14]
+	adrp	x8, .LCPI7_15
+	mov	z1.d, d1
+	mov	z3.d, z0.d
+	ldr	d4, [x8, :lo12:.LCPI7_15]
+	fmul	z3.d, p0/m, z3.d, z1.d
+	frinta	z5.d, p0/m, z3.d
 	mov	z2.d, d2
-	adrp	x8, .LCPI7_12
-	fmul	z4.d, p0/m, z4.d, z2.d
-	frinta	z6.d, p0/m, z4.d
-	ldr	d4, [x8, :lo12:.LCPI7_12]
-	mov	z5.d, d3
-	mov	z3.d, z6.d
-	fmad	z3.d, p0/m, z5.d, z0.d
-	mov	z4.d, d4
-	frinta	z2.d, p0/m, z6.d
-	fmul	z6.d, p0/m, z6.d, z4.d
+	mov	z3.d, z5.d
+	fmad	z3.d, p0/m, z2.d, z0.d
+	mov	z2.d, d4
+	frinta	z1.d, p0/m, z5.d
+	fmul	z5.d, p0/m, z5.d, z2.d
 	mov	z4.d, z3.d
-	fadd	z4.d, p0/m, z4.d, z6.d
+	fadd	z4.d, p0/m, z4.d, z5.d
 	fsub	z3.d, p0/m, z3.d, z4.d
-	fcvtzs	z2.s, p0/m, z2.d
-	fadd	z3.d, p0/m, z3.d, z6.d
-	b	.LBB7_5
+	fcvtzs	z1.s, p0/m, z1.d
+	fadd	z3.d, p0/m, z3.d, z5.d
 .LBB7_2:
-	adrp	x9, .LCPI7_0
-	ldr	d2, [x9, :lo12:.LCPI7_0]
-	mov	z2.d, d2
-	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x9, p1, p2.d
-	cmp	x9, x8
-	b.ne	.LBB7_4
-// BB#3:
-	adrp	x8, .LCPI7_4
-	ldr	d2, [x8, :lo12:.LCPI7_4]
-	adrp	x8, .LCPI7_5
-	ldr	d3, [x8, :lo12:.LCPI7_5]
-	adrp	x8, .LCPI7_6
-	ldr	d4, [x8, :lo12:.LCPI7_6]
-	adrp	x8, .LCPI7_7
-	mov	z2.d, d2
-	mov	z8.d, z0.d
-	ldr	d5, [x8, :lo12:.LCPI7_7]
-	fmul	z8.d, p0/m, z8.d, z2.d
+	adrp	x8, .LCPI7_22
+	ldr	d8, [x8, :lo12:.LCPI7_22]
+	adrp	x8, .LCPI7_16
+	ptrue	p1.b
+	mov	z2.s, #2                // =0x2
+	mov	z7.d, z1.d
+	ldr	d10, [x8, :lo12:.LCPI7_16]
+	adrp	x8, .LCPI7_17
+	mov	z5.s, #1                // =0x1
+	and	z7.s, p1/m, z7.s, z2.s
+	ldr	d11, [x8, :lo12:.LCPI7_17]
+	mov	z6.d, z1.d
+	add	z1.s, p1/m, z1.s, z5.s
+	cmpeq	p2.s, p1/z, z7.s, #2
+	mov	z7.d, d8
+	mov	z8.d, z4.d
+	and	z1.s, p1/m, z1.s, z2.s
+	fmul	z8.d, p0/m, z8.d, z3.d
+	movprfx	z2.d, p2/z, z7.d
+	and	z2.d, p2/m, z2.d, z7.d
+	cmpeq	p2.s, p1/z, z1.s, #2
+	mov	z9.d, z4.d
+	fadd	z8.d, p0/m, z8.d, z8.d
+	movprfx	z1.d, p2/z, z7.d
+	and	z1.d, p2/m, z1.d, z7.d
+	adrp	x8, .LCPI7_18
+	fmad	z9.d, p0/m, z9.d, z8.d
+	mov	z8.d, d10
+	mov	z10.d, d11
+	fmad	z10.d, p0/m, z9.d, z8.d
+	ldr	d8, [x8, :lo12:.LCPI7_18]
+	adrp	x8, .LCPI7_19
+	ldr	d11, [x8, :lo12:.LCPI7_19]
+	adrp	x8, .LCPI7_20
+	cmpeq	p2.d, p0/z, z0.d, z7.d
+	mov	z0.d, d8
+	ldr	d8, [x8, :lo12:.LCPI7_20]
+	adrp	x8, .LCPI7_21
+	fmad	z10.d, p0/m, z9.d, z0.d
+	mov	z0.d, d11
+	ldr	d11, [x8, :lo12:.LCPI7_21]
+	fmad	z10.d, p0/m, z9.d, z0.d
+	mov	z0.d, d8
+	fmad	z10.d, p0/m, z9.d, z0.d
+	mov	z0.d, d11
+	fmad	z10.d, p0/m, z9.d, z0.d
+	mov	z0.d, z9.d
+	fmul	z0.d, p0/m, z0.d, z4.d
+	fmul	z10.d, p0/m, z10.d, z0.d
+	mov	z0.d, z4.d
+	fadd	z0.d, p0/m, z0.d, z10.d
+	fsub	z4.d, p0/m, z4.d, z0.d
+	fadd	z4.d, p0/m, z4.d, z10.d
+	adrp	x8, .LCPI7_23
+	fadd	z4.d, p0/m, z4.d, z3.d
+	ldr	d3, [x8, :lo12:.LCPI7_23]
+	adrp	x8, .LCPI7_24
+	fadd	z0.d, p0/m, z0.d, z4.d
+	ldr	d4, [x8, :lo12:.LCPI7_24]
+	adrp	x8, .LCPI7_25
+	mov	z0.d, p2/m, z7.d
+	ldr	d7, [x8, :lo12:.LCPI7_25]
+	adrp	x8, .LCPI7_26
+	and	z6.s, p1/m, z6.s, z5.s
+	ldr	d5, [x8, :lo12:.LCPI7_26]
 	mov	z3.d, d3
 	mov	z4.d, d4
-	mov	z9.d, z0.d
-	frintz	z8.d, p0/m, z8.d
-	adrp	x8, .LCPI7_8
-	fmul	z9.d, p0/m, z9.d, z4.d
-	fmul	z8.d, p0/m, z8.d, z3.d
-	ldr	d6, [x8, :lo12:.LCPI7_8]
-	adrp	x8, .LCPI7_9
-	fsub	z9.d, p0/m, z9.d, z8.d
-	ldr	d7, [x8, :lo12:.LCPI7_9]
-	mov	z5.d, d5
-	adrp	x8, .LCPI7_10
-	mov	z3.d, z8.d
-	frinta	z9.d, p0/m, z9.d
-	ldr	d10, [x8, :lo12:.LCPI7_10]
-	mov	z12.d, z9.d
-	fmad	z3.d, p0/m, z5.d, z0.d
-	fmul	z12.d, p0/m, z12.d, z5.d
-	mov	z5.d, z3.d
-	mov	z6.d, d6
-	mov	z2.d, z8.d
-	mov	z13.d, z9.d
-	fadd	z5.d, p0/m, z5.d, z12.d
-	mov	z7.d, d7
-	mov	z4.d, z8.d
-	fmul	z2.d, p0/m, z2.d, z6.d
-	fmul	z13.d, p0/m, z13.d, z6.d
-	mov	z6.d, z5.d
-	fmul	z4.d, p0/m, z4.d, z7.d
-	frinta	z11.d, p0/m, z9.d
-	fadd	z8.d, p0/m, z8.d, z9.d
-	fmul	z9.d, p0/m, z9.d, z7.d
-	mov	z7.d, d10
-	fadd	z6.d, p0/m, z6.d, z2.d
-	fmul	z8.d, p0/m, z8.d, z7.d
-	mov	z7.d, z6.d
-	mov	z10.d, z6.d
-	fsub	z7.d, p0/m, z7.d, z5.d
-	fsub	z10.d, p0/m, z10.d, z7.d
-	fsub	z2.d, p0/m, z2.d, z7.d
-	mov	z7.d, z6.d
-	fadd	z7.d, p0/m, z7.d, z13.d
-	fsub	z3.d, p0/m, z3.d, z5.d
-	fsub	z5.d, p0/m, z5.d, z10.d
-	mov	z10.d, z7.d
-	fadd	z3.d, p0/m, z3.d, z12.d
-	mov	z12.d, z7.d
-	fsub	z10.d, p0/m, z10.d, z6.d
-	fsub	z12.d, p0/m, z12.d, z10.d
-	fsub	z13.d, p0/m, z13.d, z10.d
-	mov	z10.d, z7.d
-	fadd	z5.d, p0/m, z5.d, z2.d
-	fadd	z10.d, p0/m, z10.d, z4.d
-	fadd	z5.d, p0/m, z5.d, z3.d
-	mov	z3.d, z10.d
-	fcvtzs	z2.s, p0/m, z11.d
-	mov	z11.d, z10.d
-	fsub	z3.d, p0/m, z3.d, z7.d
-	fsub	z6.d, p0/m, z6.d, z12.d
-	fsub	z11.d, p0/m, z11.d, z3.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	mov	z3.d, z10.d
-	fadd	z6.d, p0/m, z6.d, z13.d
-	fadd	z3.d, p0/m, z3.d, z9.d
-	fadd	z6.d, p0/m, z6.d, z5.d
-	mov	z5.d, z3.d
-	fsub	z7.d, p0/m, z7.d, z11.d
-	mov	z11.d, z3.d
-	fsub	z5.d, p0/m, z5.d, z10.d
-	fadd	z7.d, p0/m, z7.d, z4.d
-	mov	z4.d, z3.d
-	fsub	z11.d, p0/m, z11.d, z5.d
-	fadd	z4.d, p0/m, z4.d, z8.d
-	fsub	z9.d, p0/m, z9.d, z5.d
-	fsub	z10.d, p0/m, z10.d, z11.d
-	fsub	z3.d, p0/m, z3.d, z4.d
-	fadd	z7.d, p0/m, z7.d, z6.d
-	fadd	z10.d, p0/m, z10.d, z9.d
-	fadd	z10.d, p0/m, z10.d, z7.d
-	fadd	z3.d, p0/m, z3.d, z8.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	b	.LBB7_5
-.LBB7_4:
-	mov	z2.d, z0.d
-	orr	w9, wzr, #0x7ff
-	lsr	z2.d, p0/m, z2.d, #32
-	orr	w8, wzr, #0x3ff
-	mov	z4.s, w9
-	lsr	z2.s, p0/m, z2.s, #20
-	mov	z12.s, w8
-	and	z2.s, p0/m, z2.s, z4.s
-	mov	z3.s, #55               // =0x37
-	sub	z2.s, p0/m, z2.s, z12.s
-	sub	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, .LCPI7_3
-	mov	z3.d, z2.d
-	ldr	d5, [x9, :lo12:.LCPI7_3]
-	asr	z3.s, p0/m, z3.s, #31
-	bic	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, rempitabdp
-	add	z2.s, p0/m, z2.s, z2.s
-	add	x9, x9, :lo12:rempitabdp
-	add	z2.s, p0/m, z2.s, z2.s
-	mov	z5.d, d5
-	ld1d	{z3.d}, p0/z, [x9, z2.d, lsl #3]
-	adrp	x8, .LCPI7_1
-	ldr	d13, [x8, :lo12:.LCPI7_1]
-	add	x8, x9, #8              // =8
-	mov	z6.d, z0.d
-	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
-	add	x8, x9, #16             // =16
-	add	x9, x9, #24             // =24
-	fmul	z6.d, p0/m, z6.d, z3.d
-	fmov	z8.d, #4.00000000
-	ld1d	{z12.d}, p0/z, [x8, z2.d, lsl #3]
-	fcmgt	p1.d, p0/z, z5.d, z1.d
-	ld1d	{z5.d}, p0/z, [x9, z2.d, lsl #3]
-	mov	z2.d, z6.d
-	mov	z10.d, z0.d
-	fmul	z2.d, p0/m, z2.d, z8.d
-	mov	z7.d, z0.d
-	fmov	z9.d, #0.25000000
-	mov	z11.d, z0.d
-	fmul	z10.d, p0/m, z10.d, z4.d
-	frinta	z2.d, p0/m, z2.d
-	fnmsb	z7.d, p0/m, z3.d, z6.d
-	frinta	z3.d, p0/m, z6.d
-	fnmsb	z11.d, p0/m, z4.d, z10.d
-	mov	z4.d, z2.d
-	fmul	z2.d, p0/m, z2.d, z9.d
-	mov	z14.d, z12.d
-	fmul	z3.d, p0/m, z3.d, z8.d
-	fsub	z6.d, p0/m, z6.d, z2.d
-	fmul	z14.d, p0/m, z14.d, z0.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	mov	z3.d, z6.d
-	fnmsb	z12.d, p0/m, z0.d, z14.d
-	fadd	z3.d, p0/m, z3.d, z7.d
-	fmad	z5.d, p0/m, z0.d, z12.d
-	fsub	z6.d, p0/m, z6.d, z3.d
-	mov	z12.d, z3.d
-	fadd	z12.d, p0/m, z12.d, z10.d
-	fadd	z6.d, p0/m, z6.d, z7.d
-	mov	z2.d, z12.d
-	fadd	z6.d, p0/m, z6.d, z11.d
-	mov	z7.d, z12.d
-	frinta	z11.d, p0/m, z12.d
-	fmul	z7.d, p0/m, z7.d, z8.d
-	fmul	z11.d, p0/m, z11.d, z8.d
-	mov	z8.d, z12.d
-	fsub	z2.d, p0/m, z2.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z2.d
-	frinta	z7.d, p0/m, z7.d
-	fsub	z10.d, p0/m, z10.d, z2.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	mov	z8.d, z7.d
-	fmul	z7.d, p0/m, z7.d, z9.d
-	adrp	x8, .LCPI7_2
-	fadd	z3.d, p0/m, z3.d, z10.d
-	fsub	z12.d, p0/m, z12.d, z7.d
-	ldr	d2, [x8, :lo12:.LCPI7_2]
-	fadd	z3.d, p0/m, z3.d, z6.d
-	mov	z6.d, z12.d
-	fadd	z6.d, p0/m, z6.d, z3.d
-	mov	z7.d, z6.d
-	fsub	z8.d, p0/m, z8.d, z11.d
-	fsub	z12.d, p0/m, z12.d, z6.d
-	fadd	z7.d, p0/m, z7.d, z14.d
-	mov	z13.d, d13
-	mov	z9.d, d2
-	fcvtzs	z2.s, p0/m, z4.d
-	fcvtzs	z4.s, p0/m, z8.d
-	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z3.d, z7.d
-	add	z2.s, p0/m, z2.s, z4.s
-	mov	z4.d, z7.d
-	fsub	z3.d, p0/m, z3.d, z6.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	fsub	z14.d, p0/m, z14.d, z3.d
-	fsub	z6.d, p0/m, z6.d, z4.d
-	fadd	z12.d, p0/m, z12.d, z5.d
-	fadd	z6.d, p0/m, z6.d, z14.d
-	mov	z5.d, z7.d
-	fadd	z6.d, p0/m, z6.d, z12.d
-	fadd	z5.d, p0/m, z5.d, z6.d
-	mov	z3.d, z5.d
-	fsub	z7.d, p0/m, z7.d, z5.d
-	mov	z8.d, z5.d
-	fmul	z3.d, p0/m, z3.d, z13.d
-	fadd	z7.d, p0/m, z7.d, z6.d
-	fnmsb	z8.d, p0/m, z13.d, z3.d
-	fmad	z7.d, p0/m, z13.d, z8.d
-	sel	z4.d, p1, z0.d, z3.d
-	fmad	z5.d, p0/m, z9.d, z7.d
-	mov	z3.d, #0                // =0x0
-	sel	z3.d, p1, z3.d, z5.d
-.LBB7_5:
-	adrp	x8, .LCPI7_13
-	ldr	d8, [x8, :lo12:.LCPI7_13]
-	adrp	x8, .LCPI7_14
-	ldr	d7, [x8, :lo12:.LCPI7_14]
-	adrp	x8, .LCPI7_19
-	ptrue	p1.b
-	mov	z9.s, #1                // =0x1
-	mov	z10.d, z2.d
-	mov	z6.d, z4.d
-	mov	z11.d, z2.d
-	and	z10.s, p1/m, z10.s, z9.s
-	add	z2.s, p1/m, z2.s, z9.s
-	ldr	d9, [x8, :lo12:.LCPI7_19]
-	fmul	z6.d, p0/m, z6.d, z3.d
-	mov	z5.d, z4.d
-	adrp	x8, .LCPI7_15
-	fadd	z6.d, p0/m, z6.d, z6.d
-	mov	z8.d, d8
-	fmad	z5.d, p0/m, z5.d, z6.d
-	mov	z6.d, d7
-	ldr	d7, [x8, :lo12:.LCPI7_15]
-	adrp	x8, .LCPI7_16
-	fmad	z6.d, p0/m, z5.d, z8.d
-	mov	z8.d, d9
-	ldr	d9, [x8, :lo12:.LCPI7_16]
-	adrp	x8, .LCPI7_17
-	cmpeq	p2.d, p0/z, z0.d, z8.d
-	mov	z0.d, d7
-	ldr	d7, [x8, :lo12:.LCPI7_17]
-	adrp	x8, .LCPI7_18
-	fmad	z6.d, p0/m, z5.d, z0.d
-	mov	z0.d, d9
-	ldr	d9, [x8, :lo12:.LCPI7_18]
-	fmad	z6.d, p0/m, z5.d, z0.d
-	mov	z0.d, d7
-	fmad	z6.d, p0/m, z5.d, z0.d
-	mov	z0.d, d9
-	fmad	z6.d, p0/m, z5.d, z0.d
-	mov	z0.d, z5.d
-	fmul	z0.d, p0/m, z0.d, z4.d
-	fmul	z6.d, p0/m, z6.d, z0.d
-	mov	z0.d, z4.d
-	fadd	z0.d, p0/m, z0.d, z6.d
-	adrp	x8, .LCPI7_20
-	fsub	z4.d, p0/m, z4.d, z0.d
-	fadd	z4.d, p0/m, z4.d, z6.d
-	ldr	d6, [x8, :lo12:.LCPI7_20]
-	adrp	x8, .LCPI7_21
-	ldr	d7, [x8, :lo12:.LCPI7_21]
-	adrp	x8, .LCPI7_22
-	fadd	z4.d, p0/m, z4.d, z3.d
-	mov	z3.d, d6
-	ldr	d6, [x8, :lo12:.LCPI7_22]
-	adrp	x8, .LCPI7_23
-	fadd	z0.d, p0/m, z0.d, z4.d
-	mov	z4.d, d7
-	ldr	d7, [x8, :lo12:.LCPI7_23]
-	adrp	x8, .LCPI7_24
-	mov	z6.d, d6
-	ldr	d9, [x8, :lo12:.LCPI7_24]
-	adrp	x8, .LCPI7_25
-	fmad	z4.d, p0/m, z5.d, z3.d
-	fmad	z4.d, p0/m, z5.d, z6.d
-	mov	z6.d, d7
-	ldr	d7, [x8, :lo12:.LCPI7_25]
-	fmad	z4.d, p0/m, z5.d, z6.d
-	mov	z6.d, d9
-	fmad	z4.d, p0/m, z5.d, z6.d
-	mov	z7.d, d7
-	fmov	z3.d, #-0.50000000
-	fmad	z4.d, p0/m, z5.d, z7.d
-	fmov	z6.d, #1.00000000
-	fmad	z4.d, p0/m, z5.d, z3.d
-	mov	z3.d, z5.d
-	mov	z7.d, z6.d
-	fmul	z3.d, p0/m, z3.d, z4.d
-	fnmsb	z5.d, p0/m, z4.d, z3.d
-	mov	z4.d, z6.d
-	fadd	z7.d, p0/m, z7.d, z3.d
-	fsub	z4.d, p0/m, z4.d, z7.d
-	fadd	z4.d, p0/m, z4.d, z3.d
-	adrp	x8, .LCPI7_26
-	fadd	z4.d, p0/m, z4.d, z5.d
-	ldr	d5, [x8, :lo12:.LCPI7_26]
-	mov	z3.s, #2                // =0x2
-	mov	z0.d, p2/m, z8.d
-	cmpeq	p2.s, p1/z, z10.s, #0
-	fadd	z7.d, p0/m, z7.d, z4.d
 	adrp	x8, .LCPI7_27
-	and	z11.s, p1/m, z11.s, z3.s
-	sel	z4.d, p2, z0.d, z7.d
-	mov	z0.d, p2/m, z7.d
-	cmpeq	p2.s, p1/z, z11.s, #2
-	ldr	d9, [x8, :lo12:.LCPI7_27]
+	fmad	z4.d, p0/m, z9.d, z3.d
+	mov	z3.d, d7
+	ldr	d7, [x8, :lo12:.LCPI7_27]
 	adrp	x8, .LCPI7_28
-	and	z2.s, p1/m, z2.s, z3.s
-	movprfx	z3.d, p2/z, z8.d
-	and	z3.d, p2/m, z3.d, z8.d
-	cmpeq	p2.s, p1/z, z2.s, #2
-	mov	z2.d, d5
+	fmad	z4.d, p0/m, z9.d, z3.d
+	mov	z3.d, d5
 	ldr	d5, [x8, :lo12:.LCPI7_28]
-	movprfx	z10.d, p2/z, z8.d
-	and	z10.d, p2/m, z10.d, z8.d
-	fcmgt	p2.d, p0/z, z1.d, z2.d
-	mov	z2.d, d9
-	eor	z10.s, p1/m, z10.s, z0.s
+	fmad	z4.d, p0/m, z9.d, z3.d
+	mov	z3.d, d7
+	fmad	z4.d, p0/m, z9.d, z3.d
 	mov	z5.d, d5
-	fcmeq	p0.d, p0/z, z1.d, z2.d
-	sel	z1.d, p2, z6.d, z10.d
+	fmov	z3.d, #-0.50000000
+	fmad	z4.d, p0/m, z9.d, z5.d
+	fmad	z4.d, p0/m, z9.d, z3.d
+	mov	z3.d, z9.d
+	fmov	z5.d, #1.00000000
+	fmul	z3.d, p0/m, z3.d, z4.d
+	fnmsb	z9.d, p0/m, z4.d, z3.d
+	mov	z4.d, z5.d
+	fadd	z4.d, p0/m, z4.d, z3.d
+	fsub	z5.d, p0/m, z5.d, z4.d
+	fadd	z5.d, p0/m, z5.d, z3.d
+	fadd	z5.d, p0/m, z5.d, z9.d
+	fadd	z4.d, p0/m, z4.d, z5.d
+	cmpeq	p0.s, p1/z, z6.s, #0
 	ldr	z8, [sp, #6, mul vl]
 	ldr	z9, [sp, #5, mul vl]
 	ldr	z10, [sp, #4, mul vl]
@@ -2650,13 +2517,246 @@ xsincos_u1:                             // @xsincos_u1
 	ldr	z12, [sp, #2, mul vl]
 	ldr	z13, [sp, #1, mul vl]
 	ldr	z14, [sp]
-	mov	z7.d, #0                // =0x0
-	eor	z3.s, p1/m, z3.s, z4.s
-	sel	z0.d, p2, z7.d, z3.d
-	mov	z0.d, p0/m, z5.d
-	mov	z1.d, p0/m, z5.d
+	sel	z3.d, p0, z0.d, z4.d
+	mov	z0.d, p0/m, z4.d
+	eor	z2.s, p1/m, z2.s, z3.s
+	eor	z1.s, p1/m, z1.s, z0.s
+	mov	z0.d, z2.d
 	addvl	sp, sp, #7
 	ret
+.LBB7_3:
+	adrp	x9, .LCPI7_0
+	ldr	d2, [x9, :lo12:.LCPI7_0]
+	mov	z2.d, d2
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB7_5
+// BB#4:
+	adrp	x8, .LCPI7_7
+	ldr	d1, [x8, :lo12:.LCPI7_7]
+	adrp	x8, .LCPI7_8
+	ldr	d2, [x8, :lo12:.LCPI7_8]
+	adrp	x8, .LCPI7_9
+	ldr	d3, [x8, :lo12:.LCPI7_9]
+	adrp	x8, .LCPI7_10
+	mov	z1.d, d1
+	mov	z7.d, z0.d
+	ldr	d4, [x8, :lo12:.LCPI7_10]
+	fmul	z7.d, p0/m, z7.d, z1.d
+	mov	z2.d, d2
+	mov	z3.d, d3
+	mov	z8.d, z0.d
+	frintz	z7.d, p0/m, z7.d
+	adrp	x8, .LCPI7_11
+	fmul	z8.d, p0/m, z8.d, z3.d
+	fmul	z7.d, p0/m, z7.d, z2.d
+	ldr	d5, [x8, :lo12:.LCPI7_11]
+	adrp	x8, .LCPI7_12
+	fsub	z8.d, p0/m, z8.d, z7.d
+	ldr	d6, [x8, :lo12:.LCPI7_12]
+	mov	z4.d, d4
+	adrp	x8, .LCPI7_13
+	mov	z2.d, z7.d
+	frinta	z8.d, p0/m, z8.d
+	ldr	d9, [x8, :lo12:.LCPI7_13]
+	mov	z11.d, z8.d
+	fmad	z2.d, p0/m, z4.d, z0.d
+	fmul	z11.d, p0/m, z11.d, z4.d
+	mov	z4.d, z2.d
+	mov	z5.d, d5
+	mov	z1.d, z7.d
+	mov	z12.d, z8.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	mov	z6.d, d6
+	mov	z10.d, z7.d
+	fmul	z1.d, p0/m, z1.d, z5.d
+	fmul	z12.d, p0/m, z12.d, z5.d
+	mov	z5.d, z4.d
+	fmul	z10.d, p0/m, z10.d, z6.d
+	frinta	z3.d, p0/m, z8.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z6.d
+	mov	z6.d, d9
+	fadd	z5.d, p0/m, z5.d, z1.d
+	fmul	z7.d, p0/m, z7.d, z6.d
+	mov	z6.d, z5.d
+	mov	z9.d, z5.d
+	fsub	z6.d, p0/m, z6.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z6.d
+	fsub	z2.d, p0/m, z2.d, z4.d
+	fsub	z1.d, p0/m, z1.d, z6.d
+	mov	z6.d, z5.d
+	fsub	z4.d, p0/m, z4.d, z9.d
+	fadd	z2.d, p0/m, z2.d, z11.d
+	fadd	z6.d, p0/m, z6.d, z12.d
+	fadd	z4.d, p0/m, z4.d, z1.d
+	fadd	z4.d, p0/m, z4.d, z2.d
+	mov	z2.d, z6.d
+	mov	z9.d, z6.d
+	fadd	z2.d, p0/m, z2.d, z10.d
+	mov	z11.d, z6.d
+	fsub	z9.d, p0/m, z9.d, z5.d
+	fcvtzs	z1.s, p0/m, z3.d
+	mov	z3.d, z2.d
+	fsub	z11.d, p0/m, z11.d, z9.d
+	fsub	z12.d, p0/m, z12.d, z9.d
+	mov	z9.d, z2.d
+	fsub	z3.d, p0/m, z3.d, z6.d
+	fsub	z9.d, p0/m, z9.d, z3.d
+	fsub	z10.d, p0/m, z10.d, z3.d
+	mov	z3.d, z2.d
+	fadd	z3.d, p0/m, z3.d, z8.d
+	fsub	z5.d, p0/m, z5.d, z11.d
+	mov	z11.d, z3.d
+	fadd	z5.d, p0/m, z5.d, z12.d
+	fsub	z6.d, p0/m, z6.d, z9.d
+	mov	z9.d, z3.d
+	fsub	z11.d, p0/m, z11.d, z2.d
+	fadd	z5.d, p0/m, z5.d, z4.d
+	mov	z4.d, z3.d
+	fsub	z9.d, p0/m, z9.d, z11.d
+	fadd	z6.d, p0/m, z6.d, z10.d
+	fadd	z4.d, p0/m, z4.d, z7.d
+	fsub	z8.d, p0/m, z8.d, z11.d
+	fsub	z2.d, p0/m, z2.d, z9.d
+	fsub	z3.d, p0/m, z3.d, z4.d
+	fadd	z6.d, p0/m, z6.d, z5.d
+	fadd	z2.d, p0/m, z2.d, z8.d
+	fadd	z2.d, p0/m, z2.d, z6.d
+	fadd	z3.d, p0/m, z3.d, z7.d
+	fadd	z3.d, p0/m, z3.d, z2.d
+	b	.LBB7_2
+.LBB7_5:
+	mov	z2.d, z0.d
+	orr	w8, wzr, #0x7ff
+	adrp	x9, .LCPI7_3
+	lsr	z2.d, p0/m, z2.d, #32
+	ldr	d3, [x9, :lo12:.LCPI7_3]
+	orr	w9, wzr, #0x3ff
+	mov	z5.s, w8
+	lsr	z2.s, p0/m, z2.s, #20
+	mov	z13.s, w9
+	and	z2.s, p0/m, z2.s, z5.s
+	mov	z4.s, #55               // =0x37
+	sub	z2.s, p0/m, z2.s, z13.s
+	sub	z2.s, p0/m, z2.s, z4.s
+	adrp	x8, .LCPI7_4
+	mov	z4.d, z2.d
+	ldr	d6, [x8, :lo12:.LCPI7_4]
+	asr	z4.s, p0/m, z4.s, #31
+	bic	z2.s, p0/m, z2.s, z4.s
+	adrp	x8, rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	add	x8, x8, :lo12:rempitabdp
+	add	z2.s, p0/m, z2.s, z2.s
+	mov	z3.d, d3
+	mov	z6.d, d6
+	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
+	adrp	x9, .LCPI7_1
+	ldr	d14, [x9, :lo12:.LCPI7_1]
+	add	x9, x8, #8              // =8
+	mov	z7.d, z0.d
+	ld1d	{z5.d}, p0/z, [x9, z2.d, lsl #3]
+	mov	z8.d, z0.d
+	add	x9, x8, #16             // =16
+	fmul	z7.d, p0/m, z7.d, z4.d
+	fmov	z9.d, #4.00000000
+	ld1d	{z13.d}, p0/z, [x9, z2.d, lsl #3]
+	fnmsb	z8.d, p0/m, z4.d, z7.d
+	mov	z4.d, z7.d
+	mov	z11.d, z0.d
+	fmul	z4.d, p0/m, z4.d, z9.d
+	fmov	z10.d, #0.25000000
+	mov	z12.d, z0.d
+	add	x8, x8, #24             // =24
+	fmul	z11.d, p0/m, z11.d, z5.d
+	frinta	z4.d, p0/m, z4.d
+	ld1d	{z2.d}, p0/z, [x8, z2.d, lsl #3]
+	fnmsb	z12.d, p0/m, z5.d, z11.d
+	mov	z5.d, z4.d
+	fmul	z4.d, p0/m, z4.d, z10.d
+	fcmgt	p3.d, p0/z, z3.d, z1.d
+	fcmgt	p2.d, p0/z, z1.d, z6.d
+	mov	z3.d, z13.d
+	frinta	z6.d, p0/m, z7.d
+	fsub	z7.d, p0/m, z7.d, z4.d
+	fmul	z3.d, p0/m, z3.d, z0.d
+	mov	z4.d, z7.d
+	fnmsb	z13.d, p0/m, z0.d, z3.d
+	fadd	z4.d, p0/m, z4.d, z8.d
+	fmad	z2.d, p0/m, z0.d, z13.d
+	mov	z13.d, z4.d
+	fsub	z7.d, p0/m, z7.d, z4.d
+	fadd	z13.d, p0/m, z13.d, z11.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	mov	z8.d, z13.d
+	fadd	z7.d, p0/m, z7.d, z12.d
+	mov	z12.d, z13.d
+	fsub	z8.d, p0/m, z8.d, z4.d
+	fsub	z12.d, p0/m, z12.d, z8.d
+	fsub	z11.d, p0/m, z11.d, z8.d
+	mov	z8.d, z13.d
+	fmul	z8.d, p0/m, z8.d, z9.d
+	frinta	z8.d, p0/m, z8.d
+	fsub	z4.d, p0/m, z4.d, z12.d
+	mov	z12.d, z8.d
+	fmul	z8.d, p0/m, z8.d, z10.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	frinta	z11.d, p0/m, z13.d
+	fsub	z13.d, p0/m, z13.d, z8.d
+	fadd	z4.d, p0/m, z4.d, z7.d
+	mov	z7.d, z13.d
+	fadd	z7.d, p0/m, z7.d, z4.d
+	mov	z8.d, z7.d
+	fsub	z13.d, p0/m, z13.d, z7.d
+	fadd	z8.d, p0/m, z8.d, z3.d
+	fadd	z13.d, p0/m, z13.d, z4.d
+	mov	z4.d, z8.d
+	fadd	z13.d, p0/m, z13.d, z2.d
+	mov	z2.d, z8.d
+	fsub	z4.d, p0/m, z4.d, z7.d
+	fsub	z2.d, p0/m, z2.d, z4.d
+	adrp	x8, .LCPI7_5
+	fsub	z3.d, p0/m, z3.d, z4.d
+	fsub	z7.d, p0/m, z7.d, z2.d
+	mov	z10.d, d14
+	ldr	d14, [x8, :lo12:.LCPI7_5]
+	fadd	z7.d, p0/m, z7.d, z3.d
+	mov	z2.d, z8.d
+	fadd	z7.d, p0/m, z7.d, z13.d
+	fadd	z2.d, p0/m, z2.d, z7.d
+	mov	z3.d, z2.d
+	adrp	x9, .LCPI7_2
+	mov	z4.d, d14
+	fmul	z3.d, p0/m, z3.d, z10.d
+	adrp	x8, .LCPI7_6
+	ldr	d14, [x9, :lo12:.LCPI7_2]
+	orr	p1.b, p1/z, p2.b, p3.b
+	sel	z13.d, p3, z0.d, z3.d
+	fcmeq	p3.d, p0/z, z1.d, z4.d
+	ldr	d1, [x8, :lo12:.LCPI7_6]
+	fmul	z6.d, p0/m, z6.d, z9.d
+	fmul	z11.d, p0/m, z11.d, z9.d
+	fsub	z5.d, p0/m, z5.d, z6.d
+	fsub	z12.d, p0/m, z12.d, z11.d
+	mov	z4.d, d14
+	mov	z9.d, d1
+	fcvtzs	z1.s, p0/m, z5.d
+	fcvtzs	z5.s, p0/m, z12.d
+	add	z1.s, p0/m, z1.s, z5.s
+	fsub	z8.d, p0/m, z8.d, z2.d
+	mov	z5.d, z2.d
+	fadd	z8.d, p0/m, z8.d, z7.d
+	fnmsb	z5.d, p0/m, z10.d, z3.d
+	fmad	z8.d, p0/m, z10.d, z5.d
+	mov	z6.d, #0                // =0x0
+	fmad	z2.d, p0/m, z4.d, z8.d
+	sel	z3.d, p2, z6.d, z13.d
+	mov	z2.d, p1/m, z6.d
+	sel	z4.d, p3, z9.d, z3.d
+	sel	z3.d, p3, z9.d, z2.d
+	b	.LBB7_2
 .Lfunc_end7:
 	.size	xsincos_u1, .Lfunc_end7-xsincos_u1
 	.cfi_endproc
@@ -2729,27 +2829,27 @@ xsincospi_u05:                          // @xsincospi_u05
 	str	z15, [sp, #2, mul vl]
 	str	z16, [sp, #1, mul vl]
 	str	z17, [sp]
-.Lcfi49:                                // cfa = SP + 0 + VG * 80
+.Lcfi52:                                // cfa = SP + 0 + VG * 80
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi50:                                // cfi(Z8) = SP + 0 + VG * 72
+.Lcfi53:                                // cfi(Z8) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi51:                                // cfi(Z9) = SP + 0 + VG * 64
+.Lcfi54:                                // cfi(Z9) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi52:                                // cfi(Z10) = SP + 0 + VG * 56
+.Lcfi55:                                // cfi(Z10) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi53:                                // cfi(Z11) = SP + 0 + VG * 48
+.Lcfi56:                                // cfi(Z11) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi54:                                // cfi(Z12) = SP + 0 + VG * 40
+.Lcfi57:                                // cfi(Z12) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi55:                                // cfi(Z13) = SP + 0 + VG * 32
+.Lcfi58:                                // cfi(Z13) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi56:                                // cfi(Z14) = SP + 0 + VG * 24
+.Lcfi59:                                // cfi(Z14) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi57:                                // cfi(Z15) = SP + 0 + VG * 16
+.Lcfi60:                                // cfi(Z15) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi58:                                // cfi(Z16) = SP + 0 + VG * 8
+.Lcfi61:                                // cfi(Z16) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi59:                                // cfi(Z17) = SP + 0 + VG * 0
+.Lcfi62:                                // cfi(Z17) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x71, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z1.d, #4.00000000
@@ -3024,11 +3124,11 @@ xsincospi_u35:                          // @xsincospi_u35
 	addvl	sp, sp, #-2
 	str	z8, [sp, #1, mul vl]
 	str	z9, [sp]
-.Lcfi60:                                // cfa = SP + 0 + VG * 16
+.Lcfi63:                                // cfa = SP + 0 + VG * 16
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi61:                                // cfi(Z8) = SP + 0 + VG * 8
+.Lcfi64:                                // cfi(Z8) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi62:                                // cfi(Z9) = SP + 0 + VG * 0
+.Lcfi65:                                // cfi(Z9) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x69, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z1.d, #4.00000000
@@ -3166,7 +3266,7 @@ xsincospi_u35:                          // @xsincospi_u35
 xmodf:                                  // @xmodf
 	.cfi_startproc
 // BB#0:
-.Lcfi63:
+.Lcfi66:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI10_2
 	mov	z1.d, z0.d
@@ -3280,35 +3380,35 @@ xsinpi_u05:                             // @xsinpi_u05
 	str	z19, [sp, #2, mul vl]
 	str	z20, [sp, #1, mul vl]
 	str	z21, [sp]
-.Lcfi64:                                // cfa = SP + 0 + VG * 112
+.Lcfi67:                                // cfa = SP + 0 + VG * 112
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi65:                                // cfi(Z8) = SP + 0 + VG * 104
+.Lcfi68:                                // cfi(Z8) = SP + 0 + VG * 104
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi66:                                // cfi(Z9) = SP + 0 + VG * 96
+.Lcfi69:                                // cfi(Z9) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi67:                                // cfi(Z10) = SP + 0 + VG * 88
+.Lcfi70:                                // cfi(Z10) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi68:                                // cfi(Z11) = SP + 0 + VG * 80
+.Lcfi71:                                // cfi(Z11) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi69:                                // cfi(Z12) = SP + 0 + VG * 72
+.Lcfi72:                                // cfi(Z12) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi70:                                // cfi(Z13) = SP + 0 + VG * 64
+.Lcfi73:                                // cfi(Z13) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi71:                                // cfi(Z14) = SP + 0 + VG * 56
+.Lcfi74:                                // cfi(Z14) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi72:                                // cfi(Z15) = SP + 0 + VG * 48
+.Lcfi75:                                // cfi(Z15) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi73:                                // cfi(Z16) = SP + 0 + VG * 40
+.Lcfi76:                                // cfi(Z16) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi74:                                // cfi(Z17) = SP + 0 + VG * 32
+.Lcfi77:                                // cfi(Z17) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi75:                                // cfi(Z18) = SP + 0 + VG * 24
+.Lcfi78:                                // cfi(Z18) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi76:                                // cfi(Z19) = SP + 0 + VG * 16
+.Lcfi79:                                // cfi(Z19) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x73, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi77:                                // cfi(Z20) = SP + 0 + VG * 8
+.Lcfi80:                                // cfi(Z20) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x74, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi78:                                // cfi(Z21) = SP + 0 + VG * 0
+.Lcfi81:                                // cfi(Z21) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x75, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI11_0
 	ldr	d1, [x8, :lo12:.LCPI11_0]
@@ -3572,33 +3672,33 @@ xcospi_u05:                             // @xcospi_u05
 	str	z18, [sp, #2, mul vl]
 	str	z19, [sp, #1, mul vl]
 	str	z20, [sp]
-.Lcfi79:                                // cfa = SP + 0 + VG * 104
+.Lcfi82:                                // cfa = SP + 0 + VG * 104
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi80:                                // cfi(Z8) = SP + 0 + VG * 96
+.Lcfi83:                                // cfi(Z8) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi81:                                // cfi(Z9) = SP + 0 + VG * 88
+.Lcfi84:                                // cfi(Z9) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi82:                                // cfi(Z10) = SP + 0 + VG * 80
+.Lcfi85:                                // cfi(Z10) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi83:                                // cfi(Z11) = SP + 0 + VG * 72
+.Lcfi86:                                // cfi(Z11) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi84:                                // cfi(Z12) = SP + 0 + VG * 64
+.Lcfi87:                                // cfi(Z12) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi85:                                // cfi(Z13) = SP + 0 + VG * 56
+.Lcfi88:                                // cfi(Z13) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi86:                                // cfi(Z14) = SP + 0 + VG * 48
+.Lcfi89:                                // cfi(Z14) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi87:                                // cfi(Z15) = SP + 0 + VG * 40
+.Lcfi90:                                // cfi(Z15) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi88:                                // cfi(Z16) = SP + 0 + VG * 32
+.Lcfi91:                                // cfi(Z16) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi89:                                // cfi(Z17) = SP + 0 + VG * 24
+.Lcfi92:                                // cfi(Z17) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi90:                                // cfi(Z18) = SP + 0 + VG * 16
+.Lcfi93:                                // cfi(Z18) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi91:                                // cfi(Z19) = SP + 0 + VG * 8
+.Lcfi94:                                // cfi(Z19) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x73, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi92:                                // cfi(Z20) = SP + 0 + VG * 0
+.Lcfi95:                                // cfi(Z20) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x74, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI12_0
 	ldr	d1, [x8, :lo12:.LCPI12_0]
@@ -3801,59 +3901,61 @@ xcospi_u05:                             // @xcospi_u05
 .LCPI13_3:
 	.xword	4604480259023595110     // double 0.69999999999999996
 .LCPI13_4:
-	.xword	4495822989627607171     // double 3.7945495388959729E-8
-.LCPI13_5:
-	.xword	4715268809856909312     // double 16777216
-.LCPI13_6:
-	.xword	4603909380684499075     // double 0.63661977236758138
-.LCPI13_7:
-	.xword	-4613618980001677312    // double -1.5707963109016418
-.LCPI13_8:
-	.xword	-4732983366498910208    // double -1.5893254712295857E-8
-.LCPI13_9:
-	.xword	-4858919840011780096    // double -6.1232339320535943E-17
-.LCPI13_10:
-	.xword	-4978550304178490294    // double -6.3683171635109499E-25
-.LCPI13_11:
-	.xword	-9223372036854775808    // double -0
-.LCPI13_12:
-	.xword	-4681884050735370910    // double -4.3118458546732475E-5
-.LCPI13_13:
-	.xword	4532018124942478777     // double 9.9958348536214996E-6
-.LCPI13_14:
-	.xword	4547270780475451209     // double 1.03573238391744E-4
-.LCPI13_15:
-	.xword	-4674152666097137174    // double -1.3789280971428171E-4
-.LCPI13_16:
-	.xword	4549947336417616128     // double 1.5762435846534278E-4
-.LCPI13_17:
-	.xword	-4679282090023714130    // double -6.0750030148608788E-5
-.LCPI13_18:
-	.xword	4549625417722554925     // double 1.4889873475161641E-4
-.LCPI13_19:
-	.xword	4552213193978791596     // double 2.1904055072457151E-4
-.LCPI13_20:
-	.xword	4558634504597481768     // double 5.9579959519709836E-4
-.LCPI13_21:
-	.xword	4564351038588036767     // double 0.0014546124047235887
-.LCPI13_22:
-	.xword	4570429737133837933     // double 0.0035923150771440177
-.LCPI13_23:
-	.xword	4576262917636772490     // double 0.0088632154666268455
-.LCPI13_24:
-	.xword	4581960672729254820     // double 0.021869489971844694
-.LCPI13_25:
-	.xword	4587938466097438502     // double 0.053968253904996197
-.LCPI13_26:
-	.xword	4593971859893117479     // double 0.13333333333481898
-.LCPI13_27:
-	.xword	4599676419421066342     // double 0.33333333333332005
-.LCPI13_28:
 	.xword	9218868437227405312     // double +Inf
-.LCPI13_29:
+.LCPI13_5:
 	.xword	-1                      // double NaN
+.LCPI13_6:
+	.xword	4495822989627607171     // double 3.7945495388959729E-8
+.LCPI13_7:
+	.xword	4715268809856909312     // double 16777216
+.LCPI13_8:
+	.xword	4603909380684499075     // double 0.63661977236758138
+.LCPI13_9:
+	.xword	-4613618980001677312    // double -1.5707963109016418
+.LCPI13_10:
+	.xword	-4732983366498910208    // double -1.5893254712295857E-8
+.LCPI13_11:
+	.xword	-4858919840011780096    // double -6.1232339320535943E-17
+.LCPI13_12:
+	.xword	-4978550304178490294    // double -6.3683171635109499E-25
+.LCPI13_13:
+	.xword	-4613618979930100456    // double -1.5707963267948966
+.LCPI13_14:
+	.xword	-4858919839960114169    // double -6.123233995736766E-17
+.LCPI13_15:
+	.xword	-9223372036854775808    // double -0
+.LCPI13_16:
+	.xword	-4681884050735370910    // double -4.3118458546732475E-5
+.LCPI13_17:
+	.xword	4532018124942478777     // double 9.9958348536214996E-6
+.LCPI13_18:
+	.xword	4547270780475451209     // double 1.03573238391744E-4
+.LCPI13_19:
+	.xword	-4674152666097137174    // double -1.3789280971428171E-4
+.LCPI13_20:
+	.xword	4549947336417616128     // double 1.5762435846534278E-4
+.LCPI13_21:
+	.xword	-4679282090023714130    // double -6.0750030148608788E-5
+.LCPI13_22:
+	.xword	4549625417722554925     // double 1.4889873475161641E-4
+.LCPI13_23:
+	.xword	4552213193978791596     // double 2.1904055072457151E-4
+.LCPI13_24:
+	.xword	4558634504597481768     // double 5.9579959519709836E-4
+.LCPI13_25:
+	.xword	4564351038588036767     // double 0.0014546124047235887
+.LCPI13_26:
+	.xword	4570429737133837933     // double 0.0035923150771440177
+.LCPI13_27:
+	.xword	4576262917636772490     // double 0.0088632154666268455
+.LCPI13_28:
+	.xword	4581960672729254820     // double 0.021869489971844694
+.LCPI13_29:
+	.xword	4587938466097438502     // double 0.053968253904996197
 .LCPI13_30:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
+	.xword	4593971859893117479     // double 0.13333333333481898
+.LCPI13_31:
+	.xword	4599676419421066342     // double 0.33333333333332005
 	.text
 	.globl	xtan
 	.p2align	2
@@ -3861,232 +3963,85 @@ xcospi_u05:                             // @xcospi_u05
 xtan:                                   // @xtan
 	.cfi_startproc
 // BB#0:
-	addvl	sp, sp, #-8
-	str	z8, [sp, #7, mul vl]
-	str	z9, [sp, #6, mul vl]
-	str	z10, [sp, #5, mul vl]
-	str	z11, [sp, #4, mul vl]
-	str	z12, [sp, #3, mul vl]
-	str	z13, [sp, #2, mul vl]
-	str	z14, [sp, #1, mul vl]
-	str	z15, [sp]
-.Lcfi93:                                // cfa = SP + 0 + VG * 64
-	.cfi_escape 0x0f, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi94:                                // cfi(Z8) = SP + 0 + VG * 56
-	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi95:                                // cfi(Z9) = SP + 0 + VG * 48
-	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi96:                                // cfi(Z10) = SP + 0 + VG * 40
-	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi97:                                // cfi(Z11) = SP + 0 + VG * 32
-	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi98:                                // cfi(Z12) = SP + 0 + VG * 24
-	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi99:                                // cfi(Z13) = SP + 0 + VG * 16
-	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi100:                               // cfi(Z14) = SP + 0 + VG * 8
-	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi101:                               // cfi(Z15) = SP + 0 + VG * 0
-	.cfi_escape 0x10, 0x6f, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
-	adrp	x8, .LCPI13_0
-	ldr	d2, [x8, :lo12:.LCPI13_0]
+	addvl	sp, sp, #-7
+	str	z8, [sp, #6, mul vl]
+	str	z9, [sp, #5, mul vl]
+	str	z10, [sp, #4, mul vl]
+	str	z11, [sp, #3, mul vl]
+	str	z12, [sp, #2, mul vl]
+	str	z13, [sp, #1, mul vl]
+	str	z14, [sp]
+.Lcfi96:                                // cfa = SP + 0 + VG * 56
+	.cfi_escape 0x0f, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi97:                                // cfi(Z8) = SP + 0 + VG * 48
+	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi98:                                // cfi(Z9) = SP + 0 + VG * 40
+	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi99:                                // cfi(Z10) = SP + 0 + VG * 32
+	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi100:                               // cfi(Z11) = SP + 0 + VG * 24
+	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi101:                               // cfi(Z12) = SP + 0 + VG * 16
+	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi102:                               // cfi(Z13) = SP + 0 + VG * 8
+	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
+.Lcfi103:                               // cfi(Z14) = SP + 0 + VG * 0
+	.cfi_escape 0x10, 0x6e, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
+	fmov	z2.d, #15.00000000
 	fabs	z1.d, p0/m, z0.d
 	ptrue	p1.d
-	mov	z2.d, d2
 	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x8, p1, p2.d
-	cntd	x9
-	cmp	x8, x9
-	b.ne	.LBB13_2
+	cntp	x9, p1, p2.d
+	cntd	x8
+	cmp	x9, x8
+	b.ne	.LBB13_3
 // BB#1:
-	adrp	x8, .LCPI13_4
-	ldr	d2, [x8, :lo12:.LCPI13_4]
-	adrp	x8, .LCPI13_5
-	ldr	d3, [x8, :lo12:.LCPI13_5]
-	adrp	x8, .LCPI13_6
-	ldr	d4, [x8, :lo12:.LCPI13_6]
-	mov	z2.d, d2
-	adrp	x8, .LCPI13_7
-	mov	z7.d, z0.d
-	ldr	d5, [x8, :lo12:.LCPI13_7]
-	fmul	z7.d, p0/m, z7.d, z2.d
-	mov	z3.d, d3
 	adrp	x8, .LCPI13_8
-	mov	z4.d, d4
-	mov	z8.d, z0.d
-	frintz	z2.d, p0/m, z7.d
-	ldr	d6, [x8, :lo12:.LCPI13_8]
-	fmul	z8.d, p0/m, z8.d, z4.d
-	fmul	z2.d, p0/m, z2.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z2.d
-	mov	z5.d, d5
-	mov	z3.d, z2.d
-	frinta	z7.d, p0/m, z8.d
-	adrp	x8, .LCPI13_9
-	fmad	z3.d, p0/m, z5.d, z0.d
-	mov	z4.d, z7.d
-	mov	z6.d, d6
-	ldr	d9, [x8, :lo12:.LCPI13_9]
-	fmad	z4.d, p0/m, z5.d, z3.d
-	mov	z5.d, z2.d
-	adrp	x8, .LCPI13_10
-	fmad	z5.d, p0/m, z6.d, z4.d
-	mov	z4.d, z7.d
-	fmad	z4.d, p0/m, z6.d, z5.d
-	ldr	d5, [x8, :lo12:.LCPI13_10]
-	mov	z3.d, d9
-	mov	z6.d, z2.d
-	fmad	z6.d, p0/m, z3.d, z4.d
-	frinta	z4.d, p0/m, z7.d
-	fadd	z2.d, p0/m, z2.d, z7.d
-	fmad	z7.d, p0/m, z3.d, z6.d
-	mov	z3.d, d5
-	fcvtzs	z4.s, p0/m, z4.d
-	fmad	z2.d, p0/m, z3.d, z7.d
-	b	.LBB13_3
-.LBB13_2:
-	mov	z2.d, z0.d
-	orr	w9, wzr, #0x7ff
-	lsr	z2.d, p0/m, z2.d, #32
-	orr	w8, wzr, #0x3ff
-	mov	z4.s, w9
-	lsr	z2.s, p0/m, z2.s, #20
-	mov	z12.s, w8
-	and	z2.s, p0/m, z2.s, z4.s
-	mov	z3.s, #55               // =0x37
-	sub	z2.s, p0/m, z2.s, z12.s
-	sub	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, .LCPI13_3
-	mov	z3.d, z2.d
-	ldr	d5, [x9, :lo12:.LCPI13_3]
-	asr	z3.s, p0/m, z3.s, #31
-	bic	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, rempitabdp
-	add	z2.s, p0/m, z2.s, z2.s
-	add	x9, x9, :lo12:rempitabdp
-	add	z2.s, p0/m, z2.s, z2.s
-	mov	z5.d, d5
-	ld1d	{z3.d}, p0/z, [x9, z2.d, lsl #3]
-	adrp	x8, .LCPI13_1
-	ldr	d13, [x8, :lo12:.LCPI13_1]
-	add	x8, x9, #8              // =8
-	mov	z6.d, z0.d
-	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
-	mov	z7.d, z0.d
-	add	x8, x9, #16             // =16
-	fmul	z6.d, p0/m, z6.d, z3.d
-	fmov	z8.d, #4.00000000
-	ld1d	{z12.d}, p0/z, [x8, z2.d, lsl #3]
-	fnmsb	z7.d, p0/m, z3.d, z6.d
-	mov	z3.d, z6.d
-	mov	z10.d, z0.d
-	fmul	z3.d, p0/m, z3.d, z8.d
-	fmov	z9.d, #0.25000000
-	mov	z11.d, z0.d
-	add	x9, x9, #24             // =24
-	fmul	z10.d, p0/m, z10.d, z4.d
-	frinta	z3.d, p0/m, z3.d
-	ld1d	{z2.d}, p0/z, [x9, z2.d, lsl #3]
-	fnmsb	z11.d, p0/m, z4.d, z10.d
-	mov	z4.d, z3.d
-	fmul	z3.d, p0/m, z3.d, z9.d
-	fcmgt	p1.d, p0/z, z5.d, z1.d
-	mov	z5.d, z12.d
-	frinta	z14.d, p0/m, z6.d
-	fsub	z6.d, p0/m, z6.d, z3.d
-	fmul	z5.d, p0/m, z5.d, z0.d
-	mov	z3.d, z6.d
-	fnmsb	z12.d, p0/m, z0.d, z5.d
-	fadd	z3.d, p0/m, z3.d, z7.d
-	fmad	z2.d, p0/m, z0.d, z12.d
-	fsub	z6.d, p0/m, z6.d, z3.d
-	mov	z12.d, z3.d
-	fmul	z14.d, p0/m, z14.d, z8.d
-	fadd	z12.d, p0/m, z12.d, z10.d
-	fadd	z6.d, p0/m, z6.d, z7.d
-	fsub	z4.d, p0/m, z4.d, z14.d
-	mov	z7.d, z12.d
-	fadd	z6.d, p0/m, z6.d, z11.d
-	mov	z11.d, z12.d
-	frinta	z14.d, p0/m, z12.d
-	fmul	z11.d, p0/m, z11.d, z8.d
-	fmul	z14.d, p0/m, z14.d, z8.d
-	mov	z8.d, z12.d
-	fsub	z7.d, p0/m, z7.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z7.d
-	frinta	z11.d, p0/m, z11.d
-	fsub	z10.d, p0/m, z10.d, z7.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	mov	z8.d, z11.d
-	fmul	z11.d, p0/m, z11.d, z9.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	fsub	z8.d, p0/m, z8.d, z14.d
-	fsub	z12.d, p0/m, z12.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z6.d
-	fcvtzs	z6.s, p0/m, z8.d
-	mov	z8.d, z12.d
-	fcvtzs	z4.s, p0/m, z4.d
-	fadd	z8.d, p0/m, z8.d, z3.d
-	add	z4.s, p0/m, z4.s, z6.s
-	mov	z6.d, z8.d
-	fsub	z12.d, p0/m, z12.d, z8.d
-	fadd	z6.d, p0/m, z6.d, z5.d
-	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z3.d, z6.d
-	mov	z10.d, z6.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	fsub	z10.d, p0/m, z10.d, z3.d
-	fsub	z5.d, p0/m, z5.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z10.d
-	fadd	z12.d, p0/m, z12.d, z2.d
-	fadd	z8.d, p0/m, z8.d, z5.d
-	adrp	x8, .LCPI13_2
-	mov	z11.d, z6.d
-	fadd	z8.d, p0/m, z8.d, z12.d
-	mov	z7.d, d13
-	ldr	d13, [x8, :lo12:.LCPI13_2]
-	fadd	z11.d, p0/m, z11.d, z8.d
-	mov	z2.d, z11.d
-	fsub	z6.d, p0/m, z6.d, z11.d
-	mov	z3.d, z11.d
-	fmul	z2.d, p0/m, z2.d, z7.d
-	fadd	z6.d, p0/m, z6.d, z8.d
-	fnmsb	z3.d, p0/m, z7.d, z2.d
-	mov	z9.d, d13
-	fmad	z6.d, p0/m, z7.d, z3.d
-	fmad	z11.d, p0/m, z9.d, z6.d
-	mov	z3.d, #0                // =0x0
-	mov	z2.d, p1/m, z0.d
-	sel	z3.d, p1, z3.d, z11.d
-	fadd	z2.d, p0/m, z2.d, z3.d
-.LBB13_3:
-	adrp	x8, .LCPI13_11
-	ldr	d3, [x8, :lo12:.LCPI13_11]
-	adrp	x8, .LCPI13_12
-	ldr	d5, [x8, :lo12:.LCPI13_12]
+	ldr	d1, [x8, :lo12:.LCPI13_8]
 	adrp	x8, .LCPI13_13
-	ldr	d6, [x8, :lo12:.LCPI13_13]
+	ldr	d2, [x8, :lo12:.LCPI13_13]
+	mov	z3.d, z0.d
+	mov	z1.d, d1
 	adrp	x8, .LCPI13_14
-	ldr	d7, [x8, :lo12:.LCPI13_14]
+	fmul	z3.d, p0/m, z3.d, z1.d
+	ldr	d4, [x8, :lo12:.LCPI13_14]
+	frinta	z1.d, p0/m, z3.d
+	mov	z2.d, d2
+	mov	z5.d, z1.d
+	fmad	z5.d, p0/m, z2.d, z0.d
+	frinta	z2.d, p0/m, z1.d
+	fcvtzs	z3.s, p0/m, z2.d
+	mov	z2.d, d4
+	fmad	z1.d, p0/m, z2.d, z5.d
+.LBB13_2:
 	adrp	x8, .LCPI13_15
-	ldr	d8, [x8, :lo12:.LCPI13_15]
+	ldr	d2, [x8, :lo12:.LCPI13_15]
 	adrp	x8, .LCPI13_16
-	ldr	d9, [x8, :lo12:.LCPI13_16]
+	ldr	d4, [x8, :lo12:.LCPI13_16]
 	adrp	x8, .LCPI13_17
-	ldr	d10, [x8, :lo12:.LCPI13_17]
+	ldr	d5, [x8, :lo12:.LCPI13_17]
 	adrp	x8, .LCPI13_18
-	ldr	d11, [x8, :lo12:.LCPI13_18]
+	ldr	d6, [x8, :lo12:.LCPI13_18]
 	adrp	x8, .LCPI13_19
-	ldr	d12, [x8, :lo12:.LCPI13_19]
+	ldr	d7, [x8, :lo12:.LCPI13_19]
 	adrp	x8, .LCPI13_20
-	ldr	d13, [x8, :lo12:.LCPI13_20]
+	ldr	d8, [x8, :lo12:.LCPI13_20]
 	adrp	x8, .LCPI13_21
-	ldr	d14, [x8, :lo12:.LCPI13_21]
-	mov	z15.s, #1               // =0x1
-	and	z4.s, p0/m, z4.s, z15.s
-	mov	z3.d, d3
-	cmpeq	p1.s, p0/z, z4.s, #1
+	ldr	d9, [x8, :lo12:.LCPI13_21]
+	adrp	x8, .LCPI13_22
+	ldr	d10, [x8, :lo12:.LCPI13_22]
+	adrp	x8, .LCPI13_23
+	ldr	d11, [x8, :lo12:.LCPI13_23]
+	adrp	x8, .LCPI13_24
+	ldr	d12, [x8, :lo12:.LCPI13_24]
+	ptrue	p2.b
+	mov	z13.s, #1               // =0x1
+	and	z3.s, p2/m, z3.s, z13.s
+	mov	z2.d, d2
+	adrp	x8, .LCPI13_25
+	cmpeq	p1.s, p2/z, z3.s, #1
+	mov	z4.d, d4
 	mov	z5.d, d5
 	mov	z6.d, d6
 	mov	z7.d, d7
@@ -4095,77 +4050,240 @@ xtan:                                   // @xtan
 	mov	z10.d, d10
 	mov	z11.d, d11
 	mov	z12.d, d12
-	mov	z13.d, d13
-	mov	z14.d, d14
-	movprfx	z4.d, p1/z, z3.d
-	and	z4.d, p1/m, z4.d, z3.d
-	eor	z4.s, p0/m, z4.s, z2.s
-	fmul	z2.d, p0/m, z2.d, z2.d
-	adrp	x8, .LCPI13_22
-	fmad	z6.d, p0/m, z2.d, z5.d
-	ldr	d15, [x8, :lo12:.LCPI13_22]
-	fmad	z6.d, p0/m, z2.d, z7.d
-	fmad	z6.d, p0/m, z2.d, z8.d
-	fmad	z6.d, p0/m, z2.d, z9.d
-	adrp	x8, .LCPI13_23
-	fmad	z6.d, p0/m, z2.d, z10.d
-	mov	z5.d, d15
-	ldr	d15, [x8, :lo12:.LCPI13_23]
-	adrp	x8, .LCPI13_24
-	fmad	z6.d, p0/m, z2.d, z11.d
-	ldr	d8, [x8, :lo12:.LCPI13_24]
-	adrp	x8, .LCPI13_25
-	fmad	z6.d, p0/m, z2.d, z12.d
-	ldr	d9, [x8, :lo12:.LCPI13_25]
+	ldr	d13, [x8, :lo12:.LCPI13_25]
+	movprfx	z3.d, p1/z, z2.d
+	and	z3.d, p1/m, z3.d, z2.d
+	eor	z3.s, p2/m, z3.s, z1.s
+	fmul	z1.d, p0/m, z1.d, z1.d
+	fmad	z5.d, p0/m, z1.d, z4.d
 	adrp	x8, .LCPI13_26
-	fmad	z6.d, p0/m, z2.d, z13.d
-	ldr	d10, [x8, :lo12:.LCPI13_26]
+	fmad	z5.d, p0/m, z1.d, z6.d
+	mov	z4.d, d13
+	ldr	d13, [x8, :lo12:.LCPI13_26]
 	adrp	x8, .LCPI13_27
-	fmad	z6.d, p0/m, z2.d, z14.d
-	mov	z7.d, d15
-	ldr	d11, [x8, :lo12:.LCPI13_27]
-	fmad	z6.d, p0/m, z2.d, z5.d
+	fmad	z5.d, p0/m, z1.d, z7.d
+	ldr	d7, [x8, :lo12:.LCPI13_27]
+	fmad	z5.d, p0/m, z1.d, z8.d
 	adrp	x8, .LCPI13_28
-	mov	z8.d, d8
-	fmad	z6.d, p0/m, z2.d, z7.d
-	ldr	d7, [x8, :lo12:.LCPI13_28]
+	fmad	z5.d, p0/m, z1.d, z9.d
+	ldr	d8, [x8, :lo12:.LCPI13_28]
 	adrp	x8, .LCPI13_29
-	fmad	z6.d, p0/m, z2.d, z8.d
-	ldr	d8, [x8, :lo12:.LCPI13_29]
-	mov	z9.d, d9
-	mov	z10.d, d10
-	fmad	z6.d, p0/m, z2.d, z9.d
-	mov	z5.d, d11
-	fmad	z6.d, p0/m, z2.d, z10.d
+	fmad	z5.d, p0/m, z1.d, z10.d
+	ldr	d9, [x8, :lo12:.LCPI13_29]
+	fmad	z5.d, p0/m, z1.d, z11.d
+	fmad	z5.d, p0/m, z1.d, z12.d
+	mov	z6.d, d13
 	adrp	x8, .LCPI13_30
+	fmad	z5.d, p0/m, z1.d, z4.d
 	mov	z7.d, d7
-	fmad	z6.d, p0/m, z2.d, z5.d
-	mov	z5.d, d8
-	ldr	d8, [x8, :lo12:.LCPI13_30]
-	fmul	z6.d, p0/m, z6.d, z4.d
-	fmad	z2.d, p0/m, z6.d, z4.d
-	cmpeq	p2.d, p0/z, z0.d, z3.d
-	mov	z4.d, d8
-	fcmgt	p3.d, p0/z, z1.d, z4.d
-	fmov	z0.d, #1.00000000
-	orr	p2.b, p0/z, p2.b, p3.b
-	fcmeq	p3.d, p0/z, z1.d, z7.d
-	mov	z1.d, z2.d
-	fdivr	z1.d, p0/m, z1.d, z0.d
-	ldr	z8, [sp, #7, mul vl]
-	ldr	z9, [sp, #6, mul vl]
-	ldr	z10, [sp, #5, mul vl]
-	ldr	z11, [sp, #4, mul vl]
-	ldr	z12, [sp, #3, mul vl]
-	ldr	z13, [sp, #2, mul vl]
-	ldr	z14, [sp, #1, mul vl]
-	ldr	z15, [sp]
-	sel	z0.d, p1, z1.d, z2.d
-	mov	z0.d, p3/m, z5.d
-	bic	p0.b, p0/z, p2.b, p3.b
-	mov	z0.d, p0/m, z3.d
-	addvl	sp, sp, #8
+	mov	z8.d, d8
+	mov	z4.d, d9
+	ldr	d9, [x8, :lo12:.LCPI13_30]
+	fmad	z5.d, p0/m, z1.d, z6.d
+	adrp	x8, .LCPI13_31
+	fmad	z5.d, p0/m, z1.d, z7.d
+	ldr	d7, [x8, :lo12:.LCPI13_31]
+	fmad	z5.d, p0/m, z1.d, z8.d
+	mov	z6.d, d9
+	fmad	z5.d, p0/m, z1.d, z4.d
+	fmad	z5.d, p0/m, z1.d, z6.d
+	mov	z4.d, d7
+	fmad	z5.d, p0/m, z1.d, z4.d
+	fmul	z5.d, p0/m, z5.d, z3.d
+	fmad	z1.d, p0/m, z5.d, z3.d
+	fmov	z3.d, #1.00000000
+	mov	z4.d, z1.d
+	ldr	z8, [sp, #6, mul vl]
+	ldr	z9, [sp, #5, mul vl]
+	ldr	z10, [sp, #4, mul vl]
+	ldr	z11, [sp, #3, mul vl]
+	ldr	z12, [sp, #2, mul vl]
+	ldr	z13, [sp, #1, mul vl]
+	ldr	z14, [sp]
+	fdivr	z4.d, p0/m, z4.d, z3.d
+	mov	z1.d, p1/m, z4.d
+	cmpeq	p0.d, p0/z, z0.d, z2.d
+	sel	z0.d, p0, z0.d, z1.d
+	addvl	sp, sp, #7
 	ret
+.LBB13_3:
+	adrp	x9, .LCPI13_0
+	ldr	d2, [x9, :lo12:.LCPI13_0]
+	mov	z2.d, d2
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB13_5
+// BB#4:
+	adrp	x8, .LCPI13_6
+	ldr	d1, [x8, :lo12:.LCPI13_6]
+	adrp	x8, .LCPI13_7
+	ldr	d2, [x8, :lo12:.LCPI13_7]
+	adrp	x8, .LCPI13_8
+	ldr	d3, [x8, :lo12:.LCPI13_8]
+	mov	z1.d, d1
+	adrp	x8, .LCPI13_9
+	mov	z6.d, z0.d
+	ldr	d4, [x8, :lo12:.LCPI13_9]
+	fmul	z6.d, p0/m, z6.d, z1.d
+	mov	z2.d, d2
+	adrp	x8, .LCPI13_10
+	mov	z3.d, d3
+	mov	z7.d, z0.d
+	frintz	z1.d, p0/m, z6.d
+	ldr	d5, [x8, :lo12:.LCPI13_10]
+	fmul	z7.d, p0/m, z7.d, z3.d
+	fmul	z1.d, p0/m, z1.d, z2.d
+	fsub	z7.d, p0/m, z7.d, z1.d
+	mov	z4.d, d4
+	mov	z2.d, z1.d
+	frinta	z6.d, p0/m, z7.d
+	adrp	x8, .LCPI13_11
+	fmad	z2.d, p0/m, z4.d, z0.d
+	mov	z3.d, z6.d
+	mov	z5.d, d5
+	ldr	d8, [x8, :lo12:.LCPI13_11]
+	fmad	z3.d, p0/m, z4.d, z2.d
+	mov	z4.d, z1.d
+	adrp	x8, .LCPI13_12
+	fmad	z4.d, p0/m, z5.d, z3.d
+	mov	z3.d, z6.d
+	fmad	z3.d, p0/m, z5.d, z4.d
+	ldr	d4, [x8, :lo12:.LCPI13_12]
+	mov	z2.d, d8
+	mov	z5.d, z1.d
+	fmad	z5.d, p0/m, z2.d, z3.d
+	frinta	z3.d, p0/m, z6.d
+	fadd	z1.d, p0/m, z1.d, z6.d
+	fmad	z6.d, p0/m, z2.d, z5.d
+	mov	z2.d, d4
+	fcvtzs	z3.s, p0/m, z3.d
+	fmad	z1.d, p0/m, z2.d, z6.d
+	b	.LBB13_2
+.LBB13_5:
+	mov	z3.d, z0.d
+	orr	w8, wzr, #0x7ff
+	lsr	z3.d, p0/m, z3.d, #32
+	orr	w9, wzr, #0x3ff
+	mov	z8.s, w8
+	lsr	z3.s, p0/m, z3.s, #20
+	mov	z11.s, w9
+	and	z3.s, p0/m, z3.s, z8.s
+	mov	z6.s, #55               // =0x37
+	sub	z3.s, p0/m, z3.s, z11.s
+	sub	z3.s, p0/m, z3.s, z6.s
+	mov	z6.d, z3.d
+	asr	z6.s, p0/m, z6.s, #31
+	bic	z3.s, p0/m, z3.s, z6.s
+	adrp	x8, rempitabdp
+	add	z3.s, p0/m, z3.s, z3.s
+	add	x8, x8, :lo12:rempitabdp
+	add	z3.s, p0/m, z3.s, z3.s
+	ld1d	{z6.d}, p0/z, [x8, z3.d, lsl #3]
+	adrp	x9, .LCPI13_1
+	ldr	d12, [x9, :lo12:.LCPI13_1]
+	add	x9, x8, #8              // =8
+	mov	z4.d, z0.d
+	ld1d	{z8.d}, p0/z, [x9, z3.d, lsl #3]
+	mov	z5.d, z0.d
+	add	x9, x8, #16             // =16
+	fmul	z4.d, p0/m, z4.d, z6.d
+	fmov	z2.d, #4.00000000
+	ld1d	{z11.d}, p0/z, [x9, z3.d, lsl #3]
+	fnmsb	z5.d, p0/m, z6.d, z4.d
+	mov	z6.d, z4.d
+	mov	z9.d, z0.d
+	fmul	z6.d, p0/m, z6.d, z2.d
+	fmov	z7.d, #0.25000000
+	mov	z10.d, z0.d
+	add	x8, x8, #24             // =24
+	fmul	z9.d, p0/m, z9.d, z8.d
+	frinta	z6.d, p0/m, z6.d
+	ld1d	{z3.d}, p0/z, [x8, z3.d, lsl #3]
+	fnmsb	z10.d, p0/m, z8.d, z9.d
+	mov	z8.d, z6.d
+	fmul	z6.d, p0/m, z6.d, z7.d
+	mov	z13.d, z11.d
+	frinta	z14.d, p0/m, z4.d
+	fsub	z4.d, p0/m, z4.d, z6.d
+	fmul	z13.d, p0/m, z13.d, z0.d
+	mov	z6.d, z4.d
+	fnmsb	z11.d, p0/m, z0.d, z13.d
+	fadd	z6.d, p0/m, z6.d, z5.d
+	fmad	z3.d, p0/m, z0.d, z11.d
+	mov	z11.d, z6.d
+	fsub	z4.d, p0/m, z4.d, z6.d
+	fadd	z11.d, p0/m, z11.d, z9.d
+	fadd	z4.d, p0/m, z4.d, z5.d
+	mov	z5.d, z11.d
+	fadd	z4.d, p0/m, z4.d, z10.d
+	mov	z10.d, z11.d
+	fsub	z5.d, p0/m, z5.d, z6.d
+	fsub	z10.d, p0/m, z10.d, z5.d
+	fsub	z9.d, p0/m, z9.d, z5.d
+	mov	z5.d, z11.d
+	fmul	z5.d, p0/m, z5.d, z2.d
+	frinta	z5.d, p0/m, z5.d
+	fsub	z6.d, p0/m, z6.d, z10.d
+	mov	z10.d, z5.d
+	fmul	z5.d, p0/m, z5.d, z7.d
+	fadd	z6.d, p0/m, z6.d, z9.d
+	frinta	z9.d, p0/m, z11.d
+	fsub	z11.d, p0/m, z11.d, z5.d
+	fadd	z6.d, p0/m, z6.d, z4.d
+	mov	z4.d, z11.d
+	fadd	z4.d, p0/m, z4.d, z6.d
+	mov	z5.d, z4.d
+	fsub	z11.d, p0/m, z11.d, z4.d
+	fadd	z5.d, p0/m, z5.d, z13.d
+	adrp	x9, .LCPI13_2
+	fadd	z11.d, p0/m, z11.d, z6.d
+	mov	z6.d, z5.d
+	mov	z7.d, d12
+	ldr	d12, [x9, :lo12:.LCPI13_2]
+	fadd	z11.d, p0/m, z11.d, z3.d
+	mov	z3.d, z5.d
+	fsub	z6.d, p0/m, z6.d, z4.d
+	fsub	z3.d, p0/m, z3.d, z6.d
+	fsub	z13.d, p0/m, z13.d, z6.d
+	fsub	z4.d, p0/m, z4.d, z3.d
+	fadd	z4.d, p0/m, z4.d, z13.d
+	adrp	x8, .LCPI13_3
+	mov	z3.d, d12
+	mov	z12.d, z5.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	ldr	d6, [x8, :lo12:.LCPI13_3]
+	fadd	z12.d, p0/m, z12.d, z4.d
+	fsub	z5.d, p0/m, z5.d, z12.d
+	mov	z11.d, z12.d
+	fadd	z5.d, p0/m, z5.d, z4.d
+	mov	z4.d, z12.d
+	fmul	z11.d, p0/m, z11.d, z7.d
+	fnmsb	z4.d, p0/m, z7.d, z11.d
+	adrp	x8, .LCPI13_4
+	fmad	z5.d, p0/m, z7.d, z4.d
+	mov	z4.d, d6
+	ldr	d6, [x8, :lo12:.LCPI13_4]
+	adrp	x8, .LCPI13_5
+	fmad	z12.d, p0/m, z3.d, z5.d
+	fmul	z14.d, p0/m, z14.d, z2.d
+	mov	z5.d, d6
+	ldr	d6, [x8, :lo12:.LCPI13_5]
+	fmul	z9.d, p0/m, z9.d, z2.d
+	mov	z3.d, #0                // =0x0
+	fcmgt	p1.d, p0/z, z4.d, z1.d
+	fsub	z8.d, p0/m, z8.d, z14.d
+	fsub	z10.d, p0/m, z10.d, z9.d
+	sel	z4.d, p1, z0.d, z11.d
+	sel	z7.d, p1, z3.d, z12.d
+	fcmeq	p1.d, p0/z, z1.d, z5.d
+	fcvtzs	z3.s, p0/m, z8.d
+	fcvtzs	z1.s, p0/m, z10.d
+	add	z3.s, p0/m, z3.s, z1.s
+	fadd	z4.d, p0/m, z4.d, z7.d
+	mov	z1.d, d6
+	sel	z1.d, p1, z1.d, z4.d
+	b	.LBB13_2
 .Lfunc_end13:
 	.size	xtan, .Lfunc_end13-xtan
 	.cfi_endproc
@@ -4181,61 +4299,61 @@ xtan:                                   // @xtan
 .LCPI14_3:
 	.xword	4604480259023595110     // double 0.69999999999999996
 .LCPI14_4:
-	.xword	4495822989627607171     // double 3.7945495388959729E-8
-.LCPI14_5:
-	.xword	4715268809856909312     // double 16777216
-.LCPI14_6:
-	.xword	4603909380684499075     // double 0.63661977236758138
-.LCPI14_7:
-	.xword	-4862005101494964138    // double -3.9357353350364972E-17
-.LCPI14_8:
-	.xword	-4613618980001677312    // double -1.5707963109016418
-.LCPI14_9:
-	.xword	-4732983366498910208    // double -1.5893254712295857E-8
-.LCPI14_10:
-	.xword	-4858919840011780096    // double -6.1232339320535943E-17
-.LCPI14_11:
-	.xword	-4978550304178490294    // double -6.3683171635109499E-25
-.LCPI14_12:
-	.xword	-4613618979930100456    // double -1.5707963267948966
-.LCPI14_13:
-	.xword	-4858919839960114169    // double -6.123233995736766E-17
-.LCPI14_14:
-	.xword	-9223372036854775808    // double -0
-.LCPI14_15:
-	.xword	-4685091139436140041    // double -2.595197915859247E-5
-.LCPI14_16:
-	.xword	4532104388999833658     // double 1.0141971851108337E-5
-.LCPI14_17:
-	.xword	4542848669560755340     // double 5.2338808191589986E-5
-.LCPI14_18:
-	.xword	-4683747826197984572    // double -3.0503301443394649E-5
-.LCPI14_19:
-	.xword	4544902034955620668     // double 7.1470750408424274E-5
-.LCPI14_20:
-	.xword	4545602767838147233     // double 8.0967451828015919E-5
-.LCPI14_21:
-	.xword	4553152953310086792     // double 2.4488493187933185E-4
-.LCPI14_22:
-	.xword	4558567225388505559     // double 5.8850516874358715E-4
-.LCPI14_23:
-	.xword	4564358027526737477     // double 0.0014561278892281243
-.LCPI14_24:
-	.xword	4570429212234560085     // double 0.0035920874383690662
-.LCPI14_25:
-	.xword	4576262931458570317     // double 0.0088632394436240161
-.LCPI14_26:
-	.xword	4581960672243165804     // double 0.021869488285384639
-.LCPI14_27:
-	.xword	4587938466107978171     // double 0.053968253978129842
-.LCPI14_28:
-	.xword	4593971859893056481     // double 0.13333333333312594
-.LCPI14_29:
-	.xword	4599676419421066611     // double 0.33333333333333498
-.LCPI14_30:
 	.xword	9218868437227405312     // double +Inf
+.LCPI14_5:
+	.xword	-1                      // double NaN
+.LCPI14_6:
+	.xword	4495822989627607171     // double 3.7945495388959729E-8
+.LCPI14_7:
+	.xword	4715268809856909312     // double 16777216
+.LCPI14_8:
+	.xword	4603909380684499075     // double 0.63661977236758138
+.LCPI14_9:
+	.xword	-4862005101494964138    // double -3.9357353350364972E-17
+.LCPI14_10:
+	.xword	-4613618980001677312    // double -1.5707963109016418
+.LCPI14_11:
+	.xword	-4732983366498910208    // double -1.5893254712295857E-8
+.LCPI14_12:
+	.xword	-4858919840011780096    // double -6.1232339320535943E-17
+.LCPI14_13:
+	.xword	-4978550304178490294    // double -6.3683171635109499E-25
+.LCPI14_14:
+	.xword	-4613618979930100456    // double -1.5707963267948966
+.LCPI14_15:
+	.xword	-4858919839960114169    // double -6.123233995736766E-17
+.LCPI14_16:
+	.xword	-9223372036854775808    // double -0
+.LCPI14_17:
+	.xword	-4685091139436140041    // double -2.595197915859247E-5
+.LCPI14_18:
+	.xword	4532104388999833658     // double 1.0141971851108337E-5
+.LCPI14_19:
+	.xword	4542848669560755340     // double 5.2338808191589986E-5
+.LCPI14_20:
+	.xword	-4683747826197984572    // double -3.0503301443394649E-5
+.LCPI14_21:
+	.xword	4544902034955620668     // double 7.1470750408424274E-5
+.LCPI14_22:
+	.xword	4545602767838147233     // double 8.0967451828015919E-5
+.LCPI14_23:
+	.xword	4553152953310086792     // double 2.4488493187933185E-4
+.LCPI14_24:
+	.xword	4558567225388505559     // double 5.8850516874358715E-4
+.LCPI14_25:
+	.xword	4564358027526737477     // double 0.0014561278892281243
+.LCPI14_26:
+	.xword	4570429212234560085     // double 0.0035920874383690662
+.LCPI14_27:
+	.xword	4576262931458570317     // double 0.0088632394436240161
+.LCPI14_28:
+	.xword	4581960672243165804     // double 0.021869488285384639
+.LCPI14_29:
+	.xword	4587938466107978171     // double 0.053968253978129842
+.LCPI14_30:
+	.xword	4593971859893056481     // double 0.13333333333312594
 .LCPI14_31:
-	.xword	9094988921128908188     // double 1.0000000000000001E+300
+	.xword	4599676419421066611     // double 0.33333333333333498
 	.text
 	.globl	xtan_u1
 	.p2align	2
@@ -4252,23 +4370,23 @@ xtan_u1:                                // @xtan_u1
 	str	z13, [sp, #2, mul vl]
 	str	z14, [sp, #1, mul vl]
 	str	z15, [sp]
-.Lcfi102:                               // cfa = SP + 0 + VG * 64
+.Lcfi104:                               // cfa = SP + 0 + VG * 64
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi103:                               // cfi(Z8) = SP + 0 + VG * 56
+.Lcfi105:                               // cfi(Z8) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi104:                               // cfi(Z9) = SP + 0 + VG * 48
+.Lcfi106:                               // cfi(Z9) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi105:                               // cfi(Z10) = SP + 0 + VG * 40
+.Lcfi107:                               // cfi(Z10) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi106:                               // cfi(Z11) = SP + 0 + VG * 32
+.Lcfi108:                               // cfi(Z11) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi107:                               // cfi(Z12) = SP + 0 + VG * 24
+.Lcfi109:                               // cfi(Z12) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi108:                               // cfi(Z13) = SP + 0 + VG * 16
+.Lcfi110:                               // cfi(Z13) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi109:                               // cfi(Z14) = SP + 0 + VG * 8
+.Lcfi111:                               // cfi(Z14) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi110:                               // cfi(Z15) = SP + 0 + VG * 0
+.Lcfi112:                               // cfi(Z15) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6f, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z2.d, #15.00000000
@@ -4278,384 +4396,138 @@ xtan_u1:                                // @xtan_u1
 	cntp	x9, p1, p2.d
 	cntd	x8
 	cmp	x9, x8
-	b.ne	.LBB14_2
+	b.ne	.LBB14_3
 // BB#1:
-	adrp	x8, .LCPI14_6
-	ldr	d2, [x8, :lo12:.LCPI14_6]
-	adrp	x8, .LCPI14_12
-	ldr	d3, [x8, :lo12:.LCPI14_12]
-	mov	z4.d, z0.d
-	mov	z2.d, d2
-	adrp	x8, .LCPI14_13
-	fmul	z4.d, p0/m, z4.d, z2.d
-	ldr	d6, [x8, :lo12:.LCPI14_13]
-	frinta	z5.d, p0/m, z4.d
-	mov	z3.d, d3
-	mov	z2.d, z5.d
-	fmad	z2.d, p0/m, z3.d, z0.d
-	frinta	z3.d, p0/m, z5.d
-	fcvtzs	z4.s, p0/m, z3.d
-	mov	z3.d, d6
-	fmul	z5.d, p0/m, z5.d, z3.d
-	mov	z3.d, z2.d
-	fadd	z3.d, p0/m, z3.d, z5.d
-	fsub	z2.d, p0/m, z2.d, z3.d
-	fadd	z2.d, p0/m, z2.d, z5.d
-	b	.LBB14_5
-.LBB14_2:
-	adrp	x9, .LCPI14_0
-	ldr	d2, [x9, :lo12:.LCPI14_0]
-	mov	z2.d, d2
-	fcmgt	p2.d, p0/z, z2.d, z1.d
-	cntp	x9, p1, p2.d
-	cmp	x9, x8
-	b.ne	.LBB14_4
-// BB#3:
-	adrp	x8, .LCPI14_4
-	ldr	d2, [x8, :lo12:.LCPI14_4]
-	adrp	x8, .LCPI14_5
-	ldr	d3, [x8, :lo12:.LCPI14_5]
-	adrp	x8, .LCPI14_6
-	ldr	d4, [x8, :lo12:.LCPI14_6]
-	adrp	x8, .LCPI14_7
-	ldr	d5, [x8, :lo12:.LCPI14_7]
 	adrp	x8, .LCPI14_8
-	ldr	d8, [x8, :lo12:.LCPI14_8]
-	mov	z2.d, d2
-	mov	z7.d, z0.d
-	mov	z6.d, d3
-	mov	z4.d, d4
-	fmul	z7.d, p0/m, z7.d, z2.d
-	mov	z3.d, d5
-	mov	z5.d, d8
-	fcmlt	p1.d, p0/z, z0.d, #0.0
-	fmov	z8.d, #0.50000000
-	fmov	z11.d, #-0.50000000
-	mov	z2.d, z4.d
-	frintz	z7.d, p0/m, z7.d
-	mov	z8.d, p1/m, z11.d
-	fmul	z2.d, p0/m, z2.d, z0.d
-	fmul	z7.d, p0/m, z7.d, z6.d
-	mov	z6.d, z2.d
-	fsub	z8.d, p0/m, z8.d, z7.d
-	fnmsb	z4.d, p0/m, z0.d, z2.d
-	fadd	z6.d, p0/m, z6.d, z8.d
-	fmad	z3.d, p0/m, z0.d, z4.d
-	mov	z4.d, z6.d
-	mov	z13.d, z6.d
-	fsub	z4.d, p0/m, z4.d, z2.d
-	fsub	z13.d, p0/m, z13.d, z4.d
-	fsub	z8.d, p0/m, z8.d, z4.d
-	fsub	z2.d, p0/m, z2.d, z13.d
-	fadd	z2.d, p0/m, z2.d, z8.d
-	adrp	x8, .LCPI14_9
-	fadd	z2.d, p0/m, z2.d, z3.d
-	ldr	d9, [x8, :lo12:.LCPI14_9]
-	fadd	z6.d, p0/m, z6.d, z2.d
-	adrp	x8, .LCPI14_10
-	mov	z12.d, z7.d
-	frintz	z6.d, p0/m, z6.d
-	ldr	d10, [x8, :lo12:.LCPI14_10]
-	adrp	x8, .LCPI14_11
-	mov	z3.d, z6.d
-	fmad	z12.d, p0/m, z5.d, z0.d
-	ldr	d11, [x8, :lo12:.LCPI14_11]
-	fmul	z3.d, p0/m, z3.d, z5.d
-	mov	z5.d, z12.d
-	mov	z9.d, d9
-	mov	z4.d, z7.d
-	mov	z8.d, z6.d
-	fadd	z5.d, p0/m, z5.d, z3.d
-	fmul	z4.d, p0/m, z4.d, z9.d
-	fmul	z8.d, p0/m, z8.d, z9.d
-	mov	z9.d, z5.d
-	mov	z10.d, d10
-	mov	z13.d, z7.d
-	fsub	z12.d, p0/m, z12.d, z5.d
-	fadd	z9.d, p0/m, z9.d, z4.d
-	fmul	z13.d, p0/m, z13.d, z10.d
-	frinta	z2.d, p0/m, z6.d
-	fadd	z7.d, p0/m, z7.d, z6.d
-	fmul	z6.d, p0/m, z6.d, z10.d
-	mov	z10.d, d11
-	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z3.d, z9.d
-	fmul	z7.d, p0/m, z7.d, z10.d
-	mov	z10.d, z9.d
-	fsub	z3.d, p0/m, z3.d, z5.d
-	fsub	z10.d, p0/m, z10.d, z3.d
-	fsub	z4.d, p0/m, z4.d, z3.d
-	mov	z11.d, z9.d
-	fsub	z5.d, p0/m, z5.d, z10.d
-	fadd	z11.d, p0/m, z11.d, z8.d
-	fadd	z5.d, p0/m, z5.d, z4.d
-	fadd	z5.d, p0/m, z5.d, z12.d
-	mov	z12.d, z11.d
-	mov	z3.d, z11.d
-	fadd	z12.d, p0/m, z12.d, z13.d
-	mov	z10.d, z11.d
-	fsub	z3.d, p0/m, z3.d, z9.d
-	fcvtzs	z4.s, p0/m, z2.d
-	mov	z2.d, z12.d
-	fsub	z10.d, p0/m, z10.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z3.d
-	mov	z3.d, z12.d
-	fsub	z2.d, p0/m, z2.d, z11.d
-	fsub	z9.d, p0/m, z9.d, z10.d
-	fsub	z3.d, p0/m, z3.d, z2.d
-	fsub	z13.d, p0/m, z13.d, z2.d
-	mov	z2.d, z12.d
-	fadd	z9.d, p0/m, z9.d, z8.d
-	fadd	z2.d, p0/m, z2.d, z6.d
-	fadd	z9.d, p0/m, z9.d, z5.d
-	mov	z5.d, z2.d
-	mov	z8.d, z2.d
-	fsub	z5.d, p0/m, z5.d, z12.d
-	fsub	z11.d, p0/m, z11.d, z3.d
-	mov	z3.d, z2.d
-	fsub	z8.d, p0/m, z8.d, z5.d
-	fadd	z11.d, p0/m, z11.d, z13.d
-	fadd	z3.d, p0/m, z3.d, z7.d
-	fsub	z6.d, p0/m, z6.d, z5.d
-	fsub	z12.d, p0/m, z12.d, z8.d
-	fsub	z2.d, p0/m, z2.d, z3.d
-	fadd	z11.d, p0/m, z11.d, z9.d
-	fadd	z12.d, p0/m, z12.d, z6.d
-	fadd	z12.d, p0/m, z12.d, z11.d
-	fadd	z2.d, p0/m, z2.d, z7.d
-	fadd	z2.d, p0/m, z2.d, z12.d
-	b	.LBB14_5
-.LBB14_4:
-	mov	z2.d, z0.d
-	orr	w9, wzr, #0x7ff
-	lsr	z2.d, p0/m, z2.d, #32
-	orr	w8, wzr, #0x3ff
-	mov	z4.s, w9
-	lsr	z2.s, p0/m, z2.s, #20
-	mov	z12.s, w8
-	and	z2.s, p0/m, z2.s, z4.s
-	mov	z3.s, #55               // =0x37
-	sub	z2.s, p0/m, z2.s, z12.s
-	sub	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, .LCPI14_3
-	mov	z3.d, z2.d
-	ldr	d5, [x9, :lo12:.LCPI14_3]
-	asr	z3.s, p0/m, z3.s, #31
-	bic	z2.s, p0/m, z2.s, z3.s
-	adrp	x9, rempitabdp
-	add	z2.s, p0/m, z2.s, z2.s
-	add	x9, x9, :lo12:rempitabdp
-	add	z2.s, p0/m, z2.s, z2.s
-	mov	z5.d, d5
-	ld1d	{z3.d}, p0/z, [x9, z2.d, lsl #3]
-	adrp	x8, .LCPI14_1
-	ldr	d13, [x8, :lo12:.LCPI14_1]
-	add	x8, x9, #8              // =8
-	mov	z6.d, z0.d
-	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
-	mov	z7.d, z0.d
-	add	x8, x9, #16             // =16
-	fmul	z6.d, p0/m, z6.d, z3.d
-	fmov	z8.d, #4.00000000
-	ld1d	{z12.d}, p0/z, [x8, z2.d, lsl #3]
-	fnmsb	z7.d, p0/m, z3.d, z6.d
-	mov	z3.d, z6.d
-	mov	z10.d, z0.d
-	fmul	z3.d, p0/m, z3.d, z8.d
-	fmov	z9.d, #0.25000000
-	mov	z11.d, z0.d
-	add	x9, x9, #24             // =24
-	fmul	z10.d, p0/m, z10.d, z4.d
-	frinta	z3.d, p0/m, z3.d
-	ld1d	{z2.d}, p0/z, [x9, z2.d, lsl #3]
-	fnmsb	z11.d, p0/m, z4.d, z10.d
-	mov	z4.d, z3.d
-	fmul	z3.d, p0/m, z3.d, z9.d
-	fcmgt	p1.d, p0/z, z5.d, z1.d
-	mov	z5.d, z12.d
-	frinta	z14.d, p0/m, z6.d
-	fsub	z6.d, p0/m, z6.d, z3.d
-	fmul	z5.d, p0/m, z5.d, z0.d
-	mov	z3.d, z6.d
-	fnmsb	z12.d, p0/m, z0.d, z5.d
-	fadd	z3.d, p0/m, z3.d, z7.d
-	fmad	z2.d, p0/m, z0.d, z12.d
-	fsub	z6.d, p0/m, z6.d, z3.d
-	mov	z12.d, z3.d
-	fmul	z14.d, p0/m, z14.d, z8.d
-	fadd	z12.d, p0/m, z12.d, z10.d
-	fadd	z6.d, p0/m, z6.d, z7.d
-	fsub	z4.d, p0/m, z4.d, z14.d
-	mov	z7.d, z12.d
-	fadd	z6.d, p0/m, z6.d, z11.d
-	mov	z11.d, z12.d
-	frinta	z14.d, p0/m, z12.d
-	fmul	z11.d, p0/m, z11.d, z8.d
-	fmul	z14.d, p0/m, z14.d, z8.d
-	mov	z8.d, z12.d
-	fsub	z7.d, p0/m, z7.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z7.d
-	frinta	z11.d, p0/m, z11.d
-	fsub	z10.d, p0/m, z10.d, z7.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	mov	z8.d, z11.d
-	fmul	z11.d, p0/m, z11.d, z9.d
-	fadd	z3.d, p0/m, z3.d, z10.d
-	fsub	z8.d, p0/m, z8.d, z14.d
-	fsub	z12.d, p0/m, z12.d, z11.d
-	fadd	z3.d, p0/m, z3.d, z6.d
-	fcvtzs	z6.s, p0/m, z8.d
-	mov	z8.d, z12.d
-	fcvtzs	z4.s, p0/m, z4.d
-	fadd	z8.d, p0/m, z8.d, z3.d
-	add	z4.s, p0/m, z4.s, z6.s
-	mov	z6.d, z8.d
-	fsub	z12.d, p0/m, z12.d, z8.d
-	fadd	z6.d, p0/m, z6.d, z5.d
-	fadd	z12.d, p0/m, z12.d, z3.d
-	mov	z3.d, z6.d
-	mov	z10.d, z6.d
-	fsub	z3.d, p0/m, z3.d, z8.d
-	fsub	z10.d, p0/m, z10.d, z3.d
-	fsub	z5.d, p0/m, z5.d, z3.d
-	fsub	z8.d, p0/m, z8.d, z10.d
-	fadd	z12.d, p0/m, z12.d, z2.d
-	fadd	z8.d, p0/m, z8.d, z5.d
-	adrp	x8, .LCPI14_2
-	mov	z2.d, z6.d
-	fadd	z8.d, p0/m, z8.d, z12.d
-	mov	z7.d, d13
-	ldr	d13, [x8, :lo12:.LCPI14_2]
-	fadd	z2.d, p0/m, z2.d, z8.d
-	mov	z3.d, z2.d
-	fsub	z6.d, p0/m, z6.d, z2.d
-	mov	z5.d, z2.d
-	fmul	z3.d, p0/m, z3.d, z7.d
-	fadd	z6.d, p0/m, z6.d, z8.d
-	fnmsb	z5.d, p0/m, z7.d, z3.d
-	mov	z9.d, d13
-	fmad	z6.d, p0/m, z7.d, z5.d
-	fmad	z2.d, p0/m, z9.d, z6.d
-	mov	z5.d, #0                // =0x0
-	mov	z3.d, p1/m, z0.d
-	mov	z2.d, p1/m, z5.d
-.LBB14_5:
+	ldr	d1, [x8, :lo12:.LCPI14_8]
 	adrp	x8, .LCPI14_14
-	ldr	d5, [x8, :lo12:.LCPI14_14]
+	ldr	d2, [x8, :lo12:.LCPI14_14]
+	mov	z3.d, z0.d
+	mov	z1.d, d1
 	adrp	x8, .LCPI14_15
-	ldr	d6, [x8, :lo12:.LCPI14_15]
+	fmul	z3.d, p0/m, z3.d, z1.d
+	ldr	d5, [x8, :lo12:.LCPI14_15]
+	frinta	z4.d, p0/m, z3.d
+	mov	z2.d, d2
+	mov	z1.d, z4.d
+	fmad	z1.d, p0/m, z2.d, z0.d
+	frinta	z2.d, p0/m, z4.d
+	fcvtzs	z3.s, p0/m, z2.d
+	mov	z2.d, d5
+	fmul	z4.d, p0/m, z4.d, z2.d
+	mov	z2.d, z1.d
+	fadd	z2.d, p0/m, z2.d, z4.d
+	fsub	z1.d, p0/m, z1.d, z2.d
+	fadd	z1.d, p0/m, z1.d, z4.d
+.LBB14_2:
 	adrp	x8, .LCPI14_16
-	ldr	d8, [x8, :lo12:.LCPI14_16]
+	ldr	d4, [x8, :lo12:.LCPI14_16]
 	adrp	x8, .LCPI14_17
-	ldr	d9, [x8, :lo12:.LCPI14_17]
+	ldr	d5, [x8, :lo12:.LCPI14_17]
 	adrp	x8, .LCPI14_18
-	ldr	d10, [x8, :lo12:.LCPI14_18]
+	ldr	d6, [x8, :lo12:.LCPI14_18]
 	adrp	x8, .LCPI14_19
-	ldr	d11, [x8, :lo12:.LCPI14_19]
+	ldr	d7, [x8, :lo12:.LCPI14_19]
 	adrp	x8, .LCPI14_20
-	mov	z5.d, d5
-	mov	z7.d, d6
-	mov	z6.d, d8
-	mov	z8.d, d9
-	ldr	d9, [x8, :lo12:.LCPI14_20]
+	ldr	d8, [x8, :lo12:.LCPI14_20]
 	adrp	x8, .LCPI14_21
-	ldr	d13, [x8, :lo12:.LCPI14_21]
+	ldr	d9, [x8, :lo12:.LCPI14_21]
 	adrp	x8, .LCPI14_22
-	ldr	d14, [x8, :lo12:.LCPI14_22]
+	ldr	d10, [x8, :lo12:.LCPI14_22]
 	adrp	x8, .LCPI14_23
-	mov	z10.d, d10
-	mov	z12.d, d11
-	mov	z11.d, d9
-	mov	z9.d, d13
-	mov	z13.d, d14
-	ldr	d14, [x8, :lo12:.LCPI14_23]
-	mov	z15.s, #1               // =0x1
-	adrp	x8, .LCPI14_31
-	and	z4.s, p0/m, z4.s, z15.s
-	ldr	d15, [x8, :lo12:.LCPI14_31]
-	mov	z14.d, d14
-	cmpeq	p1.s, p0/z, z4.s, #1
-	cmpeq	p2.d, p0/z, z0.d, z5.d
-	mov	z0.d, d15
-	fcmgt	p3.d, p0/z, z1.d, z0.d
-	movprfx	z0.d, p1/z, z5.d
-	and	z0.d, p1/m, z0.d, z5.d
-	eor	z3.s, p0/m, z3.s, z0.s
+	ldr	d11, [x8, :lo12:.LCPI14_23]
 	adrp	x8, .LCPI14_24
-	eor	z2.s, p0/m, z2.s, z0.s
-	mov	z0.d, z3.d
-	ldr	d4, [x8, :lo12:.LCPI14_24]
+	ldr	d12, [x8, :lo12:.LCPI14_24]
 	adrp	x8, .LCPI14_25
-	fmul	z0.d, p0/m, z0.d, z0.d
-	fmad	z6.d, p0/m, z0.d, z7.d
-	ldr	d7, [x8, :lo12:.LCPI14_25]
+	ldr	d13, [x8, :lo12:.LCPI14_25]
 	adrp	x8, .LCPI14_26
-	fmad	z6.d, p0/m, z0.d, z8.d
-	ldr	d8, [x8, :lo12:.LCPI14_26]
-	adrp	x8, .LCPI14_27
-	fmad	z6.d, p0/m, z0.d, z10.d
-	ldr	d10, [x8, :lo12:.LCPI14_27]
-	fmad	z6.d, p0/m, z0.d, z12.d
-	fmad	z6.d, p0/m, z0.d, z11.d
-	adrp	x8, .LCPI14_28
+	ldr	d14, [x8, :lo12:.LCPI14_26]
+	ptrue	p2.b
+	mov	z15.s, #1               // =0x1
+	and	z3.s, p2/m, z3.s, z15.s
 	mov	z4.d, d4
+	cmpeq	p1.s, p2/z, z3.s, #1
+	mov	z5.d, d5
+	mov	z6.d, d6
 	mov	z7.d, d7
 	mov	z8.d, d8
-	fmad	z6.d, p0/m, z0.d, z9.d
-	mov	z9.d, d10
-	ldr	d10, [x8, :lo12:.LCPI14_28]
-	fmad	z6.d, p0/m, z0.d, z13.d
+	mov	z9.d, d9
+	mov	z10.d, d10
+	mov	z11.d, d11
+	mov	z12.d, d12
+	mov	z13.d, d13
+	mov	z14.d, d14
+	movprfx	z3.d, p1/z, z4.d
+	and	z3.d, p1/m, z3.d, z4.d
+	eor	z2.s, p2/m, z2.s, z3.s
+	eor	z1.s, p2/m, z1.s, z3.s
+	mov	z3.d, z2.d
+	fmul	z3.d, p0/m, z3.d, z3.d
+	fmad	z6.d, p0/m, z3.d, z5.d
+	fmad	z6.d, p0/m, z3.d, z7.d
+	fmad	z6.d, p0/m, z3.d, z8.d
+	adrp	x8, .LCPI14_27
+	fmad	z6.d, p0/m, z3.d, z9.d
+	ldr	d15, [x8, :lo12:.LCPI14_27]
+	adrp	x8, .LCPI14_28
+	fmad	z6.d, p0/m, z3.d, z10.d
+	ldr	d7, [x8, :lo12:.LCPI14_28]
 	adrp	x8, .LCPI14_29
-	fmad	z6.d, p0/m, z0.d, z14.d
-	fmad	z6.d, p0/m, z0.d, z4.d
-	mov	z4.d, d10
-	ldr	d10, [x8, :lo12:.LCPI14_29]
-	fmad	z6.d, p0/m, z0.d, z7.d
-	fmad	z6.d, p0/m, z0.d, z8.d
-	fmad	z6.d, p0/m, z0.d, z9.d
-	mov	z8.d, d10
-	fmad	z6.d, p0/m, z0.d, z4.d
-	mov	z9.d, z8.d
-	fmul	z6.d, p0/m, z6.d, z0.d
-	fadd	z9.d, p0/m, z9.d, z6.d
-	fsub	z8.d, p0/m, z8.d, z9.d
-	mov	z4.d, z9.d
-	fadd	z8.d, p0/m, z8.d, z6.d
-	mov	z6.d, z9.d
-	fmul	z4.d, p0/m, z4.d, z0.d
-	fnmsb	z6.d, p0/m, z0.d, z4.d
-	fmad	z8.d, p0/m, z0.d, z6.d
-	mov	z6.d, z3.d
-	fmov	z11.d, #1.00000000
-	fnmsb	z6.d, p0/m, z6.d, z0.d
-	mov	z0.d, z3.d
-	mov	z7.d, z11.d
-	fadd	z0.d, p0/m, z0.d, z0.d
-	fmad	z0.d, p0/m, z2.d, z6.d
-	mov	z6.d, z3.d
-	fadd	z7.d, p0/m, z7.d, z4.d
-	fmul	z6.d, p0/m, z6.d, z7.d
+	fmad	z6.d, p0/m, z3.d, z11.d
+	ldr	d8, [x8, :lo12:.LCPI14_29]
 	adrp	x8, .LCPI14_30
-	fmad	z9.d, p0/m, z0.d, z8.d
-	mov	z0.d, z3.d
-	mov	z8.d, z6.d
-	ldr	d10, [x8, :lo12:.LCPI14_30]
-	fnmsb	z0.d, p0/m, z7.d, z6.d
-	fdivr	z8.d, p0/m, z8.d, z11.d
-	fmad	z2.d, p0/m, z7.d, z0.d
-	sel	z0.d, p1, z8.d, z6.d
-	fmsb	z6.d, p0/m, z8.d, z11.d
-	fsub	z11.d, p0/m, z11.d, z7.d
-	fadd	z11.d, p0/m, z11.d, z4.d
-	fadd	z11.d, p0/m, z11.d, z9.d
-	mov	z7.d, d10
-	fmad	z3.d, p0/m, z11.d, z2.d
-	orr	p2.b, p0/z, p2.b, p3.b
-	fcmeq	p3.d, p0/z, z1.d, z7.d
-	mov	z1.d, z3.d
-	fmsb	z1.d, p0/m, z8.d, z6.d
-	fmul	z8.d, p0/m, z8.d, z1.d
-	sel	z1.d, p1, z8.d, z3.d
+	fmad	z6.d, p0/m, z3.d, z12.d
+	ldr	d9, [x8, :lo12:.LCPI14_30]
+	fmad	z6.d, p0/m, z3.d, z13.d
+	adrp	x8, .LCPI14_31
+	mov	z5.d, d15
+	fmad	z6.d, p0/m, z3.d, z14.d
+	ldr	d10, [x8, :lo12:.LCPI14_31]
+	mov	z7.d, d7
+	fmad	z6.d, p0/m, z3.d, z5.d
+	mov	z8.d, d8
+	fmad	z6.d, p0/m, z3.d, z7.d
+	mov	z9.d, d9
+	fmad	z6.d, p0/m, z3.d, z8.d
+	mov	z10.d, d10
+	fmad	z6.d, p0/m, z3.d, z9.d
+	mov	z8.d, z10.d
+	fmul	z6.d, p0/m, z6.d, z3.d
+	fadd	z8.d, p0/m, z8.d, z6.d
+	fsub	z10.d, p0/m, z10.d, z8.d
+	mov	z9.d, z8.d
+	fadd	z10.d, p0/m, z10.d, z6.d
+	mov	z6.d, z8.d
+	fmul	z9.d, p0/m, z9.d, z3.d
+	fnmsb	z6.d, p0/m, z3.d, z9.d
+	fmad	z10.d, p0/m, z3.d, z6.d
+	mov	z6.d, z2.d
+	fmov	z5.d, #1.00000000
+	fnmsb	z6.d, p0/m, z6.d, z3.d
+	mov	z3.d, z2.d
+	mov	z7.d, z5.d
+	fadd	z3.d, p0/m, z3.d, z3.d
+	fmad	z3.d, p0/m, z1.d, z6.d
+	mov	z6.d, z2.d
+	fadd	z7.d, p0/m, z7.d, z9.d
+	fmad	z8.d, p0/m, z3.d, z10.d
+	mov	z3.d, z2.d
+	fmul	z6.d, p0/m, z6.d, z7.d
+	fnmsb	z3.d, p0/m, z7.d, z6.d
+	fmad	z1.d, p0/m, z7.d, z3.d
+	mov	z3.d, z5.d
+	fsub	z3.d, p0/m, z3.d, z7.d
+	fadd	z3.d, p0/m, z3.d, z9.d
+	mov	z10.d, z6.d
+	fadd	z3.d, p0/m, z3.d, z8.d
+	fdivr	z10.d, p0/m, z10.d, z5.d
+	fmad	z2.d, p0/m, z3.d, z1.d
+	sel	z7.d, p1, z10.d, z6.d
+	fmsb	z6.d, p0/m, z10.d, z5.d
+	mov	z1.d, z2.d
+	fmsb	z1.d, p0/m, z10.d, z6.d
+	fmul	z10.d, p0/m, z10.d, z1.d
+	sel	z1.d, p1, z10.d, z2.d
 	ldr	z8, [sp, #7, mul vl]
 	ldr	z9, [sp, #6, mul vl]
 	ldr	z10, [sp, #5, mul vl]
@@ -4664,11 +4536,258 @@ xtan_u1:                                // @xtan_u1
 	ldr	z13, [sp, #2, mul vl]
 	ldr	z14, [sp, #1, mul vl]
 	ldr	z15, [sp]
-	fadd	z0.d, p0/m, z0.d, z1.d
-	bic	p0.b, p0/z, p2.b, p3.b
-	mov	z0.d, p0/m, z5.d
+	fadd	z7.d, p0/m, z7.d, z1.d
+	cmpeq	p0.d, p0/z, z0.d, z4.d
+	sel	z0.d, p0, z0.d, z7.d
 	addvl	sp, sp, #8
 	ret
+.LBB14_3:
+	adrp	x9, .LCPI14_0
+	ldr	d2, [x9, :lo12:.LCPI14_0]
+	mov	z2.d, d2
+	fcmgt	p2.d, p0/z, z2.d, z1.d
+	cntp	x9, p1, p2.d
+	cmp	x9, x8
+	b.ne	.LBB14_5
+// BB#4:
+	adrp	x8, .LCPI14_6
+	ldr	d1, [x8, :lo12:.LCPI14_6]
+	adrp	x8, .LCPI14_7
+	ldr	d2, [x8, :lo12:.LCPI14_7]
+	adrp	x8, .LCPI14_8
+	ldr	d3, [x8, :lo12:.LCPI14_8]
+	adrp	x8, .LCPI14_9
+	ldr	d4, [x8, :lo12:.LCPI14_9]
+	adrp	x8, .LCPI14_10
+	ldr	d7, [x8, :lo12:.LCPI14_10]
+	mov	z1.d, d1
+	mov	z6.d, z0.d
+	mov	z5.d, d2
+	mov	z3.d, d3
+	fmul	z6.d, p0/m, z6.d, z1.d
+	mov	z2.d, d4
+	mov	z4.d, d7
+	fcmlt	p1.d, p0/z, z0.d, #0.0
+	fmov	z7.d, #0.50000000
+	fmov	z10.d, #-0.50000000
+	mov	z1.d, z3.d
+	frintz	z6.d, p0/m, z6.d
+	mov	z7.d, p1/m, z10.d
+	fmul	z1.d, p0/m, z1.d, z0.d
+	fmul	z6.d, p0/m, z6.d, z5.d
+	mov	z5.d, z1.d
+	fsub	z7.d, p0/m, z7.d, z6.d
+	fnmsb	z3.d, p0/m, z0.d, z1.d
+	fadd	z5.d, p0/m, z5.d, z7.d
+	fmad	z2.d, p0/m, z0.d, z3.d
+	mov	z3.d, z5.d
+	mov	z12.d, z5.d
+	fsub	z3.d, p0/m, z3.d, z1.d
+	fsub	z12.d, p0/m, z12.d, z3.d
+	fsub	z7.d, p0/m, z7.d, z3.d
+	fsub	z1.d, p0/m, z1.d, z12.d
+	fadd	z1.d, p0/m, z1.d, z7.d
+	adrp	x8, .LCPI14_11
+	fadd	z1.d, p0/m, z1.d, z2.d
+	ldr	d8, [x8, :lo12:.LCPI14_11]
+	fadd	z5.d, p0/m, z5.d, z1.d
+	adrp	x8, .LCPI14_12
+	mov	z11.d, z6.d
+	frintz	z5.d, p0/m, z5.d
+	ldr	d9, [x8, :lo12:.LCPI14_12]
+	adrp	x8, .LCPI14_13
+	mov	z2.d, z5.d
+	fmad	z11.d, p0/m, z4.d, z0.d
+	ldr	d10, [x8, :lo12:.LCPI14_13]
+	fmul	z2.d, p0/m, z2.d, z4.d
+	mov	z4.d, z11.d
+	mov	z8.d, d8
+	mov	z3.d, z6.d
+	mov	z7.d, z5.d
+	fadd	z4.d, p0/m, z4.d, z2.d
+	fmul	z3.d, p0/m, z3.d, z8.d
+	fmul	z7.d, p0/m, z7.d, z8.d
+	mov	z8.d, z4.d
+	mov	z9.d, d9
+	mov	z12.d, z6.d
+	fsub	z11.d, p0/m, z11.d, z4.d
+	fadd	z8.d, p0/m, z8.d, z3.d
+	fmul	z12.d, p0/m, z12.d, z9.d
+	frinta	z1.d, p0/m, z5.d
+	fadd	z6.d, p0/m, z6.d, z5.d
+	fmul	z5.d, p0/m, z5.d, z9.d
+	mov	z9.d, d10
+	fadd	z11.d, p0/m, z11.d, z2.d
+	mov	z2.d, z8.d
+	fmul	z6.d, p0/m, z6.d, z9.d
+	mov	z9.d, z8.d
+	fsub	z2.d, p0/m, z2.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z2.d
+	fsub	z3.d, p0/m, z3.d, z2.d
+	mov	z10.d, z8.d
+	fsub	z4.d, p0/m, z4.d, z9.d
+	fadd	z10.d, p0/m, z10.d, z7.d
+	fadd	z4.d, p0/m, z4.d, z3.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	mov	z11.d, z10.d
+	mov	z2.d, z10.d
+	fadd	z11.d, p0/m, z11.d, z12.d
+	mov	z9.d, z10.d
+	fsub	z2.d, p0/m, z2.d, z8.d
+	fcvtzs	z3.s, p0/m, z1.d
+	mov	z1.d, z11.d
+	fsub	z9.d, p0/m, z9.d, z2.d
+	fsub	z7.d, p0/m, z7.d, z2.d
+	mov	z2.d, z11.d
+	fsub	z1.d, p0/m, z1.d, z10.d
+	fsub	z8.d, p0/m, z8.d, z9.d
+	fsub	z2.d, p0/m, z2.d, z1.d
+	fsub	z12.d, p0/m, z12.d, z1.d
+	mov	z1.d, z11.d
+	fadd	z8.d, p0/m, z8.d, z7.d
+	fadd	z1.d, p0/m, z1.d, z5.d
+	fadd	z8.d, p0/m, z8.d, z4.d
+	mov	z4.d, z1.d
+	mov	z7.d, z1.d
+	fsub	z4.d, p0/m, z4.d, z11.d
+	fsub	z10.d, p0/m, z10.d, z2.d
+	mov	z2.d, z1.d
+	fsub	z7.d, p0/m, z7.d, z4.d
+	fadd	z10.d, p0/m, z10.d, z12.d
+	fadd	z2.d, p0/m, z2.d, z6.d
+	fsub	z5.d, p0/m, z5.d, z4.d
+	fsub	z11.d, p0/m, z11.d, z7.d
+	fsub	z1.d, p0/m, z1.d, z2.d
+	fadd	z10.d, p0/m, z10.d, z8.d
+	fadd	z11.d, p0/m, z11.d, z5.d
+	fadd	z11.d, p0/m, z11.d, z10.d
+	fadd	z1.d, p0/m, z1.d, z6.d
+	fadd	z1.d, p0/m, z1.d, z11.d
+	b	.LBB14_2
+.LBB14_5:
+	mov	z2.d, z0.d
+	orr	w8, wzr, #0x7ff
+	adrp	x9, .LCPI14_1
+	lsr	z2.d, p0/m, z2.d, #32
+	ldr	d3, [x9, :lo12:.LCPI14_1]
+	orr	w9, wzr, #0x3ff
+	mov	z5.s, w8
+	lsr	z2.s, p0/m, z2.s, #20
+	mov	z13.s, w9
+	and	z2.s, p0/m, z2.s, z5.s
+	mov	z4.s, #55               // =0x37
+	sub	z2.s, p0/m, z2.s, z13.s
+	adrp	x8, .LCPI14_3
+	adrp	x9, .LCPI14_4
+	sub	z2.s, p0/m, z2.s, z4.s
+	mov	z6.d, d3
+	ldr	d3, [x8, :lo12:.LCPI14_3]
+	ldr	d14, [x9, :lo12:.LCPI14_4]
+	mov	z4.d, z2.d
+	asr	z4.s, p0/m, z4.s, #31
+	adrp	x8, rempitabdp
+	bic	z2.s, p0/m, z2.s, z4.s
+	add	x8, x8, :lo12:rempitabdp
+	adrp	x9, .LCPI14_2
+	add	z2.s, p0/m, z2.s, z2.s
+	mov	z3.d, d3
+	mov	z5.d, d14
+	ldr	d14, [x9, :lo12:.LCPI14_2]
+	add	x9, x8, #8              // =8
+	add	z2.s, p0/m, z2.s, z2.s
+	ld1d	{z4.d}, p0/z, [x8, z2.d, lsl #3]
+	ld1d	{z13.d}, p0/z, [x9, z2.d, lsl #3]
+	add	x9, x8, #16             // =16
+	fcmgt	p1.d, p0/z, z3.d, z1.d
+	ld1d	{z3.d}, p0/z, [x9, z2.d, lsl #3]
+	mov	z7.d, z0.d
+	add	x8, x8, #24             // =24
+	mov	z8.d, z0.d
+	fcmeq	p2.d, p0/z, z1.d, z5.d
+	ld1d	{z1.d}, p0/z, [x8, z2.d, lsl #3]
+	fmul	z7.d, p0/m, z7.d, z4.d
+	fmov	z9.d, #4.00000000
+	mov	z2.d, z3.d
+	fnmsb	z8.d, p0/m, z4.d, z7.d
+	mov	z4.d, z7.d
+	fmul	z2.d, p0/m, z2.d, z0.d
+	fmul	z4.d, p0/m, z4.d, z9.d
+	fmov	z10.d, #0.25000000
+	fnmsb	z3.d, p0/m, z0.d, z2.d
+	frinta	z4.d, p0/m, z4.d
+	fmad	z1.d, p0/m, z0.d, z3.d
+	mov	z3.d, z4.d
+	fmul	z4.d, p0/m, z4.d, z10.d
+	frinta	z5.d, p0/m, z7.d
+	fsub	z7.d, p0/m, z7.d, z4.d
+	mov	z4.d, z7.d
+	mov	z11.d, z0.d
+	fmul	z5.d, p0/m, z5.d, z9.d
+	fadd	z4.d, p0/m, z4.d, z8.d
+	mov	z12.d, z0.d
+	fmul	z11.d, p0/m, z11.d, z13.d
+	fsub	z3.d, p0/m, z3.d, z5.d
+	fsub	z7.d, p0/m, z7.d, z4.d
+	mov	z5.d, z4.d
+	fnmsb	z12.d, p0/m, z13.d, z11.d
+	fadd	z5.d, p0/m, z5.d, z11.d
+	fadd	z7.d, p0/m, z7.d, z8.d
+	mov	z8.d, z5.d
+	fadd	z7.d, p0/m, z7.d, z12.d
+	mov	z12.d, z5.d
+	frinta	z13.d, p0/m, z5.d
+	fmul	z12.d, p0/m, z12.d, z9.d
+	fmul	z13.d, p0/m, z13.d, z9.d
+	mov	z9.d, z5.d
+	fsub	z8.d, p0/m, z8.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z8.d
+	frinta	z12.d, p0/m, z12.d
+	fsub	z11.d, p0/m, z11.d, z8.d
+	fsub	z4.d, p0/m, z4.d, z9.d
+	mov	z9.d, z12.d
+	fmul	z12.d, p0/m, z12.d, z10.d
+	fadd	z4.d, p0/m, z4.d, z11.d
+	fsub	z9.d, p0/m, z9.d, z13.d
+	fsub	z5.d, p0/m, z5.d, z12.d
+	fadd	z4.d, p0/m, z4.d, z7.d
+	fcvtzs	z7.s, p0/m, z9.d
+	mov	z9.d, z5.d
+	fcvtzs	z3.s, p0/m, z3.d
+	fadd	z9.d, p0/m, z9.d, z4.d
+	add	z3.s, p0/m, z3.s, z7.s
+	mov	z7.d, z9.d
+	fsub	z5.d, p0/m, z5.d, z9.d
+	fadd	z7.d, p0/m, z7.d, z2.d
+	fadd	z5.d, p0/m, z5.d, z4.d
+	mov	z4.d, z7.d
+	mov	z11.d, z7.d
+	fsub	z4.d, p0/m, z4.d, z9.d
+	fsub	z11.d, p0/m, z11.d, z4.d
+	fsub	z2.d, p0/m, z2.d, z4.d
+	fsub	z9.d, p0/m, z9.d, z11.d
+	fadd	z5.d, p0/m, z5.d, z1.d
+	fadd	z9.d, p0/m, z9.d, z2.d
+	mov	z1.d, z7.d
+	fadd	z9.d, p0/m, z9.d, z5.d
+	fadd	z1.d, p0/m, z1.d, z9.d
+	adrp	x9, .LCPI14_5
+	mov	z2.d, z1.d
+	mov	z8.d, d14
+	ldr	d14, [x9, :lo12:.LCPI14_5]
+	fsub	z7.d, p0/m, z7.d, z1.d
+	mov	z4.d, z1.d
+	fmul	z2.d, p0/m, z2.d, z6.d
+	fadd	z7.d, p0/m, z7.d, z9.d
+	fnmsb	z4.d, p0/m, z6.d, z2.d
+	fmad	z7.d, p0/m, z6.d, z4.d
+	fmad	z1.d, p0/m, z8.d, z7.d
+	mov	z4.d, #0                // =0x0
+	mov	z10.d, d14
+	mov	z2.d, p1/m, z0.d
+	mov	z1.d, p1/m, z4.d
+	mov	z2.d, p2/m, z10.d
+	mov	z1.d, p2/m, z10.d
+	b	.LBB14_2
 .Lfunc_end14:
 	.size	xtan_u1, .Lfunc_end14-xtan_u1
 	.cfi_endproc
@@ -4741,23 +4860,23 @@ xatan2:                                 // @xatan2
 	str	z13, [sp, #2, mul vl]
 	str	z14, [sp, #1, mul vl]
 	str	z15, [sp]
-.Lcfi111:                               // cfa = SP + 0 + VG * 64
+.Lcfi113:                               // cfa = SP + 0 + VG * 64
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi112:                               // cfi(Z8) = SP + 0 + VG * 56
+.Lcfi114:                               // cfi(Z8) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi113:                               // cfi(Z9) = SP + 0 + VG * 48
+.Lcfi115:                               // cfi(Z9) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi114:                               // cfi(Z10) = SP + 0 + VG * 40
+.Lcfi116:                               // cfi(Z10) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi115:                               // cfi(Z11) = SP + 0 + VG * 32
+.Lcfi117:                               // cfi(Z11) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi116:                               // cfi(Z12) = SP + 0 + VG * 24
+.Lcfi118:                               // cfi(Z12) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi117:                               // cfi(Z13) = SP + 0 + VG * 16
+.Lcfi119:                               // cfi(Z13) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi118:                               // cfi(Z14) = SP + 0 + VG * 8
+.Lcfi120:                               // cfi(Z14) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi119:                               // cfi(Z15) = SP + 0 + VG * 0
+.Lcfi121:                               // cfi(Z15) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6f, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI15_0
 	ldr	d2, [x8, :lo12:.LCPI15_0]
@@ -4998,27 +5117,27 @@ xatan2_u1:                              // @xatan2_u1
 	str	z16, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi120:                               // cfa = SP + 0 + VG * 80
+.Lcfi122:                               // cfa = SP + 0 + VG * 80
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi121:                               // cfi(Z8) = SP + 0 + VG * 72
+.Lcfi123:                               // cfi(Z8) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi122:                               // cfi(Z9) = SP + 0 + VG * 64
+.Lcfi124:                               // cfi(Z9) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi123:                               // cfi(Z10) = SP + 0 + VG * 56
+.Lcfi125:                               // cfi(Z10) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi124:                               // cfi(Z11) = SP + 0 + VG * 48
+.Lcfi126:                               // cfi(Z11) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi125:                               // cfi(Z12) = SP + 0 + VG * 40
+.Lcfi127:                               // cfi(Z12) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi126:                               // cfi(Z13) = SP + 0 + VG * 32
+.Lcfi128:                               // cfi(Z13) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi127:                               // cfi(Z14) = SP + 0 + VG * 24
+.Lcfi129:                               // cfi(Z14) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi128:                               // cfi(Z15) = SP + 0 + VG * 16
+.Lcfi130:                               // cfi(Z15) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi129:                               // cfi(Z16) = SP + 0 + VG * 8
+.Lcfi131:                               // cfi(Z16) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi130:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi132:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI16_0
 	ldr	d2, [x8, :lo12:.LCPI16_0]
@@ -5299,13 +5418,13 @@ xasin:                                  // @xasin
 	str	z8, [sp, #2, mul vl]
 	str	z9, [sp, #1, mul vl]
 	str	z10, [sp]
-.Lcfi131:                               // cfa = SP + 0 + VG * 24
+.Lcfi133:                               // cfa = SP + 0 + VG * 24
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi132:                               // cfi(Z8) = SP + 0 + VG * 16
+.Lcfi134:                               // cfi(Z8) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi133:                               // cfi(Z9) = SP + 0 + VG * 8
+.Lcfi135:                               // cfi(Z9) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi134:                               // cfi(Z10) = SP + 0 + VG * 0
+.Lcfi136:                               // cfi(Z10) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6a, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI17_0
 	ldr	d1, [x8, :lo12:.LCPI17_0]
@@ -5441,27 +5560,27 @@ xasin_u1:                               // @xasin_u1
 	str	z15, [sp, #2, mul vl]
 	str	z16, [sp, #1, mul vl]
 	str	z17, [sp]
-.Lcfi135:                               // cfa = SP + 0 + VG * 80
+.Lcfi137:                               // cfa = SP + 0 + VG * 80
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi136:                               // cfi(Z8) = SP + 0 + VG * 72
+.Lcfi138:                               // cfi(Z8) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi137:                               // cfi(Z9) = SP + 0 + VG * 64
+.Lcfi139:                               // cfi(Z9) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi138:                               // cfi(Z10) = SP + 0 + VG * 56
+.Lcfi140:                               // cfi(Z10) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi139:                               // cfi(Z11) = SP + 0 + VG * 48
+.Lcfi141:                               // cfi(Z11) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi140:                               // cfi(Z12) = SP + 0 + VG * 40
+.Lcfi142:                               // cfi(Z12) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi141:                               // cfi(Z13) = SP + 0 + VG * 32
+.Lcfi143:                               // cfi(Z13) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi142:                               // cfi(Z14) = SP + 0 + VG * 24
+.Lcfi144:                               // cfi(Z14) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi143:                               // cfi(Z15) = SP + 0 + VG * 16
+.Lcfi145:                               // cfi(Z15) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi144:                               // cfi(Z16) = SP + 0 + VG * 8
+.Lcfi146:                               // cfi(Z16) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi145:                               // cfi(Z17) = SP + 0 + VG * 0
+.Lcfi147:                               // cfi(Z17) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x71, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z9.d, #1.00000000
@@ -5644,13 +5763,13 @@ xacos:                                  // @xacos
 	str	z8, [sp, #2, mul vl]
 	str	z9, [sp, #1, mul vl]
 	str	z10, [sp]
-.Lcfi146:                               // cfa = SP + 0 + VG * 24
+.Lcfi148:                               // cfa = SP + 0 + VG * 24
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi147:                               // cfi(Z8) = SP + 0 + VG * 16
+.Lcfi149:                               // cfi(Z8) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi148:                               // cfi(Z9) = SP + 0 + VG * 8
+.Lcfi150:                               // cfi(Z9) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi149:                               // cfi(Z10) = SP + 0 + VG * 0
+.Lcfi151:                               // cfi(Z10) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6a, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI19_0
 	ldr	d1, [x8, :lo12:.LCPI19_0]
@@ -5807,35 +5926,35 @@ xacos_u1:                               // @xacos_u1
 	str	z20, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi150:                               // cfa = SP + 0 + VG * 112
+.Lcfi152:                               // cfa = SP + 0 + VG * 112
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi151:                               // cfi(Z8) = SP + 0 + VG * 104
+.Lcfi153:                               // cfi(Z8) = SP + 0 + VG * 104
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi152:                               // cfi(Z9) = SP + 0 + VG * 96
+.Lcfi154:                               // cfi(Z9) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi153:                               // cfi(Z10) = SP + 0 + VG * 88
+.Lcfi155:                               // cfi(Z10) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi154:                               // cfi(Z11) = SP + 0 + VG * 80
+.Lcfi156:                               // cfi(Z11) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi155:                               // cfi(Z12) = SP + 0 + VG * 72
+.Lcfi157:                               // cfi(Z12) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi156:                               // cfi(Z13) = SP + 0 + VG * 64
+.Lcfi158:                               // cfi(Z13) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi157:                               // cfi(Z14) = SP + 0 + VG * 56
+.Lcfi159:                               // cfi(Z14) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi158:                               // cfi(Z15) = SP + 0 + VG * 48
+.Lcfi160:                               // cfi(Z15) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi159:                               // cfi(Z16) = SP + 0 + VG * 40
+.Lcfi161:                               // cfi(Z16) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi160:                               // cfi(Z17) = SP + 0 + VG * 32
+.Lcfi162:                               // cfi(Z17) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi161:                               // cfi(Z18) = SP + 0 + VG * 24
+.Lcfi163:                               // cfi(Z18) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi162:                               // cfi(Z19) = SP + 0 + VG * 16
+.Lcfi164:                               // cfi(Z19) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x73, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi163:                               // cfi(Z20) = SP + 0 + VG * 8
+.Lcfi165:                               // cfi(Z20) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x74, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi164:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi166:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	ptrue	p0.b
 	fmov	z1.d, #1.00000000
@@ -6073,35 +6192,35 @@ xatan_u1:                               // @xatan_u1
 	str	z19, [sp, #2, mul vl]
 	str	z20, [sp, #1, mul vl]
 	str	z21, [sp]
-.Lcfi165:                               // cfa = SP + 0 + VG * 112
+.Lcfi167:                               // cfa = SP + 0 + VG * 112
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi166:                               // cfi(Z8) = SP + 0 + VG * 104
+.Lcfi168:                               // cfi(Z8) = SP + 0 + VG * 104
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi167:                               // cfi(Z9) = SP + 0 + VG * 96
+.Lcfi169:                               // cfi(Z9) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi168:                               // cfi(Z10) = SP + 0 + VG * 88
+.Lcfi170:                               // cfi(Z10) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi169:                               // cfi(Z11) = SP + 0 + VG * 80
+.Lcfi171:                               // cfi(Z11) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi170:                               // cfi(Z12) = SP + 0 + VG * 72
+.Lcfi172:                               // cfi(Z12) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi171:                               // cfi(Z13) = SP + 0 + VG * 64
+.Lcfi173:                               // cfi(Z13) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi172:                               // cfi(Z14) = SP + 0 + VG * 56
+.Lcfi174:                               // cfi(Z14) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi173:                               // cfi(Z15) = SP + 0 + VG * 48
+.Lcfi175:                               // cfi(Z15) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi174:                               // cfi(Z16) = SP + 0 + VG * 40
+.Lcfi176:                               // cfi(Z16) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi175:                               // cfi(Z17) = SP + 0 + VG * 32
+.Lcfi177:                               // cfi(Z17) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi176:                               // cfi(Z18) = SP + 0 + VG * 24
+.Lcfi178:                               // cfi(Z18) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi177:                               // cfi(Z19) = SP + 0 + VG * 16
+.Lcfi179:                               // cfi(Z19) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x73, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi178:                               // cfi(Z20) = SP + 0 + VG * 8
+.Lcfi180:                               // cfi(Z20) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x74, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi179:                               // cfi(Z21) = SP + 0 + VG * 0
+.Lcfi181:                               // cfi(Z21) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x75, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI21_0
 	ldr	d1, [x8, :lo12:.LCPI21_0]
@@ -6358,25 +6477,25 @@ xatan:                                  // @xatan
 	str	z14, [sp, #2, mul vl]
 	str	z15, [sp, #1, mul vl]
 	str	z16, [sp]
-.Lcfi180:                               // cfa = SP + 0 + VG * 72
+.Lcfi182:                               // cfa = SP + 0 + VG * 72
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi181:                               // cfi(Z8) = SP + 0 + VG * 64
+.Lcfi183:                               // cfi(Z8) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi182:                               // cfi(Z9) = SP + 0 + VG * 56
+.Lcfi184:                               // cfi(Z9) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi183:                               // cfi(Z10) = SP + 0 + VG * 48
+.Lcfi185:                               // cfi(Z10) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi184:                               // cfi(Z11) = SP + 0 + VG * 40
+.Lcfi186:                               // cfi(Z11) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi185:                               // cfi(Z12) = SP + 0 + VG * 32
+.Lcfi187:                               // cfi(Z12) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi186:                               // cfi(Z13) = SP + 0 + VG * 24
+.Lcfi188:                               // cfi(Z13) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi187:                               // cfi(Z14) = SP + 0 + VG * 16
+.Lcfi189:                               // cfi(Z14) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi188:                               // cfi(Z15) = SP + 0 + VG * 8
+.Lcfi190:                               // cfi(Z15) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi189:                               // cfi(Z16) = SP + 0 + VG * 0
+.Lcfi191:                               // cfi(Z16) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x70, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI22_0
 	ldr	d1, [x8, :lo12:.LCPI22_0]
@@ -6543,9 +6662,9 @@ xlog:                                   // @xlog
 // BB#0:
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi190:                               // cfa = SP + 0 + VG * 8
+.Lcfi192:                               // cfa = SP + 0 + VG * 8
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi191:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi193:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI23_0
 	ldr	d2, [x8, :lo12:.LCPI23_0]
@@ -6690,13 +6809,13 @@ xexp:                                   // @xexp
 	str	z8, [sp, #2, mul vl]
 	str	z9, [sp, #1, mul vl]
 	str	z10, [sp]
-.Lcfi192:                               // cfa = SP + 0 + VG * 24
+.Lcfi194:                               // cfa = SP + 0 + VG * 24
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi193:                               // cfi(Z8) = SP + 0 + VG * 16
+.Lcfi195:                               // cfi(Z8) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi194:                               // cfi(Z9) = SP + 0 + VG * 8
+.Lcfi196:                               // cfi(Z9) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi195:                               // cfi(Z10) = SP + 0 + VG * 0
+.Lcfi197:                               // cfi(Z10) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6a, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI24_0
 	ldr	d1, [x8, :lo12:.LCPI24_0]
@@ -6843,17 +6962,17 @@ xlog_u1:                                // @xlog_u1
 	str	z11, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi196:                               // cfa = SP + 0 + VG * 40
+.Lcfi198:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi197:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi199:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi198:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi200:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi199:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi201:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi200:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi202:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi201:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi203:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI25_0
 	ldr	d1, [x8, :lo12:.LCPI25_0]
@@ -7108,45 +7227,45 @@ xpow:                                   // @xpow
 	str	p4, [sp, #7, mul vl]
 	str	p5, [sp, #6, mul vl]
 	str	p6, [sp, #5, mul vl]
-.Lcfi202:                               // cfa = SP + 0 + VG * 136
+.Lcfi204:                               // cfa = SP + 0 + VG * 136
 	.cfi_escape 0x0f, 0x0e, 0x11, 0x88, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi203:                               // cfi(Z8) = SP + 0 + VG * 128
+.Lcfi205:                               // cfi(Z8) = SP + 0 + VG * 128
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0x80, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi204:                               // cfi(Z9) = SP + 0 + VG * 120
+.Lcfi206:                               // cfi(Z9) = SP + 0 + VG * 120
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xf8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi205:                               // cfi(Z10) = SP + 0 + VG * 112
+.Lcfi207:                               // cfi(Z10) = SP + 0 + VG * 112
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi206:                               // cfi(Z11) = SP + 0 + VG * 104
+.Lcfi208:                               // cfi(Z11) = SP + 0 + VG * 104
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi207:                               // cfi(Z12) = SP + 0 + VG * 96
+.Lcfi209:                               // cfi(Z12) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi208:                               // cfi(Z13) = SP + 0 + VG * 88
+.Lcfi210:                               // cfi(Z13) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi209:                               // cfi(Z14) = SP + 0 + VG * 80
+.Lcfi211:                               // cfi(Z14) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x6e, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi210:                               // cfi(Z15) = SP + 0 + VG * 72
+.Lcfi212:                               // cfi(Z15) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6f, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi211:                               // cfi(Z16) = SP + 0 + VG * 64
+.Lcfi213:                               // cfi(Z16) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x70, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi212:                               // cfi(Z17) = SP + 0 + VG * 56
+.Lcfi214:                               // cfi(Z17) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi213:                               // cfi(Z18) = SP + 0 + VG * 48
+.Lcfi215:                               // cfi(Z18) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi214:                               // cfi(Z19) = SP + 0 + VG * 40
+.Lcfi216:                               // cfi(Z19) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x73, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi215:                               // cfi(Z20) = SP + 0 + VG * 32
+.Lcfi217:                               // cfi(Z20) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x74, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi216:                               // cfi(Z21) = SP + 0 + VG * 24
+.Lcfi218:                               // cfi(Z21) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x75, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi217:                               // cfi(Z22) = SP + 0 + VG * 16
+.Lcfi219:                               // cfi(Z22) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x76, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi218:                               // cfi(Z23) = SP + 0 + VG * 8
+.Lcfi220:                               // cfi(Z23) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x77, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi219:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi221:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi220:                               // cfi(P5) = SP + 0 + VG * 6
+.Lcfi222:                               // cfi(P5) = SP + 0 + VG * 6
 	.cfi_escape 0x10, 0x35, 0x0d, 0x11, 0x06, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi221:                               // cfi(P6) = SP + 0 + VG * 5
+.Lcfi223:                               // cfi(P6) = SP + 0 + VG * 5
 	.cfi_escape 0x10, 0x36, 0x0d, 0x11, 0x05, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI26_0
 	ldr	d2, [x8, :lo12:.LCPI26_0]
@@ -7600,25 +7719,25 @@ xsinh:                                  // @xsinh
 	str	z14, [sp, #2, mul vl]
 	str	z15, [sp, #1, mul vl]
 	str	z16, [sp]
-.Lcfi222:                               // cfa = SP + 0 + VG * 72
+.Lcfi224:                               // cfa = SP + 0 + VG * 72
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi223:                               // cfi(Z8) = SP + 0 + VG * 64
+.Lcfi225:                               // cfi(Z8) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi224:                               // cfi(Z9) = SP + 0 + VG * 56
+.Lcfi226:                               // cfi(Z9) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi225:                               // cfi(Z10) = SP + 0 + VG * 48
+.Lcfi227:                               // cfi(Z10) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi226:                               // cfi(Z11) = SP + 0 + VG * 40
+.Lcfi228:                               // cfi(Z11) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi227:                               // cfi(Z12) = SP + 0 + VG * 32
+.Lcfi229:                               // cfi(Z12) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi228:                               // cfi(Z13) = SP + 0 + VG * 24
+.Lcfi230:                               // cfi(Z13) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi229:                               // cfi(Z14) = SP + 0 + VG * 16
+.Lcfi231:                               // cfi(Z14) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi230:                               // cfi(Z15) = SP + 0 + VG * 8
+.Lcfi232:                               // cfi(Z15) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi231:                               // cfi(Z16) = SP + 0 + VG * 0
+.Lcfi233:                               // cfi(Z16) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x70, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI27_0
 	ldr	d1, [x8, :lo12:.LCPI27_0]
@@ -7892,25 +8011,25 @@ xcosh:                                  // @xcosh
 	str	z14, [sp, #2, mul vl]
 	str	z15, [sp, #1, mul vl]
 	str	z16, [sp]
-.Lcfi232:                               // cfa = SP + 0 + VG * 72
+.Lcfi234:                               // cfa = SP + 0 + VG * 72
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi233:                               // cfi(Z8) = SP + 0 + VG * 64
+.Lcfi235:                               // cfi(Z8) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi234:                               // cfi(Z9) = SP + 0 + VG * 56
+.Lcfi236:                               // cfi(Z9) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi235:                               // cfi(Z10) = SP + 0 + VG * 48
+.Lcfi237:                               // cfi(Z10) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi236:                               // cfi(Z11) = SP + 0 + VG * 40
+.Lcfi238:                               // cfi(Z11) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi237:                               // cfi(Z12) = SP + 0 + VG * 32
+.Lcfi239:                               // cfi(Z12) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi238:                               // cfi(Z13) = SP + 0 + VG * 24
+.Lcfi240:                               // cfi(Z13) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi239:                               // cfi(Z14) = SP + 0 + VG * 16
+.Lcfi241:                               // cfi(Z14) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi240:                               // cfi(Z15) = SP + 0 + VG * 8
+.Lcfi242:                               // cfi(Z15) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi241:                               // cfi(Z16) = SP + 0 + VG * 0
+.Lcfi243:                               // cfi(Z16) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x70, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI28_0
 	ldr	d1, [x8, :lo12:.LCPI28_0]
@@ -8181,29 +8300,29 @@ xtanh:                                  // @xtanh
 	str	z16, [sp, #2, mul vl]
 	str	z17, [sp, #1, mul vl]
 	str	z18, [sp]
-.Lcfi242:                               // cfa = SP + 0 + VG * 88
+.Lcfi244:                               // cfa = SP + 0 + VG * 88
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi243:                               // cfi(Z8) = SP + 0 + VG * 80
+.Lcfi245:                               // cfi(Z8) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi244:                               // cfi(Z9) = SP + 0 + VG * 72
+.Lcfi246:                               // cfi(Z9) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi245:                               // cfi(Z10) = SP + 0 + VG * 64
+.Lcfi247:                               // cfi(Z10) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi246:                               // cfi(Z11) = SP + 0 + VG * 56
+.Lcfi248:                               // cfi(Z11) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi247:                               // cfi(Z12) = SP + 0 + VG * 48
+.Lcfi249:                               // cfi(Z12) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi248:                               // cfi(Z13) = SP + 0 + VG * 40
+.Lcfi250:                               // cfi(Z13) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi249:                               // cfi(Z14) = SP + 0 + VG * 32
+.Lcfi251:                               // cfi(Z14) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi250:                               // cfi(Z15) = SP + 0 + VG * 24
+.Lcfi252:                               // cfi(Z15) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi251:                               // cfi(Z16) = SP + 0 + VG * 16
+.Lcfi253:                               // cfi(Z16) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi252:                               // cfi(Z17) = SP + 0 + VG * 8
+.Lcfi254:                               // cfi(Z17) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi253:                               // cfi(Z18) = SP + 0 + VG * 0
+.Lcfi255:                               // cfi(Z18) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x72, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI29_0
 	ldr	d1, [x8, :lo12:.LCPI29_0]
@@ -8501,17 +8620,17 @@ xsinh_u35:                              // @xsinh_u35
 	str	z10, [sp, #2, mul vl]
 	str	z11, [sp, #1, mul vl]
 	str	z12, [sp]
-.Lcfi254:                               // cfa = SP + 0 + VG * 40
+.Lcfi256:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi255:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi257:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi256:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi258:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi257:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi259:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi258:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi260:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi259:                               // cfi(Z12) = SP + 0 + VG * 0
+.Lcfi261:                               // cfi(Z12) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI30_0
 	ldr	d1, [x8, :lo12:.LCPI30_0]
@@ -8684,17 +8803,17 @@ xcosh_u35:                              // @xcosh_u35
 	str	z10, [sp, #2, mul vl]
 	str	z11, [sp, #1, mul vl]
 	str	z12, [sp]
-.Lcfi260:                               // cfa = SP + 0 + VG * 40
+.Lcfi262:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi261:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi263:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi262:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi264:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi263:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi265:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi264:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi266:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi265:                               // cfi(Z12) = SP + 0 + VG * 0
+.Lcfi267:                               // cfi(Z12) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI31_0
 	ldr	d1, [x8, :lo12:.LCPI31_0]
@@ -8859,15 +8978,15 @@ xtanh_u35:                              // @xtanh_u35
 	str	z9, [sp, #2, mul vl]
 	str	z10, [sp, #1, mul vl]
 	str	z11, [sp]
-.Lcfi266:                               // cfa = SP + 0 + VG * 32
+.Lcfi268:                               // cfa = SP + 0 + VG * 32
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi267:                               // cfi(Z8) = SP + 0 + VG * 24
+.Lcfi269:                               // cfi(Z8) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi268:                               // cfi(Z9) = SP + 0 + VG * 16
+.Lcfi270:                               // cfi(Z9) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi269:                               // cfi(Z10) = SP + 0 + VG * 8
+.Lcfi271:                               // cfi(Z10) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi270:                               // cfi(Z11) = SP + 0 + VG * 0
+.Lcfi272:                               // cfi(Z11) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6b, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI32_0
 	ldr	d1, [x8, :lo12:.LCPI32_0]
@@ -9041,31 +9160,31 @@ xasinh:                                 // @xasinh
 	str	z18, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi271:                               // cfa = SP + 0 + VG * 96
+.Lcfi273:                               // cfa = SP + 0 + VG * 96
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi272:                               // cfi(Z8) = SP + 0 + VG * 88
+.Lcfi274:                               // cfi(Z8) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi273:                               // cfi(Z9) = SP + 0 + VG * 80
+.Lcfi275:                               // cfi(Z9) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi274:                               // cfi(Z10) = SP + 0 + VG * 72
+.Lcfi276:                               // cfi(Z10) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi275:                               // cfi(Z11) = SP + 0 + VG * 64
+.Lcfi277:                               // cfi(Z11) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi276:                               // cfi(Z12) = SP + 0 + VG * 56
+.Lcfi278:                               // cfi(Z12) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi277:                               // cfi(Z13) = SP + 0 + VG * 48
+.Lcfi279:                               // cfi(Z13) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi278:                               // cfi(Z14) = SP + 0 + VG * 40
+.Lcfi280:                               // cfi(Z14) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi279:                               // cfi(Z15) = SP + 0 + VG * 32
+.Lcfi281:                               // cfi(Z15) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi280:                               // cfi(Z16) = SP + 0 + VG * 24
+.Lcfi282:                               // cfi(Z16) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi281:                               // cfi(Z17) = SP + 0 + VG * 16
+.Lcfi283:                               // cfi(Z17) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi282:                               // cfi(Z18) = SP + 0 + VG * 8
+.Lcfi284:                               // cfi(Z18) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi283:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi285:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI33_0
 	ldr	d1, [x8, :lo12:.LCPI33_0]
@@ -9389,31 +9508,31 @@ xacosh:                                 // @xacosh
 	str	z18, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi284:                               // cfa = SP + 0 + VG * 96
+.Lcfi286:                               // cfa = SP + 0 + VG * 96
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi285:                               // cfi(Z8) = SP + 0 + VG * 88
+.Lcfi287:                               // cfi(Z8) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi286:                               // cfi(Z9) = SP + 0 + VG * 80
+.Lcfi288:                               // cfi(Z9) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi287:                               // cfi(Z10) = SP + 0 + VG * 72
+.Lcfi289:                               // cfi(Z10) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi288:                               // cfi(Z11) = SP + 0 + VG * 64
+.Lcfi290:                               // cfi(Z11) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi289:                               // cfi(Z12) = SP + 0 + VG * 56
+.Lcfi291:                               // cfi(Z12) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi290:                               // cfi(Z13) = SP + 0 + VG * 48
+.Lcfi292:                               // cfi(Z13) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi291:                               // cfi(Z14) = SP + 0 + VG * 40
+.Lcfi293:                               // cfi(Z14) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi292:                               // cfi(Z15) = SP + 0 + VG * 32
+.Lcfi294:                               // cfi(Z15) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi293:                               // cfi(Z16) = SP + 0 + VG * 24
+.Lcfi295:                               // cfi(Z16) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi294:                               // cfi(Z17) = SP + 0 + VG * 16
+.Lcfi296:                               // cfi(Z17) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi295:                               // cfi(Z18) = SP + 0 + VG * 8
+.Lcfi297:                               // cfi(Z18) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi296:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi298:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI34_0
 	ldr	d1, [x8, :lo12:.LCPI34_0]
@@ -9755,31 +9874,31 @@ xatanh:                                 // @xatanh
 	str	z17, [sp, #2, mul vl]
 	str	z18, [sp, #1, mul vl]
 	str	z19, [sp]
-.Lcfi297:                               // cfa = SP + 0 + VG * 96
+.Lcfi299:                               // cfa = SP + 0 + VG * 96
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi298:                               // cfi(Z8) = SP + 0 + VG * 88
+.Lcfi300:                               // cfi(Z8) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi299:                               // cfi(Z9) = SP + 0 + VG * 80
+.Lcfi301:                               // cfi(Z9) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi300:                               // cfi(Z10) = SP + 0 + VG * 72
+.Lcfi302:                               // cfi(Z10) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi301:                               // cfi(Z11) = SP + 0 + VG * 64
+.Lcfi303:                               // cfi(Z11) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi302:                               // cfi(Z12) = SP + 0 + VG * 56
+.Lcfi304:                               // cfi(Z12) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi303:                               // cfi(Z13) = SP + 0 + VG * 48
+.Lcfi305:                               // cfi(Z13) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi304:                               // cfi(Z14) = SP + 0 + VG * 40
+.Lcfi306:                               // cfi(Z14) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi305:                               // cfi(Z15) = SP + 0 + VG * 32
+.Lcfi307:                               // cfi(Z15) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi306:                               // cfi(Z16) = SP + 0 + VG * 24
+.Lcfi308:                               // cfi(Z16) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi307:                               // cfi(Z17) = SP + 0 + VG * 16
+.Lcfi309:                               // cfi(Z17) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x71, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi308:                               // cfi(Z18) = SP + 0 + VG * 8
+.Lcfi310:                               // cfi(Z18) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x72, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi309:                               // cfi(Z19) = SP + 0 + VG * 0
+.Lcfi311:                               // cfi(Z19) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x73, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI35_0
 	ptrue	p0.b
@@ -10046,17 +10165,17 @@ xcbrt:                                  // @xcbrt
 	str	z10, [sp, #2, mul vl]
 	str	z11, [sp, #1, mul vl]
 	str	z12, [sp]
-.Lcfi310:                               // cfa = SP + 0 + VG * 40
+.Lcfi312:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi311:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi313:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi312:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi314:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi313:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi315:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi314:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi316:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi315:                               // cfi(Z12) = SP + 0 + VG * 0
+.Lcfi317:                               // cfi(Z12) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI36_0
 	ldr	d1, [x8, :lo12:.LCPI36_0]
@@ -10251,27 +10370,27 @@ xcbrt_u1:                               // @xcbrt_u1
 	str	z15, [sp, #2, mul vl]
 	str	z16, [sp, #1, mul vl]
 	str	z17, [sp]
-.Lcfi316:                               // cfa = SP + 0 + VG * 80
+.Lcfi318:                               // cfa = SP + 0 + VG * 80
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi317:                               // cfi(Z8) = SP + 0 + VG * 72
+.Lcfi319:                               // cfi(Z8) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi318:                               // cfi(Z9) = SP + 0 + VG * 64
+.Lcfi320:                               // cfi(Z9) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi319:                               // cfi(Z10) = SP + 0 + VG * 56
+.Lcfi321:                               // cfi(Z10) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi320:                               // cfi(Z11) = SP + 0 + VG * 48
+.Lcfi322:                               // cfi(Z11) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi321:                               // cfi(Z12) = SP + 0 + VG * 40
+.Lcfi323:                               // cfi(Z12) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi322:                               // cfi(Z13) = SP + 0 + VG * 32
+.Lcfi324:                               // cfi(Z13) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi323:                               // cfi(Z14) = SP + 0 + VG * 24
+.Lcfi325:                               // cfi(Z14) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi324:                               // cfi(Z15) = SP + 0 + VG * 16
+.Lcfi326:                               // cfi(Z15) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi325:                               // cfi(Z16) = SP + 0 + VG * 8
+.Lcfi327:                               // cfi(Z16) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi326:                               // cfi(Z17) = SP + 0 + VG * 0
+.Lcfi328:                               // cfi(Z17) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x71, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI37_0
 	ldr	d1, [x8, :lo12:.LCPI37_0]
@@ -10521,17 +10640,17 @@ xexp2:                                  // @xexp2
 	str	z10, [sp, #2, mul vl]
 	str	z11, [sp, #1, mul vl]
 	str	z12, [sp]
-.Lcfi327:                               // cfa = SP + 0 + VG * 40
+.Lcfi329:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi328:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi330:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi329:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi331:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi330:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi332:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi331:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi333:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi332:                               // cfi(Z12) = SP + 0 + VG * 0
+.Lcfi334:                               // cfi(Z12) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI38_0
 	ldr	d1, [x8, :lo12:.LCPI38_0]
@@ -10671,17 +10790,17 @@ xexp10:                                 // @xexp10
 	str	z10, [sp, #2, mul vl]
 	str	z11, [sp, #1, mul vl]
 	str	z12, [sp]
-.Lcfi333:                               // cfa = SP + 0 + VG * 40
+.Lcfi335:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi334:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi336:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi335:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi337:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi336:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi338:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi337:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi339:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi338:                               // cfi(Z12) = SP + 0 + VG * 0
+.Lcfi340:                               // cfi(Z12) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI39_0
 	ldr	d1, [x8, :lo12:.LCPI39_0]
@@ -10844,27 +10963,27 @@ xexpm1:                                 // @xexpm1
 	str	z16, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi339:                               // cfa = SP + 0 + VG * 80
+.Lcfi341:                               // cfa = SP + 0 + VG * 80
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi340:                               // cfi(Z8) = SP + 0 + VG * 72
+.Lcfi342:                               // cfi(Z8) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi341:                               // cfi(Z9) = SP + 0 + VG * 64
+.Lcfi343:                               // cfi(Z9) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi342:                               // cfi(Z10) = SP + 0 + VG * 56
+.Lcfi344:                               // cfi(Z10) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi343:                               // cfi(Z11) = SP + 0 + VG * 48
+.Lcfi345:                               // cfi(Z11) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi344:                               // cfi(Z12) = SP + 0 + VG * 40
+.Lcfi346:                               // cfi(Z12) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi345:                               // cfi(Z13) = SP + 0 + VG * 32
+.Lcfi347:                               // cfi(Z13) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi346:                               // cfi(Z14) = SP + 0 + VG * 24
+.Lcfi348:                               // cfi(Z14) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi347:                               // cfi(Z15) = SP + 0 + VG * 16
+.Lcfi349:                               // cfi(Z15) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi348:                               // cfi(Z16) = SP + 0 + VG * 8
+.Lcfi350:                               // cfi(Z16) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi349:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi351:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI40_0
 	ldr	d1, [x8, :lo12:.LCPI40_0]
@@ -11129,17 +11248,17 @@ xlog10:                                 // @xlog10
 	str	z11, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi350:                               // cfa = SP + 0 + VG * 40
+.Lcfi352:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi351:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi353:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi352:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi354:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi353:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi355:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi354:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi356:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi355:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi357:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI41_0
 	ldr	d1, [x8, :lo12:.LCPI41_0]
@@ -11344,17 +11463,17 @@ xlog2:                                  // @xlog2
 	str	z11, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi356:                               // cfa = SP + 0 + VG * 40
+.Lcfi358:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi357:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi359:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi358:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi360:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi359:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi361:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi360:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi362:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi361:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi363:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI42_0
 	ldr	d1, [x8, :lo12:.LCPI42_0]
@@ -11563,19 +11682,19 @@ xlog1p:                                 // @xlog1p
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
 	str	p5, [sp, #6, mul vl]
-.Lcfi362:                               // cfa = SP + 0 + VG * 40
+.Lcfi364:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi363:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi365:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi364:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi366:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi365:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi367:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi366:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi368:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi367:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi369:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi368:                               // cfi(P5) = SP + 0 + VG * 6
+.Lcfi370:                               // cfi(P5) = SP + 0 + VG * 6
 	.cfi_escape 0x10, 0x35, 0x0d, 0x11, 0x06, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI43_0
 	ldr	d1, [x8, :lo12:.LCPI43_0]
@@ -11732,7 +11851,7 @@ xlog1p:                                 // @xlog1p
 xfabs:                                  // @xfabs
 	.cfi_startproc
 // BB#0:
-.Lcfi369:
+.Lcfi371:
 	.cfi_def_cfa_offset 0
 	ptrue	p0.b
 	fabs	z0.d, p0/m, z0.d
@@ -11752,7 +11871,7 @@ xfabs:                                  // @xfabs
 xcopysign:                              // @xcopysign
 	.cfi_startproc
 // BB#0:
-.Lcfi370:
+.Lcfi372:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI45_0
 	ldr	d2, [x8, :lo12:.LCPI45_0]
@@ -11772,7 +11891,7 @@ xcopysign:                              // @xcopysign
 xfmax:                                  // @xfmax
 	.cfi_startproc
 // BB#0:
-.Lcfi371:
+.Lcfi373:
 	.cfi_def_cfa_offset 0
 	ptrue	p0.b
 	fcmne	p1.d, p0/z, z1.d, z1.d
@@ -11791,7 +11910,7 @@ xfmax:                                  // @xfmax
 xfmin:                                  // @xfmin
 	.cfi_startproc
 // BB#0:
-.Lcfi372:
+.Lcfi374:
 	.cfi_def_cfa_offset 0
 	ptrue	p0.b
 	fcmne	p1.d, p0/z, z1.d, z1.d
@@ -11810,7 +11929,7 @@ xfmin:                                  // @xfmin
 xfdim:                                  // @xfdim
 	.cfi_startproc
 // BB#0:
-.Lcfi373:
+.Lcfi375:
 	.cfi_def_cfa_offset 0
 	ptrue	p0.b
 	fcmeq	p1.d, p0/z, z0.d, z1.d
@@ -11843,7 +11962,7 @@ xfdim:                                  // @xfdim
 xtrunc:                                 // @xtrunc
 	.cfi_startproc
 // BB#0:
-.Lcfi374:
+.Lcfi376:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI49_0
 	ldr	d1, [x8, :lo12:.LCPI49_0]
@@ -11905,7 +12024,7 @@ xtrunc:                                 // @xtrunc
 xfloor:                                 // @xfloor
 	.cfi_startproc
 // BB#0:
-.Lcfi375:
+.Lcfi377:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI50_0
 	ldr	d1, [x8, :lo12:.LCPI50_0]
@@ -11971,7 +12090,7 @@ xfloor:                                 // @xfloor
 xceil:                                  // @xceil
 	.cfi_startproc
 // BB#0:
-.Lcfi376:
+.Lcfi378:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI51_0
 	ldr	d1, [x8, :lo12:.LCPI51_0]
@@ -12039,7 +12158,7 @@ xceil:                                  // @xceil
 xround:                                 // @xround
 	.cfi_startproc
 // BB#0:
-.Lcfi377:
+.Lcfi379:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI52_0
 	ldr	d1, [x8, :lo12:.LCPI52_0]
@@ -12120,7 +12239,7 @@ xround:                                 // @xround
 xrint:                                  // @xrint
 	.cfi_startproc
 // BB#0:
-.Lcfi378:
+.Lcfi380:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI53_0
 	ldr	d1, [x8, :lo12:.LCPI53_0]
@@ -12197,13 +12316,13 @@ xnextafter:                             // @xnextafter
 	str	z9, [sp]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi379:                               // cfa = SP + 0 + VG * 24
+.Lcfi381:                               // cfa = SP + 0 + VG * 24
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi380:                               // cfi(Z8) = SP + 0 + VG * 16
+.Lcfi382:                               // cfi(Z8) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi381:                               // cfi(Z9) = SP + 0 + VG * 8
+.Lcfi383:                               // cfi(Z9) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi382:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi384:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI54_0
 	ldr	d4, [x8, :lo12:.LCPI54_0]
@@ -12297,7 +12416,7 @@ xnextafter:                             // @xnextafter
 xfrfrexp:                               // @xfrfrexp
 	.cfi_startproc
 // BB#0:
-.Lcfi383:
+.Lcfi385:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI55_0
 	ldr	d1, [x8, :lo12:.LCPI55_0]
@@ -12350,7 +12469,7 @@ xfrfrexp:                               // @xfrfrexp
 xexpfrexp:                              // @xexpfrexp
 	.cfi_startproc
 // BB#0:
-.Lcfi384:
+.Lcfi386:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI56_0
 	ldr	d1, [x8, :lo12:.LCPI56_0]
@@ -12415,13 +12534,13 @@ xfma:                                   // @xfma
 	str	z8, [sp, #2, mul vl]
 	str	z9, [sp, #1, mul vl]
 	str	z10, [sp]
-.Lcfi385:                               // cfa = SP + 0 + VG * 24
+.Lcfi387:                               // cfa = SP + 0 + VG * 24
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi386:                               // cfi(Z8) = SP + 0 + VG * 16
+.Lcfi388:                               // cfi(Z8) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi387:                               // cfi(Z9) = SP + 0 + VG * 8
+.Lcfi389:                               // cfi(Z9) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi388:                               // cfi(Z10) = SP + 0 + VG * 0
+.Lcfi390:                               // cfi(Z10) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6a, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI57_0
 	ldr	d4, [x8, :lo12:.LCPI57_0]
@@ -12549,11 +12668,11 @@ xsqrt_u05:                              // @xsqrt_u05
 	addvl	sp, sp, #-2
 	str	z8, [sp, #1, mul vl]
 	str	z9, [sp]
-.Lcfi389:                               // cfa = SP + 0 + VG * 16
+.Lcfi391:                               // cfa = SP + 0 + VG * 16
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi390:                               // cfi(Z8) = SP + 0 + VG * 8
+.Lcfi392:                               // cfi(Z8) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi391:                               // cfi(Z9) = SP + 0 + VG * 0
+.Lcfi393:                               // cfi(Z9) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x69, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI58_0
 	ldr	d1, [x8, :lo12:.LCPI58_0]
@@ -12668,7 +12787,7 @@ xsqrt_u05:                              // @xsqrt_u05
 xsqrt:                                  // @xsqrt
 	.cfi_startproc
 // BB#0:
-.Lcfi392:
+.Lcfi394:
 	.cfi_def_cfa_offset 0
 	ptrue	p0.b
 	fsqrt	z0.d, p0/m, z0.d
@@ -12707,11 +12826,11 @@ xsqrt_u35:                              // @xsqrt_u35
 	addvl	sp, sp, #-2
 	str	z8, [sp, #1, mul vl]
 	str	z9, [sp]
-.Lcfi393:                               // cfa = SP + 0 + VG * 16
+.Lcfi395:                               // cfa = SP + 0 + VG * 16
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi394:                               // cfi(Z8) = SP + 0 + VG * 8
+.Lcfi396:                               // cfi(Z8) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi395:                               // cfi(Z9) = SP + 0 + VG * 0
+.Lcfi397:                               // cfi(Z9) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x69, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI60_0
 	ldr	d1, [x8, :lo12:.LCPI60_0]
@@ -12843,17 +12962,17 @@ xhypot_u05:                             // @xhypot_u05
 	str	z10, [sp, #2, mul vl]
 	str	z11, [sp, #1, mul vl]
 	str	z12, [sp]
-.Lcfi396:                               // cfa = SP + 0 + VG * 40
+.Lcfi398:                               // cfa = SP + 0 + VG * 40
 	.cfi_escape 0x0f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi397:                               // cfi(Z8) = SP + 0 + VG * 32
+.Lcfi399:                               // cfi(Z8) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x68, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi398:                               // cfi(Z9) = SP + 0 + VG * 24
+.Lcfi400:                               // cfi(Z9) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x69, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi399:                               // cfi(Z10) = SP + 0 + VG * 16
+.Lcfi401:                               // cfi(Z10) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi400:                               // cfi(Z11) = SP + 0 + VG * 8
+.Lcfi402:                               // cfi(Z11) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi401:                               // cfi(Z12) = SP + 0 + VG * 0
+.Lcfi403:                               // cfi(Z12) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x6c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI61_0
 	ldr	d4, [x8, :lo12:.LCPI61_0]
@@ -12982,7 +13101,7 @@ xhypot_u05:                             // @xhypot_u05
 xhypot_u35:                             // @xhypot_u35
 	.cfi_startproc
 // BB#0:
-.Lcfi402:
+.Lcfi404:
 	.cfi_def_cfa_offset 0
 	adrp	x8, .LCPI62_0
 	ldr	d3, [x8, :lo12:.LCPI62_0]
@@ -13047,27 +13166,27 @@ xfmod:                                  // @xfmod
 	str	z15, [sp, #2, mul vl]
 	str	z16, [sp, #1, mul vl]
 	str	z17, [sp]
-.Lcfi403:                               // cfa = SP + 0 + VG * 80
+.Lcfi405:                               // cfa = SP + 0 + VG * 80
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi404:                               // cfi(Z8) = SP + 0 + VG * 72
+.Lcfi406:                               // cfi(Z8) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi405:                               // cfi(Z9) = SP + 0 + VG * 64
+.Lcfi407:                               // cfi(Z9) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi406:                               // cfi(Z10) = SP + 0 + VG * 56
+.Lcfi408:                               // cfi(Z10) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x6a, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi407:                               // cfi(Z11) = SP + 0 + VG * 48
+.Lcfi409:                               // cfi(Z11) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x6b, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi408:                               // cfi(Z12) = SP + 0 + VG * 40
+.Lcfi410:                               // cfi(Z12) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x6c, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi409:                               // cfi(Z13) = SP + 0 + VG * 32
+.Lcfi411:                               // cfi(Z13) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x6d, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi410:                               // cfi(Z14) = SP + 0 + VG * 24
+.Lcfi412:                               // cfi(Z14) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x6e, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi411:                               // cfi(Z15) = SP + 0 + VG * 16
+.Lcfi413:                               // cfi(Z15) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x6f, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi412:                               // cfi(Z16) = SP + 0 + VG * 8
+.Lcfi414:                               // cfi(Z16) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x70, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi413:                               // cfi(Z17) = SP + 0 + VG * 0
+.Lcfi415:                               // cfi(Z17) = SP + 0 + VG * 0
 	.cfi_escape 0x10, 0x71, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI63_0
 	adrp	x9, .LCPI63_1
@@ -13282,85 +13401,85 @@ xtgamma_u1:                             // @xtgamma_u1
 	str	x28, [sp, #-16]!        // 8-byte Folded Spill
 	stp	x29, x30, [sp, #16]     // 8-byte Folded Spill
 	add	x29, sp, #16            // =16
-.Lcfi414:
-	.cfi_def_cfa w29, 16
-.Lcfi415:
-	.cfi_offset w30, -8
 .Lcfi416:
-	.cfi_offset w29, -16
+	.cfi_def_cfa w29, 16
 .Lcfi417:
+	.cfi_offset w30, -8
+.Lcfi418:
+	.cfi_offset w29, -16
+.Lcfi419:
 	.cfi_offset w28, -32
-.Lcfi418:                               // cfi(Z8) = CFA + -16 + VG * 216
+.Lcfi420:                               // cfi(Z8) = CFA + -16 + VG * 216
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xd8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi419:                               // cfi(Z9) = CFA + -16 + VG * 208
+.Lcfi421:                               // cfi(Z9) = CFA + -16 + VG * 208
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi420:                               // cfi(Z10) = CFA + -16 + VG * 200
+.Lcfi422:                               // cfi(Z10) = CFA + -16 + VG * 200
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xc8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi421:                               // cfi(Z11) = CFA + -16 + VG * 192
+.Lcfi423:                               // cfi(Z11) = CFA + -16 + VG * 192
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi422:                               // cfi(Z12) = CFA + -16 + VG * 184
+.Lcfi424:                               // cfi(Z12) = CFA + -16 + VG * 184
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xb8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi423:                               // cfi(Z13) = CFA + -16 + VG * 176
+.Lcfi425:                               // cfi(Z13) = CFA + -16 + VG * 176
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xb0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi424:                               // cfi(Z14) = CFA + -16 + VG * 168
+.Lcfi426:                               // cfi(Z14) = CFA + -16 + VG * 168
 	.cfi_escape 0x10, 0x6e, 0x0e, 0x11, 0xa8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi425:                               // cfi(Z15) = CFA + -16 + VG * 160
+.Lcfi427:                               // cfi(Z15) = CFA + -16 + VG * 160
 	.cfi_escape 0x10, 0x6f, 0x0e, 0x11, 0xa0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi426:                               // cfi(Z16) = CFA + -16 + VG * 152
+.Lcfi428:                               // cfi(Z16) = CFA + -16 + VG * 152
 	.cfi_escape 0x10, 0x70, 0x0e, 0x11, 0x98, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi427:                               // cfi(Z17) = CFA + -16 + VG * 144
+.Lcfi429:                               // cfi(Z17) = CFA + -16 + VG * 144
 	.cfi_escape 0x10, 0x71, 0x0e, 0x11, 0x90, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi428:                               // cfi(Z18) = CFA + -16 + VG * 136
+.Lcfi430:                               // cfi(Z18) = CFA + -16 + VG * 136
 	.cfi_escape 0x10, 0x72, 0x0e, 0x11, 0x88, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi429:                               // cfi(Z19) = CFA + -16 + VG * 128
+.Lcfi431:                               // cfi(Z19) = CFA + -16 + VG * 128
 	.cfi_escape 0x10, 0x73, 0x0e, 0x11, 0x80, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi430:                               // cfi(Z20) = CFA + -16 + VG * 120
+.Lcfi432:                               // cfi(Z20) = CFA + -16 + VG * 120
 	.cfi_escape 0x10, 0x74, 0x0e, 0x11, 0xf8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi431:                               // cfi(Z21) = CFA + -16 + VG * 112
+.Lcfi433:                               // cfi(Z21) = CFA + -16 + VG * 112
 	.cfi_escape 0x10, 0x75, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi432:                               // cfi(Z22) = CFA + -16 + VG * 104
+.Lcfi434:                               // cfi(Z22) = CFA + -16 + VG * 104
 	.cfi_escape 0x10, 0x76, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi433:                               // cfi(Z23) = CFA + -16 + VG * 96
+.Lcfi435:                               // cfi(Z23) = CFA + -16 + VG * 96
 	.cfi_escape 0x10, 0x77, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi434:                               // cfi(Z24) = CFA + -16 + VG * 88
+.Lcfi436:                               // cfi(Z24) = CFA + -16 + VG * 88
 	.cfi_escape 0x10, 0x78, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi435:                               // cfi(Z25) = CFA + -16 + VG * 80
+.Lcfi437:                               // cfi(Z25) = CFA + -16 + VG * 80
 	.cfi_escape 0x10, 0x79, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi436:                               // cfi(Z26) = CFA + -16 + VG * 72
+.Lcfi438:                               // cfi(Z26) = CFA + -16 + VG * 72
 	.cfi_escape 0x10, 0x7a, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi437:                               // cfi(Z27) = CFA + -16 + VG * 64
+.Lcfi439:                               // cfi(Z27) = CFA + -16 + VG * 64
 	.cfi_escape 0x10, 0x7b, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi438:                               // cfi(Z28) = CFA + -16 + VG * 56
+.Lcfi440:                               // cfi(Z28) = CFA + -16 + VG * 56
 	.cfi_escape 0x10, 0x7c, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi439:                               // cfi(Z29) = CFA + -16 + VG * 48
+.Lcfi441:                               // cfi(Z29) = CFA + -16 + VG * 48
 	.cfi_escape 0x10, 0x7d, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi440:                               // cfi(Z30) = CFA + -16 + VG * 40
+.Lcfi442:                               // cfi(Z30) = CFA + -16 + VG * 40
 	.cfi_escape 0x10, 0x7e, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi441:                               // cfi(Z31) = CFA + -16 + VG * 32
+.Lcfi443:                               // cfi(Z31) = CFA + -16 + VG * 32
 	.cfi_escape 0x10, 0x7f, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi442:                               // cfi(P4) = CFA + -16 + VG * 23
+.Lcfi444:                               // cfi(P4) = CFA + -16 + VG * 23
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x17, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi443:                               // cfi(P5) = CFA + -16 + VG * 22
+.Lcfi445:                               // cfi(P5) = CFA + -16 + VG * 22
 	.cfi_escape 0x10, 0x35, 0x0d, 0x11, 0x16, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi444:                               // cfi(P6) = CFA + -16 + VG * 21
+.Lcfi446:                               // cfi(P6) = CFA + -16 + VG * 21
 	.cfi_escape 0x10, 0x36, 0x0d, 0x11, 0x15, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi445:                               // cfi(P7) = CFA + -16 + VG * 20
+.Lcfi447:                               // cfi(P7) = CFA + -16 + VG * 20
 	.cfi_escape 0x10, 0x37, 0x0d, 0x11, 0x14, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi446:                               // cfi(P8) = CFA + -16 + VG * 19
+.Lcfi448:                               // cfi(P8) = CFA + -16 + VG * 19
 	.cfi_escape 0x10, 0x38, 0x0d, 0x11, 0x13, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi447:                               // cfi(P9) = CFA + -16 + VG * 18
+.Lcfi449:                               // cfi(P9) = CFA + -16 + VG * 18
 	.cfi_escape 0x10, 0x39, 0x0d, 0x11, 0x12, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi448:                               // cfi(P10) = CFA + -16 + VG * 17
+.Lcfi450:                               // cfi(P10) = CFA + -16 + VG * 17
 	.cfi_escape 0x10, 0x3a, 0x0d, 0x11, 0x11, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi449:                               // cfi(P11) = CFA + -16 + VG * 16
+.Lcfi451:                               // cfi(P11) = CFA + -16 + VG * 16
 	.cfi_escape 0x10, 0x3b, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi450:                               // cfi(P12) = CFA + -16 + VG * 15
+.Lcfi452:                               // cfi(P12) = CFA + -16 + VG * 15
 	.cfi_escape 0x10, 0x3c, 0x0d, 0x11, 0x0f, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi451:                               // cfi(P13) = CFA + -16 + VG * 14
+.Lcfi453:                               // cfi(P13) = CFA + -16 + VG * 14
 	.cfi_escape 0x10, 0x3d, 0x0d, 0x11, 0x0e, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi452:                               // cfi(P14) = CFA + -16 + VG * 13
+.Lcfi454:                               // cfi(P14) = CFA + -16 + VG * 13
 	.cfi_escape 0x10, 0x3e, 0x0d, 0x11, 0x0d, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi453:                               // cfi(P15) = CFA + -16 + VG * 12
+.Lcfi455:                               // cfi(P15) = CFA + -16 + VG * 12
 	.cfi_escape 0x10, 0x3f, 0x0d, 0x11, 0x0c, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
 	str	z0, [x29, #3, mul vl]   // 16-byte Folded Spill
 	bl	gammak
@@ -13926,63 +14045,63 @@ gammak:                                 // @gammak
 	str	p5, [sp, #6, mul vl]
 	str	p6, [sp, #5, mul vl]
 	str	x28, [sp, #-16]!        // 8-byte Folded Spill
-.Lcfi454:                               // cfa = SP + 16 + VG * 336
+.Lcfi456:                               // cfa = SP + 16 + VG * 336
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xd0, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi455:                               // cfi(X28) = SP + 0
+.Lcfi457:                               // cfi(X28) = SP + 0
 	.cfi_escape 0x10, 0x1c, 0x06, 0x11, 0x00, 0x92, 0x1f, 0x00, 0x22
-.Lcfi456:                               // cfi(Z8) = SP + 16 + VG * 328
+.Lcfi458:                               // cfi(Z8) = SP + 16 + VG * 328
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc8, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi457:                               // cfi(Z9) = SP + 16 + VG * 320
+.Lcfi459:                               // cfi(Z9) = SP + 16 + VG * 320
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xc0, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi458:                               // cfi(Z10) = SP + 16 + VG * 312
+.Lcfi460:                               // cfi(Z10) = SP + 16 + VG * 312
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xb8, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi459:                               // cfi(Z11) = SP + 16 + VG * 304
+.Lcfi461:                               // cfi(Z11) = SP + 16 + VG * 304
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xb0, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi460:                               // cfi(Z12) = SP + 16 + VG * 296
+.Lcfi462:                               // cfi(Z12) = SP + 16 + VG * 296
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xa8, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi461:                               // cfi(Z13) = SP + 16 + VG * 288
+.Lcfi463:                               // cfi(Z13) = SP + 16 + VG * 288
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xa0, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi462:                               // cfi(Z14) = SP + 16 + VG * 280
+.Lcfi464:                               // cfi(Z14) = SP + 16 + VG * 280
 	.cfi_escape 0x10, 0x6e, 0x0e, 0x11, 0x98, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi463:                               // cfi(Z15) = SP + 16 + VG * 272
+.Lcfi465:                               // cfi(Z15) = SP + 16 + VG * 272
 	.cfi_escape 0x10, 0x6f, 0x0e, 0x11, 0x90, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi464:                               // cfi(Z16) = SP + 16 + VG * 264
+.Lcfi466:                               // cfi(Z16) = SP + 16 + VG * 264
 	.cfi_escape 0x10, 0x70, 0x0e, 0x11, 0x88, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi465:                               // cfi(Z17) = SP + 16 + VG * 256
+.Lcfi467:                               // cfi(Z17) = SP + 16 + VG * 256
 	.cfi_escape 0x10, 0x71, 0x0e, 0x11, 0x80, 0x02, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi466:                               // cfi(Z18) = SP + 16 + VG * 248
+.Lcfi468:                               // cfi(Z18) = SP + 16 + VG * 248
 	.cfi_escape 0x10, 0x72, 0x0e, 0x11, 0xf8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi467:                               // cfi(Z19) = SP + 16 + VG * 240
+.Lcfi469:                               // cfi(Z19) = SP + 16 + VG * 240
 	.cfi_escape 0x10, 0x73, 0x0e, 0x11, 0xf0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi468:                               // cfi(Z20) = SP + 16 + VG * 232
+.Lcfi470:                               // cfi(Z20) = SP + 16 + VG * 232
 	.cfi_escape 0x10, 0x74, 0x0e, 0x11, 0xe8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi469:                               // cfi(Z21) = SP + 16 + VG * 224
+.Lcfi471:                               // cfi(Z21) = SP + 16 + VG * 224
 	.cfi_escape 0x10, 0x75, 0x0e, 0x11, 0xe0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi470:                               // cfi(Z22) = SP + 16 + VG * 216
+.Lcfi472:                               // cfi(Z22) = SP + 16 + VG * 216
 	.cfi_escape 0x10, 0x76, 0x0e, 0x11, 0xd8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi471:                               // cfi(Z23) = SP + 16 + VG * 208
+.Lcfi473:                               // cfi(Z23) = SP + 16 + VG * 208
 	.cfi_escape 0x10, 0x77, 0x0e, 0x11, 0xd0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi472:                               // cfi(Z24) = SP + 16 + VG * 200
+.Lcfi474:                               // cfi(Z24) = SP + 16 + VG * 200
 	.cfi_escape 0x10, 0x78, 0x0e, 0x11, 0xc8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi473:                               // cfi(Z25) = SP + 16 + VG * 192
+.Lcfi475:                               // cfi(Z25) = SP + 16 + VG * 192
 	.cfi_escape 0x10, 0x79, 0x0e, 0x11, 0xc0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi474:                               // cfi(Z26) = SP + 16 + VG * 184
+.Lcfi476:                               // cfi(Z26) = SP + 16 + VG * 184
 	.cfi_escape 0x10, 0x7a, 0x0e, 0x11, 0xb8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi475:                               // cfi(Z27) = SP + 16 + VG * 176
+.Lcfi477:                               // cfi(Z27) = SP + 16 + VG * 176
 	.cfi_escape 0x10, 0x7b, 0x0e, 0x11, 0xb0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi476:                               // cfi(Z28) = SP + 16 + VG * 168
+.Lcfi478:                               // cfi(Z28) = SP + 16 + VG * 168
 	.cfi_escape 0x10, 0x7c, 0x0e, 0x11, 0xa8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi477:                               // cfi(Z29) = SP + 16 + VG * 160
+.Lcfi479:                               // cfi(Z29) = SP + 16 + VG * 160
 	.cfi_escape 0x10, 0x7d, 0x0e, 0x11, 0xa0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi478:                               // cfi(Z30) = SP + 16 + VG * 152
+.Lcfi480:                               // cfi(Z30) = SP + 16 + VG * 152
 	.cfi_escape 0x10, 0x7e, 0x0e, 0x11, 0x98, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi479:                               // cfi(Z31) = SP + 16 + VG * 144
+.Lcfi481:                               // cfi(Z31) = SP + 16 + VG * 144
 	.cfi_escape 0x10, 0x7f, 0x0e, 0x11, 0x90, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi480:                               // cfi(P4) = SP + 16 + VG * 7
+.Lcfi482:                               // cfi(P4) = SP + 16 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi481:                               // cfi(P5) = SP + 16 + VG * 6
+.Lcfi483:                               // cfi(P5) = SP + 16 + VG * 6
 	.cfi_escape 0x10, 0x35, 0x0d, 0x11, 0x06, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi482:                               // cfi(P6) = SP + 16 + VG * 5
+.Lcfi484:                               // cfi(P6) = SP + 16 + VG * 5
 	.cfi_escape 0x10, 0x36, 0x0d, 0x11, 0x05, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x10, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI65_0
 	adrp	x9, .LCPI65_1
@@ -15153,85 +15272,85 @@ xlgamma_u1:                             // @xlgamma_u1
 	str	x28, [sp, #-16]!        // 8-byte Folded Spill
 	stp	x29, x30, [sp, #16]     // 8-byte Folded Spill
 	add	x29, sp, #16            // =16
-.Lcfi483:
-	.cfi_def_cfa w29, 16
-.Lcfi484:
-	.cfi_offset w30, -8
 .Lcfi485:
-	.cfi_offset w29, -16
+	.cfi_def_cfa w29, 16
 .Lcfi486:
+	.cfi_offset w30, -8
+.Lcfi487:
+	.cfi_offset w29, -16
+.Lcfi488:
 	.cfi_offset w28, -32
-.Lcfi487:                               // cfi(Z8) = CFA + -16 + VG * 216
+.Lcfi489:                               // cfi(Z8) = CFA + -16 + VG * 216
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xd8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi488:                               // cfi(Z9) = CFA + -16 + VG * 208
+.Lcfi490:                               // cfi(Z9) = CFA + -16 + VG * 208
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi489:                               // cfi(Z10) = CFA + -16 + VG * 200
+.Lcfi491:                               // cfi(Z10) = CFA + -16 + VG * 200
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xc8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi490:                               // cfi(Z11) = CFA + -16 + VG * 192
+.Lcfi492:                               // cfi(Z11) = CFA + -16 + VG * 192
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi491:                               // cfi(Z12) = CFA + -16 + VG * 184
+.Lcfi493:                               // cfi(Z12) = CFA + -16 + VG * 184
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xb8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi492:                               // cfi(Z13) = CFA + -16 + VG * 176
+.Lcfi494:                               // cfi(Z13) = CFA + -16 + VG * 176
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xb0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi493:                               // cfi(Z14) = CFA + -16 + VG * 168
+.Lcfi495:                               // cfi(Z14) = CFA + -16 + VG * 168
 	.cfi_escape 0x10, 0x6e, 0x0e, 0x11, 0xa8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi494:                               // cfi(Z15) = CFA + -16 + VG * 160
+.Lcfi496:                               // cfi(Z15) = CFA + -16 + VG * 160
 	.cfi_escape 0x10, 0x6f, 0x0e, 0x11, 0xa0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi495:                               // cfi(Z16) = CFA + -16 + VG * 152
+.Lcfi497:                               // cfi(Z16) = CFA + -16 + VG * 152
 	.cfi_escape 0x10, 0x70, 0x0e, 0x11, 0x98, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi496:                               // cfi(Z17) = CFA + -16 + VG * 144
+.Lcfi498:                               // cfi(Z17) = CFA + -16 + VG * 144
 	.cfi_escape 0x10, 0x71, 0x0e, 0x11, 0x90, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi497:                               // cfi(Z18) = CFA + -16 + VG * 136
+.Lcfi499:                               // cfi(Z18) = CFA + -16 + VG * 136
 	.cfi_escape 0x10, 0x72, 0x0e, 0x11, 0x88, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi498:                               // cfi(Z19) = CFA + -16 + VG * 128
+.Lcfi500:                               // cfi(Z19) = CFA + -16 + VG * 128
 	.cfi_escape 0x10, 0x73, 0x0e, 0x11, 0x80, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi499:                               // cfi(Z20) = CFA + -16 + VG * 120
+.Lcfi501:                               // cfi(Z20) = CFA + -16 + VG * 120
 	.cfi_escape 0x10, 0x74, 0x0e, 0x11, 0xf8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi500:                               // cfi(Z21) = CFA + -16 + VG * 112
+.Lcfi502:                               // cfi(Z21) = CFA + -16 + VG * 112
 	.cfi_escape 0x10, 0x75, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi501:                               // cfi(Z22) = CFA + -16 + VG * 104
+.Lcfi503:                               // cfi(Z22) = CFA + -16 + VG * 104
 	.cfi_escape 0x10, 0x76, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi502:                               // cfi(Z23) = CFA + -16 + VG * 96
+.Lcfi504:                               // cfi(Z23) = CFA + -16 + VG * 96
 	.cfi_escape 0x10, 0x77, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi503:                               // cfi(Z24) = CFA + -16 + VG * 88
+.Lcfi505:                               // cfi(Z24) = CFA + -16 + VG * 88
 	.cfi_escape 0x10, 0x78, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi504:                               // cfi(Z25) = CFA + -16 + VG * 80
+.Lcfi506:                               // cfi(Z25) = CFA + -16 + VG * 80
 	.cfi_escape 0x10, 0x79, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi505:                               // cfi(Z26) = CFA + -16 + VG * 72
+.Lcfi507:                               // cfi(Z26) = CFA + -16 + VG * 72
 	.cfi_escape 0x10, 0x7a, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi506:                               // cfi(Z27) = CFA + -16 + VG * 64
+.Lcfi508:                               // cfi(Z27) = CFA + -16 + VG * 64
 	.cfi_escape 0x10, 0x7b, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi507:                               // cfi(Z28) = CFA + -16 + VG * 56
+.Lcfi509:                               // cfi(Z28) = CFA + -16 + VG * 56
 	.cfi_escape 0x10, 0x7c, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi508:                               // cfi(Z29) = CFA + -16 + VG * 48
+.Lcfi510:                               // cfi(Z29) = CFA + -16 + VG * 48
 	.cfi_escape 0x10, 0x7d, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi509:                               // cfi(Z30) = CFA + -16 + VG * 40
+.Lcfi511:                               // cfi(Z30) = CFA + -16 + VG * 40
 	.cfi_escape 0x10, 0x7e, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi510:                               // cfi(Z31) = CFA + -16 + VG * 32
+.Lcfi512:                               // cfi(Z31) = CFA + -16 + VG * 32
 	.cfi_escape 0x10, 0x7f, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi511:                               // cfi(P4) = CFA + -16 + VG * 23
+.Lcfi513:                               // cfi(P4) = CFA + -16 + VG * 23
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x17, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi512:                               // cfi(P5) = CFA + -16 + VG * 22
+.Lcfi514:                               // cfi(P5) = CFA + -16 + VG * 22
 	.cfi_escape 0x10, 0x35, 0x0d, 0x11, 0x16, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi513:                               // cfi(P6) = CFA + -16 + VG * 21
+.Lcfi515:                               // cfi(P6) = CFA + -16 + VG * 21
 	.cfi_escape 0x10, 0x36, 0x0d, 0x11, 0x15, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi514:                               // cfi(P7) = CFA + -16 + VG * 20
+.Lcfi516:                               // cfi(P7) = CFA + -16 + VG * 20
 	.cfi_escape 0x10, 0x37, 0x0d, 0x11, 0x14, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi515:                               // cfi(P8) = CFA + -16 + VG * 19
+.Lcfi517:                               // cfi(P8) = CFA + -16 + VG * 19
 	.cfi_escape 0x10, 0x38, 0x0d, 0x11, 0x13, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi516:                               // cfi(P9) = CFA + -16 + VG * 18
+.Lcfi518:                               // cfi(P9) = CFA + -16 + VG * 18
 	.cfi_escape 0x10, 0x39, 0x0d, 0x11, 0x12, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi517:                               // cfi(P10) = CFA + -16 + VG * 17
+.Lcfi519:                               // cfi(P10) = CFA + -16 + VG * 17
 	.cfi_escape 0x10, 0x3a, 0x0d, 0x11, 0x11, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi518:                               // cfi(P11) = CFA + -16 + VG * 16
+.Lcfi520:                               // cfi(P11) = CFA + -16 + VG * 16
 	.cfi_escape 0x10, 0x3b, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi519:                               // cfi(P12) = CFA + -16 + VG * 15
+.Lcfi521:                               // cfi(P12) = CFA + -16 + VG * 15
 	.cfi_escape 0x10, 0x3c, 0x0d, 0x11, 0x0f, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi520:                               // cfi(P13) = CFA + -16 + VG * 14
+.Lcfi522:                               // cfi(P13) = CFA + -16 + VG * 14
 	.cfi_escape 0x10, 0x3d, 0x0d, 0x11, 0x0e, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi521:                               // cfi(P14) = CFA + -16 + VG * 13
+.Lcfi523:                               // cfi(P14) = CFA + -16 + VG * 13
 	.cfi_escape 0x10, 0x3e, 0x0d, 0x11, 0x0d, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
-.Lcfi522:                               // cfi(P15) = CFA + -16 + VG * 12
+.Lcfi524:                               // cfi(P15) = CFA + -16 + VG * 12
 	.cfi_escape 0x10, 0x3f, 0x0d, 0x11, 0x0c, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1d, 0x00, 0x22
 	str	z0, [x29, #3, mul vl]   // 16-byte Folded Spill
 	bl	gammak
@@ -15679,55 +15798,55 @@ xerf_u1:                                // @xerf_u1
 	str	z29, [sp, #3, mul vl]
 	str	z30, [sp, #2, mul vl]
 	str	z31, [sp, #1, mul vl]
-.Lcfi523:                               // cfa = SP + 0 + VG * 200
+.Lcfi525:                               // cfa = SP + 0 + VG * 200
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xc8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi524:                               // cfi(Z8) = SP + 0 + VG * 192
+.Lcfi526:                               // cfi(Z8) = SP + 0 + VG * 192
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xc0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi525:                               // cfi(Z9) = SP + 0 + VG * 184
+.Lcfi527:                               // cfi(Z9) = SP + 0 + VG * 184
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xb8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi526:                               // cfi(Z10) = SP + 0 + VG * 176
+.Lcfi528:                               // cfi(Z10) = SP + 0 + VG * 176
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xb0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi527:                               // cfi(Z11) = SP + 0 + VG * 168
+.Lcfi529:                               // cfi(Z11) = SP + 0 + VG * 168
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xa8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi528:                               // cfi(Z12) = SP + 0 + VG * 160
+.Lcfi530:                               // cfi(Z12) = SP + 0 + VG * 160
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xa0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi529:                               // cfi(Z13) = SP + 0 + VG * 152
+.Lcfi531:                               // cfi(Z13) = SP + 0 + VG * 152
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0x98, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi530:                               // cfi(Z14) = SP + 0 + VG * 144
+.Lcfi532:                               // cfi(Z14) = SP + 0 + VG * 144
 	.cfi_escape 0x10, 0x6e, 0x0e, 0x11, 0x90, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi531:                               // cfi(Z15) = SP + 0 + VG * 136
+.Lcfi533:                               // cfi(Z15) = SP + 0 + VG * 136
 	.cfi_escape 0x10, 0x6f, 0x0e, 0x11, 0x88, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi532:                               // cfi(Z16) = SP + 0 + VG * 128
+.Lcfi534:                               // cfi(Z16) = SP + 0 + VG * 128
 	.cfi_escape 0x10, 0x70, 0x0e, 0x11, 0x80, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi533:                               // cfi(Z17) = SP + 0 + VG * 120
+.Lcfi535:                               // cfi(Z17) = SP + 0 + VG * 120
 	.cfi_escape 0x10, 0x71, 0x0e, 0x11, 0xf8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi534:                               // cfi(Z18) = SP + 0 + VG * 112
+.Lcfi536:                               // cfi(Z18) = SP + 0 + VG * 112
 	.cfi_escape 0x10, 0x72, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi535:                               // cfi(Z19) = SP + 0 + VG * 104
+.Lcfi537:                               // cfi(Z19) = SP + 0 + VG * 104
 	.cfi_escape 0x10, 0x73, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi536:                               // cfi(Z20) = SP + 0 + VG * 96
+.Lcfi538:                               // cfi(Z20) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x74, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi537:                               // cfi(Z21) = SP + 0 + VG * 88
+.Lcfi539:                               // cfi(Z21) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x75, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi538:                               // cfi(Z22) = SP + 0 + VG * 80
+.Lcfi540:                               // cfi(Z22) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x76, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi539:                               // cfi(Z23) = SP + 0 + VG * 72
+.Lcfi541:                               // cfi(Z23) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x77, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi540:                               // cfi(Z24) = SP + 0 + VG * 64
+.Lcfi542:                               // cfi(Z24) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x78, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi541:                               // cfi(Z25) = SP + 0 + VG * 56
+.Lcfi543:                               // cfi(Z25) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x79, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi542:                               // cfi(Z26) = SP + 0 + VG * 48
+.Lcfi544:                               // cfi(Z26) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x7a, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi543:                               // cfi(Z27) = SP + 0 + VG * 40
+.Lcfi545:                               // cfi(Z27) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x7b, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi544:                               // cfi(Z28) = SP + 0 + VG * 32
+.Lcfi546:                               // cfi(Z28) = SP + 0 + VG * 32
 	.cfi_escape 0x10, 0x7c, 0x0d, 0x11, 0x20, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi545:                               // cfi(Z29) = SP + 0 + VG * 24
+.Lcfi547:                               // cfi(Z29) = SP + 0 + VG * 24
 	.cfi_escape 0x10, 0x7d, 0x0d, 0x11, 0x18, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi546:                               // cfi(Z30) = SP + 0 + VG * 16
+.Lcfi548:                               // cfi(Z30) = SP + 0 + VG * 16
 	.cfi_escape 0x10, 0x7e, 0x0d, 0x11, 0x10, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi547:                               // cfi(Z31) = SP + 0 + VG * 8
+.Lcfi549:                               // cfi(Z31) = SP + 0 + VG * 8
 	.cfi_escape 0x10, 0x7f, 0x0d, 0x11, 0x08, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI67_0
 	mov	z2.d, z0.d
@@ -16511,57 +16630,57 @@ xerfc_u15:                              // @xerfc_u15
 	str	z31, [sp, #4, mul vl]
 	addvl	sp, sp, #-1
 	str	p4, [sp, #7, mul vl]
-.Lcfi548:                               // cfa = SP + 0 + VG * 232
+.Lcfi550:                               // cfa = SP + 0 + VG * 232
 	.cfi_escape 0x0f, 0x0e, 0x11, 0xe8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi549:                               // cfi(Z8) = SP + 0 + VG * 224
+.Lcfi551:                               // cfi(Z8) = SP + 0 + VG * 224
 	.cfi_escape 0x10, 0x68, 0x0e, 0x11, 0xe0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi550:                               // cfi(Z9) = SP + 0 + VG * 216
+.Lcfi552:                               // cfi(Z9) = SP + 0 + VG * 216
 	.cfi_escape 0x10, 0x69, 0x0e, 0x11, 0xd8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi551:                               // cfi(Z10) = SP + 0 + VG * 208
+.Lcfi553:                               // cfi(Z10) = SP + 0 + VG * 208
 	.cfi_escape 0x10, 0x6a, 0x0e, 0x11, 0xd0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi552:                               // cfi(Z11) = SP + 0 + VG * 200
+.Lcfi554:                               // cfi(Z11) = SP + 0 + VG * 200
 	.cfi_escape 0x10, 0x6b, 0x0e, 0x11, 0xc8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi553:                               // cfi(Z12) = SP + 0 + VG * 192
+.Lcfi555:                               // cfi(Z12) = SP + 0 + VG * 192
 	.cfi_escape 0x10, 0x6c, 0x0e, 0x11, 0xc0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi554:                               // cfi(Z13) = SP + 0 + VG * 184
+.Lcfi556:                               // cfi(Z13) = SP + 0 + VG * 184
 	.cfi_escape 0x10, 0x6d, 0x0e, 0x11, 0xb8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi555:                               // cfi(Z14) = SP + 0 + VG * 176
+.Lcfi557:                               // cfi(Z14) = SP + 0 + VG * 176
 	.cfi_escape 0x10, 0x6e, 0x0e, 0x11, 0xb0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi556:                               // cfi(Z15) = SP + 0 + VG * 168
+.Lcfi558:                               // cfi(Z15) = SP + 0 + VG * 168
 	.cfi_escape 0x10, 0x6f, 0x0e, 0x11, 0xa8, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi557:                               // cfi(Z16) = SP + 0 + VG * 160
+.Lcfi559:                               // cfi(Z16) = SP + 0 + VG * 160
 	.cfi_escape 0x10, 0x70, 0x0e, 0x11, 0xa0, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi558:                               // cfi(Z17) = SP + 0 + VG * 152
+.Lcfi560:                               // cfi(Z17) = SP + 0 + VG * 152
 	.cfi_escape 0x10, 0x71, 0x0e, 0x11, 0x98, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi559:                               // cfi(Z18) = SP + 0 + VG * 144
+.Lcfi561:                               // cfi(Z18) = SP + 0 + VG * 144
 	.cfi_escape 0x10, 0x72, 0x0e, 0x11, 0x90, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi560:                               // cfi(Z19) = SP + 0 + VG * 136
+.Lcfi562:                               // cfi(Z19) = SP + 0 + VG * 136
 	.cfi_escape 0x10, 0x73, 0x0e, 0x11, 0x88, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi561:                               // cfi(Z20) = SP + 0 + VG * 128
+.Lcfi563:                               // cfi(Z20) = SP + 0 + VG * 128
 	.cfi_escape 0x10, 0x74, 0x0e, 0x11, 0x80, 0x01, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi562:                               // cfi(Z21) = SP + 0 + VG * 120
+.Lcfi564:                               // cfi(Z21) = SP + 0 + VG * 120
 	.cfi_escape 0x10, 0x75, 0x0e, 0x11, 0xf8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi563:                               // cfi(Z22) = SP + 0 + VG * 112
+.Lcfi565:                               // cfi(Z22) = SP + 0 + VG * 112
 	.cfi_escape 0x10, 0x76, 0x0e, 0x11, 0xf0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi564:                               // cfi(Z23) = SP + 0 + VG * 104
+.Lcfi566:                               // cfi(Z23) = SP + 0 + VG * 104
 	.cfi_escape 0x10, 0x77, 0x0e, 0x11, 0xe8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi565:                               // cfi(Z24) = SP + 0 + VG * 96
+.Lcfi567:                               // cfi(Z24) = SP + 0 + VG * 96
 	.cfi_escape 0x10, 0x78, 0x0e, 0x11, 0xe0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi566:                               // cfi(Z25) = SP + 0 + VG * 88
+.Lcfi568:                               // cfi(Z25) = SP + 0 + VG * 88
 	.cfi_escape 0x10, 0x79, 0x0e, 0x11, 0xd8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi567:                               // cfi(Z26) = SP + 0 + VG * 80
+.Lcfi569:                               // cfi(Z26) = SP + 0 + VG * 80
 	.cfi_escape 0x10, 0x7a, 0x0e, 0x11, 0xd0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi568:                               // cfi(Z27) = SP + 0 + VG * 72
+.Lcfi570:                               // cfi(Z27) = SP + 0 + VG * 72
 	.cfi_escape 0x10, 0x7b, 0x0e, 0x11, 0xc8, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi569:                               // cfi(Z28) = SP + 0 + VG * 64
+.Lcfi571:                               // cfi(Z28) = SP + 0 + VG * 64
 	.cfi_escape 0x10, 0x7c, 0x0e, 0x11, 0xc0, 0x00, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi570:                               // cfi(Z29) = SP + 0 + VG * 56
+.Lcfi572:                               // cfi(Z29) = SP + 0 + VG * 56
 	.cfi_escape 0x10, 0x7d, 0x0d, 0x11, 0x38, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi571:                               // cfi(Z30) = SP + 0 + VG * 48
+.Lcfi573:                               // cfi(Z30) = SP + 0 + VG * 48
 	.cfi_escape 0x10, 0x7e, 0x0d, 0x11, 0x30, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi572:                               // cfi(Z31) = SP + 0 + VG * 40
+.Lcfi574:                               // cfi(Z31) = SP + 0 + VG * 40
 	.cfi_escape 0x10, 0x7f, 0x0d, 0x11, 0x28, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
-.Lcfi573:                               // cfi(P4) = SP + 0 + VG * 7
+.Lcfi575:                               // cfi(P4) = SP + 0 + VG * 7
 	.cfi_escape 0x10, 0x34, 0x0d, 0x11, 0x07, 0x92, 0x2e, 0x00, 0x1e, 0x11, 0x00, 0x22, 0x92, 0x1f, 0x00, 0x22
 	adrp	x8, .LCPI68_0
 	mov	z2.d, z0.d
