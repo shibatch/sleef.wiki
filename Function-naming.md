@@ -1,6 +1,8 @@
 # Naming
 
-Human-friendly name : \<atr\>\_\<brand\>\_\<C99name\>\<type\>\<vlen\>
+Human-friendly name : \<atr\>\_\<brand\>\_\<C99name\>[\<type\>\<vlen\>]
+
+example : cd9inu3z\_Sleef\_sin
 
 example : cd9inu3z\_Sleef\_sind2
 
@@ -8,6 +10,19 @@ Compiler-friendly name : \_ZGV\<arch\>[M|N]\<VLEN\>\<input parameters\>\_\<atr\>
 
 example : _ZGVbN2v\_cd9inu3z\_Sleef\_sin
 
+Sleef exports the following names
+
+```
+cdainu3z_Sleef_sin
+cdainu3z_Sleef_sind1
+cdainu3z_Sleef_sind1_u35
+cdainu3z_Sleef_sind1_u35sse4
+
+cdainu3z_Sleef_sind2
+cdainu3z_Sleef_sind2_u35
+cdainu3z_Sleef_sind2_u35sse4
+_ZGVbN2v_cd9inu3z_Sleef_sin
+```
 
 ## Attributes
 
