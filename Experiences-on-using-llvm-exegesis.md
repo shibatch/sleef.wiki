@@ -11,7 +11,8 @@ I would like to share my experiences, since I could not find any report on using
 I mainly use Ubuntu OS for code development. I have computers on which Ubuntu 18.04 is installed.
 llvm-exegesis is automatically installed when llvm is installed via apt-get.
 However, it refuses to run saying "LLVM ERROR: cannot initialize libpfm"
-So, I decided to build llvm-8.0.0.
+
+So, I decided to build llvm-8.0.0 myself.
 After building and installing llvm-8.0.0 to the local hard drive, it started working.
 
 ```
