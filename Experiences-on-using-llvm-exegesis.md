@@ -2,7 +2,7 @@
 
 In this page, I would like to write my small experiences on using llvm-exegesis.
 
-It is a small tool pertaining to llvm. According to the [description page](https://llvm.org/docs/CommandGuide/llvm-exegesis.html), it is a benchmarking tool for measuring host machine instruction characteristics like latency, throughput, or port decomposition.
+It is a small tool pertaining to llvm. According to the [description page](https://llvm.org/docs/CommandGuide/llvm-exegesis.html), it is a benchmarking tool for measuring host machine instruction characteristics like latency, throughput, or port decomposition. [This](https://github.com/google/EXEgesis) is the github project page, and [here](https://docs.google.com/presentation/d/1lttdt7Q3SpxGCqC9KYLEK50n9WNJiJ9kw9rXVxeaFKU/preview?slide=id.g6571e2aaf_0_95) is a set of slides that looks like the best explanation of the tool.
 
 I would like to share my experiences, since I could not find any report on using this tool.
 
@@ -105,3 +105,7 @@ info:            ''
 assembled_snippet: 4883EC10C7042442000000C744240400000000C744240800000000C744240C0000000062F17E086F0C244883C410C5F05917C5EB7CDA4883C710C5F05917C5EB7CDA4883C710C5F05917C5EB7CDA4883C710C5F05917C5EB7CDA4883C710C5F05917C5EB7CDA4883C710C5F05917C3
 ...
 ```
+
+# First analysis
+
+So far so good. Now I want to try analyzing more practical code.
