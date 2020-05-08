@@ -33,6 +33,9 @@ void srgb2linear(void) {
 }
 ```
 
+[gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/aPALoM)
+[clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/wAuT_U)
+
 ### Finding roots of cubic equations
 More complicated than the previous one.
 Conditional selection from two values.
