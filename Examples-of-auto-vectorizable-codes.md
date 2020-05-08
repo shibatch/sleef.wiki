@@ -35,6 +35,7 @@ void srgb2linear(void) {
 
 * [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/aPALoM)
 * [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/wAuT_U)
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/Lx-9MA)
 
 ### Finding roots of cubic equations
 More complicated than the previous one.
@@ -101,6 +102,7 @@ int main(int argc, char **argv) {
 
 * [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/E2gjyE)
 * [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/QXmo9p)
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/rgFnh-)
 
 ### Generating Dini's surface
 The compiled code may call sincos.
@@ -133,6 +135,7 @@ void diniSurface(double a, double b) {
 
 * [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/iPOdSq)
 * [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/z8V3ym)
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/XkJw-m)
 
 ### Factorial approximation formula by Peter Luschny
 Calls to pow may be removed.
@@ -173,6 +176,7 @@ int main(int argc, char **argv) {
     printf("%.20g, %.20g\n", out[i], gamma(in[i]+1));
 }
 ```
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/AtElGT)
 
 ### Evaluate Si(x) with Runge-Kutta method
 I couldn't make gcc or clang vectorize this code, while Intel Compiler does.
@@ -210,6 +214,7 @@ void runge4N() {
     out[i] = runge4(1, 0.9460830703671830149413, in[i]);
 }
 ```
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/c7rL3w)
 
 ### Evaluate tanh(x) with Runge-Kutta method
 It seems still hard without a mathlib call.
@@ -254,6 +259,7 @@ int main(int argc, char **argv)
   for(int i = 0; i < N; i++) printf("%.20g %.20g\n", tanh(in[i]), out[i]);
 }
 ```
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/3bWLCt)
 
 ### Unrolled 4x4 matrix inversion
 Surprisingly large variation in the generated codes can be seen.
@@ -317,3 +323,4 @@ double inv4(double * __restrict__ r, double * __restrict__ m) {
 ```
 * [gcc-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/LP7DkN)
 * [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/EP9fKw)
+* [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/6b-T5b)
