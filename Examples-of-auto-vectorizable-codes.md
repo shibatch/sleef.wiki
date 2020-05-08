@@ -33,8 +33,8 @@ void srgb2linear(void) {
 }
 ```
 
-[gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/aPALoM)
-[clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/wAuT_U)
+* [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/aPALoM)
+* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/wAuT_U)
 
 ### Finding roots of cubic equations
 More complicated than the previous one.
@@ -99,6 +99,9 @@ int main(int argc, char **argv) {
 }
 ```
 
+* [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/E2gjyE)
+* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/QXmo9p)
+
 ### Generating Dini's surface
 The compiled code may call sincos.
 ```
@@ -127,6 +130,9 @@ void diniSurface(double a, double b) {
   }
 }
 ```
+
+* [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/iPOdSq)
+* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/z8V3ym)
 
 ### Factorial approximation formula by Peter Luschny
 Calls to pow may be removed.
@@ -309,3 +315,5 @@ double inv4(double * __restrict__ r, double * __restrict__ m) {
     return d0123_0123;
 }
 ```
+* [gcc-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/LP7DkN)
+* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/EP9fKw)
