@@ -1,4 +1,4 @@
-These codes are provided for checking how compilers vecotorize source codes.
+These codes are provided for checking how compilers vectorize source codes.
 These codes are not meant for practical use.
 Try compiling them at [Compiler Explorer](https://godbolt.org/).
 All source codes in this page are in public domain unless otherwise stated.
