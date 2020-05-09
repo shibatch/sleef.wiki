@@ -1,4 +1,4 @@
-These codes are provided for checking how compilers vecotorize a source code.
+These codes are provided for checking how compilers vecotorize source codes.
 These codes are not meant for practical use.
 Try compiling them at [Compiler Explorer](https://godbolt.org/).
 All source codes in this page are in public domain unless otherwise stated.
@@ -262,8 +262,6 @@ int main(int argc, char **argv)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/3bWLCt)
 
 ### Unrolled 4x4 matrix inversion
-Surprisingly large variation in the generated codes can be seen.
-Do not forget to specify -ffast-math.
 ```
 double inv4(double * __restrict__ r, double * __restrict__ m) {
     const int N = 4;
