@@ -80,7 +80,7 @@ static inline double divide(double x, double y) {
 
 ```
 
-The following code is for reciprocal approximation.
+The following code is for 7.5-bit accuracy reciprocal approximation.
 
 ```
 float aprxrec(float x) {
