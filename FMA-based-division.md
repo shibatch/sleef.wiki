@@ -17,7 +17,7 @@ static double mulsign(double x, double y) {
   return cnvx.f;
 }
 
-static inline double divide(double x, double y) {
+double divide(double x, double y) {
   union {
     double f;
     uint64_t ul;
