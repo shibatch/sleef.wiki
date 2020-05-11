@@ -79,3 +79,28 @@ static inline double divide(double x, double y) {
 }
 
 ```
+
+The following code is for reciprocal approximation.
+
+```
+float aprxrec(float x) {
+  union {
+    float f;
+    uint32_t ul;
+  } u;
+  u.f = x;
+  int32_t i = u.ul & 0x7fffff;
+  u.ul = 0x7f000000 - u.ul;
+
+  i >>= 8;
+
+  int d;
+  d = (8432 * i - 763081686) >> 14;
+  d = (d * i + 982096282) >> 15;
+  d = (d * i - 2075152) >> 7;
+
+  u.ul -= d;
+
+  return u.f;
+}
+```
