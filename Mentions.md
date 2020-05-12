@@ -1,3 +1,5 @@
+* [Using Burst Compiler to Optimize for Android - Unite Now](https://youtu.be/WnJV6J-taIM?t=426) (May, 2020)
+* [Analyzing Burst generated assemblies](https://gametorrahod.com/analyzing-burst-generated-assemblies/) (April, 2019)
 * [Unity at GDC - C# Sharp to Machine Code](https://youtu.be/NF6kcNS6U80?t=2281) (Mar 30, 2018)
 * [GOING ARM A CODE PERSPECTIVE, ISC18](http://www.goingarm.com/slides/2018/ISC2018/20180628_Going_ARM_CEA.pdf) (2018)
 * [Arm HPC Ecosystem update, Arm Supercomputing at SC17](https://youtu.be/y_6uOXQR_UQ?t=705) (2017)
