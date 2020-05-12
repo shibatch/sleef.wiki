@@ -19,3 +19,13 @@ __mmask16 bug(vmask2 a, vmask2 b) {
   return _mm512_kand(_mm512_cmp_epi64_mask(b.y, a.y, _MM_CMPINT_EQ), _mm512_cmp_epi64_mask(b.x, a.x, _MM_CMPINT_EQ));
 }
 ```
+
+* The following source code generates an internal compiler error with gcc-4.8.
+```
+typedef long double vlongdouble __attribute__((vector_size(sizeof(long double)*2)));
+vlongdouble vcast_vl_l(long double d) { return (vlongdouble) { d, d }; }
+
+int main() {
+  vlongdouble vld = vcast_vl_l(0);
+}
+```
