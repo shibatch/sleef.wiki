@@ -168,6 +168,8 @@ int main(int argc, char **argv) {
     printf("%.20g, %.20g\n", out[i], gamma(in[i]+1));
 }
 ```
+* [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/-_V2PN)
+* [clang-10 -march=knl -O3 -ffast-math -fveclib=SVML](https://godbolt.org/z/pcZ3eS)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/AtElGT)
 
 ### Evaluate Si(x) with Runge-Kutta method
