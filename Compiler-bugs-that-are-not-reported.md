@@ -1,4 +1,6 @@
-Compilation of the following code
+This page shows source codes that triggers compiler bugs. I am too lazy to report them.
+
+* Compilation of the following code
 does not finish with clang version 9.0.0-2~ubuntu18.04.2
 ```
 // clang-9 -O -mavx512f clang9bug.c -S
