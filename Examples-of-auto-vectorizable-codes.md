@@ -3,14 +3,6 @@ These codes are not meant for practical use.
 Try compiling them at [Compiler Explorer](https://godbolt.org/).
 All source codes in this page are in public domain unless otherwise stated.
 
-Suggested compiler options :
-```
-gcc: -mavx2 -O3 -ffast-math -mveclibabi=svml 
-gcc: -mavx2 -O3 -fno-math-errno -fno-trapping-math
-clang: -mavx2 -O3 -fno-honor-nans -fno-math-errno -fno-trapping-math
-icc: -xCORE-AVX2 -ffast-math -O3
-```
-
 ### SRGB to linear image conversion
 Just a simple example.
 ```
@@ -34,7 +26,7 @@ void srgb2linear(void) {
 ```
 
 * [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/aPALoM)
-* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/wAuT_U)
+* [clang-10 -march=knl -O3 -ffast-math -fveclib=SVML](https://godbolt.org/z/KRfKFk)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/Lx-9MA)
 
 ### Finding roots of cubic equations
@@ -101,7 +93,7 @@ int main(int argc, char **argv) {
 ```
 
 * [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/E2gjyE)
-* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/QXmo9p)
+* [clang-10 -march=knl -O3 -ffast-math -fveclib=SVML](https://godbolt.org/z/fNwp3f)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/rgFnh-)
 
 ### Generating Dini's surface
@@ -134,7 +126,7 @@ void diniSurface(double a, double b) {
 ```
 
 * [gcc-10 -march=knl -O3 -ffast-math -mveclibabi=svml](https://godbolt.org/z/iPOdSq)
-* [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/z8V3ym)
+* [clang-10 -march=knl -O3 -ffast-math -fveclib=SVML](https://godbolt.org/z/rrqhut)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/XkJw-m)
 
 ### Factorial approximation formula by Peter Luschny
