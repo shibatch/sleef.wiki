@@ -1,4 +1,4 @@
-This page shows source codes that triggers compiler bugs. I have not reported them because I am too lazy.
+This page shows source codes that triggers compiler bugs. I have not reported them because I am too lazy. Those bugs seem to be fixed in the latest releases of the compilers.
 
 * Compilation of the following code
 does not finish with clang version 9.0.0-2~ubuntu18.04.2
