@@ -318,6 +318,11 @@ double inv4(double * __restrict__ r, double * __restrict__ m) {
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/6b-T5b)
 
 ### Auto-vectorizing extern functions
+
+Clang-10 does not support vectorizing extern functions.
+gcc-10 vectorizes calls to func0, but not func1.
+icc-19 vectorizes calls to both functions.
+
 ```
 #pragma omp declare simd notinbranch
 double func0(double x, double y);
