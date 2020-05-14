@@ -256,6 +256,7 @@ int main(int argc, char **argv)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/3bWLCt)
 
 ### Unrolled 4x4 matrix inversion
+This is for testing the SLP vectorizers. The results are disappointing.
 ```
 double inv4(double * __restrict__ r, double * __restrict__ m) {
     const int N = 4;
