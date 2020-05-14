@@ -316,3 +316,40 @@ double inv4(double * __restrict__ r, double * __restrict__ m) {
 * [gcc-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/LP7DkN)
 * [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/EP9fKw)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/6b-T5b)
+
+### Auto-vectorizing extern functions
+```
+#pragma omp declare simd notinbranch
+double func0(double x, double y);
+
+#pragma omp declare simd linear(r:1) notinbranch
+void func1(double *r, double x, double y);
+
+static double func2(double x, double y) {
+  double t;
+  func1(&t, x, y);
+  return t;
+}
+
+//
+
+#define N 1024
+__attribute__ ((__aligned__(256))) double a[N];
+__attribute__ ((__aligned__(256))) double b[N];
+__attribute__ ((__aligned__(256))) double c[N];
+
+void foo(void) {
+  int i;
+
+#pragma omp parallel for simd
+  for (i = 0; i < N; i++)
+    a[i] = func0(b[i], c[i]);
+
+#pragma omp parallel for simd
+  for (i = 0; i < N; i++)
+    c[i] = func2(a[i], b[i]);
+}
+```
+* [gcc-10 -fopenmp -march=knl -O3](https://godbolt.org/z/Ei_GSg)
+* [clang-10 -fopenmp -march=knl -O3](https://godbolt.org/z/FmPXaJ)
+* [icc-19 -fopenmp -march=knl -O3](https://godbolt.org/z/TdcCmB)
