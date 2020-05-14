@@ -320,8 +320,8 @@ double inv4(double * __restrict__ r, double * __restrict__ m) {
 
 ### Auto-vectorizing calls to extern functions
 
-Clang-10 does not support vectorizing calls to extern functions.
-gcc-10 vectorizes calls to func0, but not func1.
+clang-10 does not support vectorizing calls to extern functions.
+gcc-10 vectorizes calls to func0, but not func1. Adding an inline attribute to func2 does not change the result.
 icc-19 vectorizes calls to both functions.
 
 ```
