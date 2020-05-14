@@ -317,9 +317,9 @@ double inv4(double * __restrict__ r, double * __restrict__ m) {
 * [clang-10 -march=knl -O3 -ffast-math](https://godbolt.org/z/EP9fKw)
 * [icc-19 -xMIC-AVX512 -O3 -ffast-math](https://godbolt.org/z/6b-T5b)
 
-### Auto-vectorizing extern functions
+### Auto-vectorizing calls to extern functions
 
-Clang-10 does not support vectorizing extern functions.
+Clang-10 does not support vectorizing calls to extern functions.
 gcc-10 vectorizes calls to func0, but not func1.
 icc-19 vectorizes calls to both functions.
 
