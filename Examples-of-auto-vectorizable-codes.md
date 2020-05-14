@@ -339,9 +339,7 @@ static double func2(double x, double y) {
 //
 
 #define N 1024
-__attribute__ ((__aligned__(256))) double a[N];
-__attribute__ ((__aligned__(256))) double b[N];
-__attribute__ ((__aligned__(256))) double c[N];
+__attribute__ ((__aligned__(256))) double a[N], b[N], c[N];
 
 void foo(void) {
   int i;
@@ -355,6 +353,6 @@ void foo(void) {
     c[i] = func2(a[i], b[i]);
 }
 ```
-* [gcc-10 -fopenmp -march=knl -O3](https://godbolt.org/z/Ei_GSg)
-* [clang-10 -fopenmp -march=knl -O3](https://godbolt.org/z/FmPXaJ)
-* [icc-19 -fopenmp -march=knl -O3](https://godbolt.org/z/TdcCmB)
+* [gcc-10 -fopenmp-simd -march=knl -O3](https://godbolt.org/z/AD4W_R)
+* [clang-10 -fopenmp-simd -march=knl -O3](https://godbolt.org/z/JtigfK)
+* [icc-19 -fopenmp-simd -march=knl -O3](https://godbolt.org/z/S7qEDd)
