@@ -357,3 +357,8 @@ void foo(void) {
 * [gcc-10 -fopenmp-simd -march=knl -O3](https://godbolt.org/z/AD4W_R)
 * [clang-10 -fopenmp-simd -march=knl -O3](https://godbolt.org/z/JtigfK)
 * [icc-19 -fopenmp-simd -march=knl -O3](https://godbolt.org/z/S7qEDd)
+
+
+## Interesting reads
+
+* [Significant performance improvements in GCC 10 through Vectorization and In-lining](https://community.arm.com/developer/tools-software/tools/b/tools-software-ides-blog/posts/gcc-10-better-and-faster)
