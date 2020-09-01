@@ -1,3 +1,4 @@
+* [Optimizing software in C++](https://www.agner.org/optimize/optimizing_cpp.pdf) (2020)
 * [Using Burst Compiler to Optimize for Android - Unite Now](https://youtu.be/WnJV6J-taIM?t=426) (May, 2020)
 * [Hacker News](https://news.ycombinator.com/item?id=22216449) (Feb, 2020)
 * [Analyzing Burst generated assemblies](https://gametorrahod.com/analyzing-burst-generated-assemblies/) (April, 2019)
