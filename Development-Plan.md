@@ -1,14 +1,13 @@
 * GPGPU support
+  * CUDA is now supported
+  * OpenCL support will be added
 
 * 16-bit support
 
 * Scalar dispatcher
 
 * Complete the quad-precision library
-  * Renew the API
+  * Remaining functions : nextafter, error functions and gamma functions
   * libquadmath-compatibility
   * C++ class files
 
-* Add support for more operating systems
-  * Android
-  * iOS
