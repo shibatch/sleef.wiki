@@ -12,3 +12,6 @@
 * [Examples of auto-vectorizable codes](https://github.com/shibatch/sleef/wiki/Examples-of-auto-vectorizable-codes)
 * [Experiences on using llvm exegesis](https://github.com/shibatch/sleef/wiki/Experiences-on-using-llvm-exegesis)
 
+### Links to external pages
+* [OpenCL sin Performance](https://github.com/nacs-lab/datastream-test/wiki/OpenCL-sin-Performance)
+* [Computation Accuracy of Various sin Implemenations](https://github.com/nacs-lab/datastream-test/wiki/Computation-Accuracy-of-Various-sin-Implemenations)
