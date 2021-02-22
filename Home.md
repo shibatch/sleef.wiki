@@ -11,6 +11,7 @@
 * [FMA-based division](https://github.com/shibatch/sleef/wiki/FMA-based-division)
 * [Examples of auto-vectorizable codes](https://github.com/shibatch/sleef/wiki/Examples-of-auto-vectorizable-codes)
 * [Experiences on using llvm exegesis](https://github.com/shibatch/sleef/wiki/Experiences-on-using-llvm-exegesis)
+* [Compiler bugs](https://github.com/shibatch/sleef/wiki/Compiler-bugs)
 
 ### Links to external pages
 * [OpenCL sin Performance](https://github.com/nacs-lab/datastream-test/wiki/OpenCL-sin-Performance)
