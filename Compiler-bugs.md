@@ -1,7 +1,11 @@
-This page shows source codes that triggers compiler bugs. I have not reported them because I am too lazy. Those bugs seem to be fixed in the latest releases of the compilers.
+* float128 argument not passed with va_arg
+https://bugs.llvm.org/show_bug.cgi?id=47665
+
+* Inconsistent vector length used in autovectorizer for AVX-512
+https://gcc.gnu.org/bugzilla/show_bug.cgi?id=99100
 
 * Compilation of the following code
-does not finish with clang version 9.0.0-2~ubuntu18.04.2
+does not finish with clang version 9.0.0-2~ubuntu18.04.2. This is fixed in clang-10, and not reported.
 ```
 // clang-9 -O -mavx512f clang9bug.c -S
 
@@ -20,7 +24,7 @@ __mmask16 bug(vmask2 a, vmask2 b) {
 }
 ```
 
-* The following source code generates an internal compiler error with gcc-4.8.
+* The following source code generates an internal compiler error with gcc-4.8. This is fixed in gcc-5, and not reported.
 ```
 typedef long double vlongdouble __attribute__((vector_size(sizeof(long double)*2)));
 vlongdouble vcast_vl_l(long double d) { return (vlongdouble) { d, d }; }
