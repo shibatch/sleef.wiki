@@ -9,6 +9,7 @@
 
 ### General optimization topics
 * [FMA-based division](https://github.com/shibatch/sleef/wiki/FMA-based-division)
+* [Divisionless method for computing cbrt](https://github.com/shibatch/sleef/wiki/Divisionless-iterative-approximation-method-of-cube-root)
 * [Examples of auto-vectorizable codes](https://github.com/shibatch/sleef/wiki/Examples-of-auto-vectorizable-codes)
 * [Experiences on using llvm exegesis](https://github.com/shibatch/sleef/wiki/Experiences-on-using-llvm-exegesis)
 * [Compiler bugs](https://github.com/shibatch/sleef/wiki/Compiler-bugs)
