@@ -7,3 +7,20 @@ x_{n+1} = \frac{1}{3} \left( 4x_n - ax_n^4 \right).
 ```
 
 Then, an approximation of the cube root of a can be computed as `ax_n^2`.
+
+The whole code is like the following.
+
+```
+double xcbrt(double a) {
+  int e = ilogb(fabs(a));
+  e -= e % 3;
+  a = ldexp(a, -e);
+
+  double x = ((-0.0015 * a + 0.029) * a - 0.22) * a + 1.1;
+  for(int i=0;i<6;i++) {
+    x = (4 * x - (x * x) * (x * x) * a) * (1.0 / 3.0);
+  }
+
+  return ldexp(a * x * x, e / 3);
+}
+```
