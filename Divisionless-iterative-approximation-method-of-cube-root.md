@@ -10,6 +10,8 @@ Then, an approximation of the cube root of a can be computed as `ax_n^2`.
 
 The whole code is like the following.
 
+In this code, the argument is first reduced to [1, 8), and the reciprocal of cube root of the reduced argument is approximated with a polynomial. Then, the method described above is applied to obtain a better approximation.
+
 ```
 double xcbrt(double a) {
   int e = ilogb(fabs(a));
