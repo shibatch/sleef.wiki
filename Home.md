@@ -3,7 +3,7 @@
 ### About development of SLEEF
 * [Development Plan](https://github.com/shibatch/sleef/wiki/Development-Plan)
 * [Function naming](https://github.com/shibatch/sleef/wiki/Function-naming)
-* [Preliminary evaluation of DFT performance](https://github.com/shibatch/sleef/wiki/DFT-Performance)
+* [DFT performance](https://github.com/shibatch/sleef/wiki/DFT-Performance)
 
 
 ### General optimization topics
