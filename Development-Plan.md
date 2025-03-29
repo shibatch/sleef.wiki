@@ -1,13 +1,6 @@
 * GPGPU support
-  * CUDA is now supported
-  * OpenCL support will be added
+  * Development of SLEEFDFT CUDA is planned
 
-* 16-bit support
-
-* Scalar dispatcher
-
-* Complete the quad-precision library
-  * Remaining functions : nextafter, error functions and gamma functions
-  * libquadmath-compatibility
-  * C++ class files
-
+* Support for half and bfloat16 functions
+  * Unary functions first
+  * Other functions can be added if I see large demand
